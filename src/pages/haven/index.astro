@@ -107,7 +107,9 @@ import { throneUrl } from "@/data/socials";
 </style>
 <style>
   .haven-support { padding-block: 2rem 3rem; border-top: 1px solid var(--storybook-rule); scroll-margin-top: calc(var(--header-height) + 1rem); }
-  .haven-support__welcome { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: center; gap: 1rem; }
+  .haven-support__welcome { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .haven-support__welcome :global(.ghostie-art) { flex: 0 0 4rem; }
+  .haven-support__welcome > div { flex: 1 1 14rem; min-width: 0; }
   .haven-support__welcome h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
   .haven-support__welcome p:last-child { max-width: 44rem; margin-bottom: 0; color: var(--text-muted); }
   .haven-support__ways { display: grid; gap: 1rem; padding: 1.5rem 0; margin: 0; list-style: none; }

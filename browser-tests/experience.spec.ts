@@ -97,6 +97,50 @@ test("navigation and every doorway state pass axe", async ({ page }) => {
 
 const navigationPaths = ["/meet-nari/", "/streams/", "/nail-studio/", "/haven/", "/work-with-nari/"];
 
+test("Haven support reflows with enlarged text across system serif fonts", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 568 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/haven/"); await settle(page);
+  for (const font of ['"DejaVu Serif"', '"Liberation Serif"', 'serif']) {
+    await page.evaluate((font) => {
+      document.documentElement.style.fontSize = "200%";
+      document.documentElement.style.setProperty("--font-display", font);
+    }, font);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), font).toBe(false);
+  }
+});
+
+for (const width of [390, 1440]) {
+  test(`footer links receive clicks across their full height at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/"); await settle(page);
+    // Model Netlify's injected fixed review drawer, which the site's frame policy blocks.
+    await page.evaluate(() => {
+      const drawer = document.createElement("div");
+      drawer.dataset.netlifyDeployId = "review-fixture";
+      drawer.dataset.netlifySiteId = "review-fixture";
+      drawer.style.cssText = "position:fixed;bottom:0;left:calc(50% - 390px);width:780px;height:48px;z-index:2147483647";
+      document.body.append(drawer);
+      document.querySelectorAll<HTMLAnchorElement>(".site-footer a").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          link.dataset.testClicks = String(Number(link.dataset.testClicks ?? 0) + 1);
+        });
+      });
+    });
+    for (const link of await page.locator(".site-footer a").all()) {
+      await link.scrollIntoViewIfNeeded();
+      const box = await link.boundingBox();
+      expect(box).not.toBeNull();
+      for (const fraction of [0.2, 0.5, 0.8]) {
+        await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height * fraction);
+      }
+      await expect(link).toHaveAttribute("data-test-clicks", "3");
+    }
+  });
+}
+
 for (const viewport of [{ width: 320, height: 568 }, { width: 896, height: 568 }]) {
   test(`five-destination navigation stays reachable at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);

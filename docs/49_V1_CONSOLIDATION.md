@@ -59,3 +59,11 @@ Resources and personal stories remain nonblocking content holds. No additional p
 Review the five principal routes and Home at phone and desktop sizes, then follow the three old bookmark URLs. Use `npm ci`, `npm run check`, `npx playwright install chromium` and `npm run verify:experience` for the automated entry points. `PLAYWRIGHT_BROWSERS_PATH` may select a writable browser cache; `NARI_BROWSER_PATH` may select an existing compatible Chromium.
 
 Revert the focused V1 commit to return to the PR #39 composition. Source artwork is preserved. No production rollback is needed for this task because no production deployment occurred.
+
+## Footer and CI follow-up
+
+The hosted preview's Netlify review drawer injected a fixed 780x48px iframe over the page bottom. Hit testing showed that the center and lower portion of Nail Studio, Haven, Work, Support and Credits resolved to that iframe while the upper portion still resolved to each link. The site's existing frame policy blocks the drawer's contents. The shared layout now hides its identified deployment container, retaining the frame policy and preventing the empty overlay from intercepting clicks. Browser regressions exercise actual clicks at 20/50/80% of every footer link at 390/1440px with that injected-overlay fixture.
+
+The first remote run passed Node 22 repository checks, all eight visual baselines, both paired captures and preview deployment, but Chromium and Firefox both found the same Haven overflow at 390px with 200% text. DejaVu Serif reproduced it locally: the fixed companion column left too little heading width. The support welcome now wraps its companion and copy according to available space. A font-variation regression covers DejaVu Serif, Liberation Serif and generic serif. Six focused checks, including both unchanged Haven baselines, passed after the correction.
+
+The managed desktop reserves port 8080 once its browser starts. The default-port startup test explicitly skips only when that port is already occupied; the injected-port/runtime tests continue to run. The follow-up local unit run passed 105 tests with that single infrastructure skip, plus HTTP verification. Remote CI owns the free-port Node 22 result for the delivered revision.

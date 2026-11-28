@@ -78,4 +78,9 @@ const preloadSources = page.hero ? heroSources(environmentArtwork[page.hero as k
   astro-island {
     display: contents;
   }
+  /* The site's frame policy blocks Netlify's injected review drawer. Its empty
+     fixed iframe must not cover content or intercept footer links in previews. */
+  [data-netlify-deploy-id][data-netlify-site-id] {
+    display: none !important;
+  }
 </style>
