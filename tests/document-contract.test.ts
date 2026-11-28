@@ -10,7 +10,14 @@ describe("Astro document contracts", () => {
     const paths = projectPages.map(({ path }) => path);
     expect(new Set(paths).size).toBe(12);
     expect(new Set(projectPages.map(({ id }) => id)).size).toBe(12);
-    for (const { href } of [...primaryNavigation, ...footerNavigation]) expect(paths).toContain(href);
+    for (const { href } of [...primaryNavigation, ...footerNavigation]) {
+      const [path, fragment] = href.split("#");
+      expect(paths).toContain(path);
+      if (fragment) {
+        const target = projectPages.find((page) => page.path === path)!;
+        expect(readFileSync(`dist/${target.document}`, "utf8")).toContain(`id="${fragment}"`);
+      }
+    }
     for (const page of projectPages) {
       expect(existsSync(`src/pages/${page.source}`)).toBe(true);
       const html = readFileSync(`dist/${page.document}`, "utf8").replaceAll("&#39;", "'");

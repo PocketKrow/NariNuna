@@ -7,7 +7,7 @@ import { createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";
 import ArtworkCreditLink from "@/components/art/ArtworkCreditLink.vue";
 
-const attributedPages = ["index.astro", "meet-nari/index.astro", "nail-studio/index.astro", "haven/index.astro", "stories/index.astro"];
+const attributedPages = ["index.astro", "meet-nari/index.astro", "nail-studio/index.astro", "haven/index.astro"];
 
 describe("contextual artwork attribution", () => {
   it("uses only real public credit IDs on significant illustrated pages", () => {

@@ -72,8 +72,9 @@ describe("responsive artwork delivery", () => {
     }
   });
 
-  it("gives all nine ordinary documents matching CSS/picture/preload candidates", () => {
-    expect(Object.keys(routeHeroArtwork)).toHaveLength(9);
+  it("gives the six main destinations matching CSS/picture/preload candidates", () => {
+    expect(Object.keys(routeHeroArtwork)).toHaveLength(6);
+    for (const retired of ["stories/index.html", "resources/index.html", "support/index.html"]) expect(routeHeroArtwork[retired]).toBeUndefined();
     expect(routeHeroArtwork["404.html"]).toBeUndefined();
     expect(routeHeroArtwork["the-prinny-cult/index.html"]).toBeUndefined();
     for (const source of Object.values(routeHeroArtwork)) {

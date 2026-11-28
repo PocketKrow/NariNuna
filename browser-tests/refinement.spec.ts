@@ -41,30 +41,29 @@ async function settle(page: Page): Promise<void> {
 }
 
 for (const width of [390, 1440]) {
-  test(`album hover and keyboard focus contrast at ${width}px`, async ({ page }) => {
+  test(`selected clip hover and keyboard focus contrast at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.route("https://i.ytimg.com/**", (route) => route.abort());
-    await page.goto("/stories/");
+    await page.goto("/streams/");
     await settle(page);
-    const paper = page.locator(".memory-album__pages");
-    const link = page.locator(".media-card--album > a").first();
+    const paper = page.locator(".clip-desk__moments");
+    const link = page.locator(".media-card--broadcast > a").first();
     const heading = link.locator("h3");
     await link.hover();
-    expect(await contrast(heading, paper), "Album title on hover").toBeGreaterThanOrEqual(4.5);
+    expect(await contrast(heading, paper), "Selected clip title on hover").toBeGreaterThanOrEqual(4.5);
     await page.mouse.move(0, 0);
     await link.focus();
     await page.keyboard.press("Tab");
     await page.keyboard.press("Shift+Tab");
     await expect(link).toBeFocused();
     expect(await link.evaluate((node) => node.matches(":focus-visible"))).toBe(true);
-    expect(await contrast(heading, paper), "Album title with keyboard focus").toBeGreaterThanOrEqual(4.5);
-    expect(await focusContrast(link, paper), "Album focus outline on paper").toBeGreaterThanOrEqual(3);
+    expect(await contrast(heading, paper), "Selected clip title with keyboard focus").toBeGreaterThanOrEqual(4.5);
+    expect(await focusContrast(link, paper), "Selected clip focus outline on the desk").toBeGreaterThanOrEqual(3);
   });
 }
 
 for (const [path, surface, selector] of [
-  ["/nail-studio/", ".studio-workbench__notes", ".studio-workbench__notes .text-link"],
   ["/work-with-nari/", ".collaboration-letter", ".letter-link"],
 ] as const) {
   test(`paper link keyboard focus contrast on ${path}`, async ({ page }) => {

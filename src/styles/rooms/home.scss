@@ -42,12 +42,18 @@
 .welcome-room__note .text-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--interaction-on-paper); }
 .welcome-room__meet { display: flex; width: fit-content; max-width: 100%; min-height: 2.75rem; align-items: center; gap: 0.5rem; color: var(--ink-muted); font-size: 0.875rem; font-weight: 650; }
 .welcome-room__meet svg { flex: none; }
+.welcome-room__collaborate { padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--paper-edge); }
+.welcome-room__collaborate p { margin: 0 0 0.25rem; color: var(--ink-muted); font-size: 0.875rem; }
 .welcome-room__note .artwork-credit-link { display: flex; width: fit-content; margin-top: 1rem; }
 @media (min-width: 40rem) {
   .haven-corners__shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
   .home-moment { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
 }
 @media (min-width: 64rem) {
+  .home-moment { grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.45fr); gap: 2rem; }
+  .home-moment__clip :global(.media-card > a) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: center; }
+  .home-moment__clip :global(.media-card__image) { aspect-ratio: 4 / 3; }
+  .home-moment__clip :global(.media-card__body) { padding: 0; }
   .welcome-room { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); align-items: center; }
   .welcome-room__note { margin-left: -1.5rem; box-shadow: 0 0.8rem 2rem #10080c40; }
   .haven-corners__shelf { padding-bottom: 1.5rem; border-bottom: 4px solid var(--paper-edge); box-shadow: 0 5px 0 var(--bg-inset); }

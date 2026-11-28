@@ -59,7 +59,7 @@ describe("approved-source artwork contracts", () => {
       "src/pages/meet-nari/index.astro",
       "src/pages/nail-studio/index.astro",
       "src/pages/haven/index.astro",
-      "src/pages/support/index.astro",
+      "src/components/astro/RoomMoved.astro",
       "src/pages/404.astro",
       "src/components/layout/SiteHeader.vue"
     ];

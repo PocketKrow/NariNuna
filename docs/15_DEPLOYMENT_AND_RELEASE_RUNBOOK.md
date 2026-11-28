@@ -1,6 +1,6 @@
 # Deployment and Release Runbook
 
-Current contract: 19 October 2026. Repository `PocketKrow/NariNuna`, Astro static output; no Node adapter or production application server is required. Host/account/domain remain owner decisions. A hosting panel’s start field is not authority to change the architecture.
+Current runtime contract: 28 November 2026. Repository `PocketKrow/NariNuna`, Astro static output with a dependency-free Node static server for the owner-selected Cloud Run source-build deployment. No SSR adapter or application backend is introduced. Google project/account/domain and final release approval remain owner/operator inputs. See the README for buildpack configuration.
 
 ## Install, develop and preview
 
@@ -13,21 +13,22 @@ npm run check
 npm run preview
 ```
 
-`dev` serves source with hot reload. `check` runs lint, full build/validators, tests and static HTTP checks. `preview` requires an existing `dist/` and defaults to localhost:4321. For issue #34’s preview contract:
+`dev` serves source with hot reload. `check` runs lint, full build/validators, tests and static HTTP checks. `preview` requires an existing `dist/` and defaults to localhost:4321. For the production static server:
 
 ```bash
 npm start
 npm start -- --host 127.0.0.1 --port 8081
 ```
 
-`start` defaults to 0.0.0.0:8080; caller flags override configuration defaults. It calls Astro directly rather than forwarding through another npm script. Both preview scripts use `--ignore-lock` to stay in the foreground even in agent environments; stop them with Ctrl+C. Missing output produces Astro’s build-required error, never a development fallback. Failed binds/startup must exit or report failure visibly. The host/port startup regression runs real HTTP requests; process groups are stopped in `finally` blocks.
+`start` listens on `0.0.0.0` and Cloud Run’s injected `PORT` (8080 when absent). Caller `--host`, `--port` and `--outDir` flags override local defaults. It serves prebuilt files only, enforces generated header rules, supports conditional requests/compression and handles SIGTERM/SIGINT. Missing output or policy fails with a build-required error; invalid ports and occupied sockets fail visibly. Startup tests make real HTTP requests and always stop their child process groups. `preview` remains the foreground Astro QA server with `--ignore-lock`.
 
-[Astro preview](https://docs.astro.build/en/reference/cli-reference/#astro-preview) is not a production server. Do not use `npm start` as the production serving contract. A container/server configuration can be supplied when the actual host is confirmed; no paid vendor or unknown operational endpoint is selected here.
+[Astro preview](https://docs.astro.build/en/reference/cli-reference/#astro-preview) remains a local QA tool. `npm start` is the production static-serving entrypoint and uses Node built-ins only; it does not require Astro after build. The manually dispatched Cloud Run workflow requires `main`, complete production variables, passing repository/browser checks and resolved release records before authentication/deployment. No deployment or host verification is inferred from local checks.
 
 ## Environment and discovery
 
 | Variable | Contract |
 | --- | --- |
+| `PORT` | Runtime HTTP port for `npm start`; integer 1–65535, default 8080 |
 | `NARI_DEPLOY_CONTEXT` | `preview` by default, or explicit `production` |
 | `NARI_SITE_ORIGIN` | Approved public HTTPS origin only, e.g. the eventual canonical host; no path, query, credentials, fragment or port |
 | `NARI_BROWSER_PATH` | Optional existing Chromium executable for local QA |
@@ -72,7 +73,7 @@ The artifact assumes deployment at domain root. Do not patch individual paths fo
 
 On the exact intended artifact, run all routes, links/fragments, the branded real 404, no-JS navigation, menu focus/Escape, both three-knock controls/reset, invitation with disabled JS/blocked island, floorboard/secret return, image failure and optional graphics failure. Inspect 320/390/430, tablet, desktop and very wide. Record named browsers, keyboard, reduced motion, contrast, native zoom and screen-reader evidence separately from automated scans/root-font reflow.
 
-The local browser server models emitted header/cache and directory/404 behavior for regression checks. It omits only CSP `upgrade-insecure-requests` on its loopback HTTP responses because WebKit otherwise rewrites assets to a nonexistent TLS listener; all loader hashes and other directives remain exact, and generated production headers retain HTTPS enforcement. It does not prove host header parsing, compression, HTTPS, external invite validity or production rollback. Before promotion, inspect actual host responses, nested assets, console/CSP, cache/compression and unknown status, and rehearse rollback. Reverify the existing Discord invite and external destinations immediately before launch. No messages to Nari/Panda are part of this workflow.
+The local browser server uses the production HTTP implementation for emitted header/cache and directory/404 regression checks. It omits only CSP `upgrade-insecure-requests` on its loopback HTTP responses because WebKit otherwise rewrites assets to a nonexistent TLS listener; all loader hashes and other directives remain exact, and generated production headers retain HTTPS enforcement. It does not prove host header parsing, compression, HTTPS, external invite validity or production rollback. Before promotion, inspect actual host responses, nested assets, console/CSP, cache/compression and unknown status, and rehearse rollback. Reverify the existing Discord invite and external destinations immediately before launch. No messages to Nari/Panda are part of this workflow.
 
 ## Owner checklist and rollback
 

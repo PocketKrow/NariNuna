@@ -1,27 +1,19 @@
 <script setup lang="ts">
-// Own mobile-directory state, native More disclosure and keyboard focus. Keep the 56rem layout listener aligned with the CSS breakpoint.
-import { ChevronDown, Menu, Radio, Sparkles, X } from "@lucide/vue";
+// Five ordinary destinations, with a progressively enhanced mobile drawer. Keep the 56rem CSS breakpoint aligned with the listener.
+import { Menu, Radio, Sparkles, X } from "@lucide/vue";
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import GhostieArt from "@/components/art/GhostieArt.vue";
 import { havenRoomNotes } from "@/data/rooms";
-import { footerNavigation, primaryNavigation } from "@/data/navigation";
+import { primaryNavigation } from "@/data/navigation";
 import { twitchUrl } from "@/data/socials";
 
 const props = defineProps<{ currentPath: string }>();
 const menuOpen = ref(false);
-const moreMenu = ref<HTMLDetailsElement | null>(null);
+const enhanced = ref(false);
 const menuToggle = ref<HTMLButtonElement | null>(null);
 const menuPanel = ref<HTMLElement | null>(null);
-const moreToggle = ref<HTMLElement | null>(null);
-// Astro passes the canonical route, so current-page labels are correct before hydration.
-const principalLinks = primaryNavigation.filter((item) =>
-  ["/meet-nari/", "/streams/", "/nail-studio/", "/haven/"].includes(item.href)
-);
-const moreLinks = [
-  ...primaryNavigation.filter((item) => ["/resources/", "/work-with-nari/"].includes(item.href)),
-  ...footerNavigation
-];
-const mobileLinks = [primaryNavigation[0]!, ...principalLinks, ...moreLinks];
+const fallbackMenu = ref<HTMLDetailsElement | null>(null);
+const principalLinks = primaryNavigation;
 
 /** Compare normalized document destinations; labels are free to change independently. */
 function isCurrent(href: string): boolean {
@@ -33,16 +25,15 @@ function roomNoteFor(href: string): string {
   return havenRoomNotes[href] ?? "Another corner of the Haven.";
 }
 
-/** Close both navigation presentations before a document change or Escape focus return. */
+/** Close the drawer before a document change or Escape focus return. */
 function closeMenu(): void {
   menuOpen.value = false;
-  if (moreMenu.value) moreMenu.value.open = false;
 }
 
 /** Escape returns to the opener; Tab wraps only through visible mobile controls. */
 function handleNavigationKeys(event: KeyboardEvent): void {
   if (event.key === "Escape") {
-    const returnTo = menuOpen.value ? menuToggle.value : moreMenu.value?.open ? moreToggle.value : null;
+    const returnTo = menuOpen.value ? menuToggle.value : null;
     closeMenu();
     returnTo?.focus();
     return;
@@ -80,9 +71,14 @@ function handleNavigationLayout(): void {
   if (focusWasInMenu) menuPanel.value?.querySelector<HTMLElement>(".site-header__main-nav a")?.focus();
 }
 onMounted(() => {
+  const wasOpen = fallbackMenu.value?.open;
+  const summaryFocused = fallbackMenu.value?.querySelector("summary") === document.activeElement;
+  enhanced.value = true;
   desktopNavigation = window.matchMedia("(min-width: 56rem)");
   desktopNavigation.addEventListener("change", handleNavigationLayout);
   window.addEventListener("keydown", handleNavigationKeys);
+  if (wasOpen) menuOpen.value = true;
+  else if (summaryFocused) void nextTick(() => menuToggle.value?.focus());
 });
 
 // Body scroll lock follows local state and is removed on teardown, even mid-navigation.
@@ -109,7 +105,7 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- Home branding and menu controls share one landmark; mobile and desktop link groups retain distinct accessible names. -->
-  <header class="site-header">
+  <header class="site-header" :class="{ 'is-enhanced': enhanced }">
     <div class="site-header__inner page-width">
       <a class="brand-mark" href="/" aria-label="Nari Nuna's Haven, home">
         <span class="brand-mark__emblem"><GhostieArt variant="wave" sizes="48px" loading="eager" /></span>
@@ -118,6 +114,16 @@ onBeforeUnmount(() => {
           <small>The little world next door</small>
         </span>
       </a>
+
+      <!-- Native disclosure works while scripts load or fail, without expanding the first paint. -->
+      <details ref="fallbackMenu" class="site-header__fallback">
+        <summary><Menu :size="22" aria-hidden="true" /><span class="sr-only">Browse Haven rooms</span></summary>
+        <nav class="site-header__fallback-nav" aria-label="Haven rooms before enhancement">
+          <a v-for="item in principalLinks" :key="item.href" :href="item.href" :aria-current="isCurrent(item.href) ? 'page' : undefined">
+            {{ item.label }}
+          </a>
+        </nav>
+      </details>
 
       <button
         ref="menuToggle"
@@ -137,7 +143,7 @@ onBeforeUnmount(() => {
         <!-- Separate link groups let CSS switch layouts without rebuilding open-menu focus state. -->
         <nav class="site-header__mobile-nav" aria-label="Haven rooms">
           <a
-            v-for="item in mobileLinks"
+            v-for="item in principalLinks"
             :key="item.href"
             :href="item.href"
             :aria-current="isCurrent(item.href) ? 'page' : undefined"
@@ -161,23 +167,6 @@ onBeforeUnmount(() => {
             {{ item.shortLabel ?? item.label }}
           </a>
         </nav>
-
-        <!-- Native details supplies disclosure semantics; the shared key handler adds Escape return. -->
-        <details ref="moreMenu" class="site-header__more">
-          <summary ref="moreToggle">More <ChevronDown :size="15" aria-hidden="true" /></summary>
-          <nav aria-label="Additional Haven rooms">
-            <a
-              v-for="item in moreLinks"
-              :key="item.href"
-              :href="item.href"
-              :aria-current="isCurrent(item.href) ? 'page' : undefined"
-              @click="closeMenu"
-            >
-              <span>{{ item.shortLabel ?? item.label }}</span>
-              <small>{{ item.href === "/resources/" ? "Useful things" : item.href === "/nail-studio/" ? "Color and craft" : item.href === "/work-with-nari/" ? "Creative collaborations" : item.href === "/stories/" ? "Saved moments" : item.href === "/credits/" ? "Meet the makers" : "Support Nari" }}</small>
-            </a>
-          </nav>
-        </details>
 
         <a class="site-header__live-link" :href="twitchUrl" target="_blank" rel="noreferrer noopener">
           <Radio :size="16" aria-hidden="true" />
@@ -222,71 +211,10 @@ onBeforeUnmount(() => {
 }
 .brand-mark__wording { display: grid; gap: 0.3rem; line-height: 1.05; }
 .brand-mark__wording small { margin: 0; }
-.site-header__more { position: relative; }
-.site-header__mobile-context { display: none; }
-.site-header__mobile-nav { display: none; }
-.site-header__more > summary {
-  display: flex;
-  min-height: 2.7rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.55rem;
-  padding: 0.65rem 0.75rem;
-  color: var(--text-muted);
-  border: 1px solid var(--story-line);
-  border-radius: 0.45rem;
-  font-size: 0.76rem;
-  font-weight: 760;
-  list-style: none;
-  cursor: pointer;
-}
-.site-header__more > summary::-webkit-details-marker { display: none; }
-.site-header__more > summary svg { transition: transform 180ms ease; }
-.site-header__more[open] > summary { color: var(--text); background: color-mix(in srgb, var(--story-surface) 75%, transparent); }
-.site-header__more[open] > summary svg { transform: rotate(180deg); }
-.site-header__more > nav {
-  display: grid;
-  gap: 0.45rem;
-  padding: 0.55rem;
-  margin-block-start: 0.5rem;
-  background: var(--story-surface-deep);
-  border: 1px solid var(--story-line);
-  border-top: 2px solid var(--storybook-gold);
-  border-radius: 0.35rem;
-  box-shadow: inset 0 1px rgb(255 239 215 / 8%), 0 1rem 2.5rem rgb(12 7 11 / 28%);
-}
-.site-header__more > nav > a {
-  display: grid;
-  gap: 0.1rem;
-  padding: 0.75rem 0.8rem;
-  color: var(--story-copy);
-  background: color-mix(in srgb, var(--story-surface) 78%, transparent);
-  border: 1px solid transparent;
-  border-radius: 0.25rem;
-  text-decoration: none;
-}
-.site-header__more > nav > a:hover,
-.site-header__more > nav > a[aria-current="page"] { border-color: var(--story-line); background: var(--story-surface-soft); }
-.site-header__more > nav > a small { color: var(--story-muted); font-size: 0.75rem; font-weight: 650; line-height: 1.35; }
-@media (min-width: 56rem) {
-  .site-header__main-nav > a { display: inline-flex; min-height: 2.75rem; align-items: center; }
-  .site-header__more > summary { min-height: 2.75rem; padding: 0.65rem 0.7rem; border-color: transparent; border-radius: var(--radius-sm); }
-  .site-header__more > nav {
-    position: absolute;
-    z-index: 30;
-    top: calc(100% + 0.65rem);
-    right: 0;
-    width: 22rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
-    padding: 0.7rem;
-    margin: 0;
-  }
-  .site-header__more > nav > a { min-height: 4.5rem; align-content: center; padding: 0.85rem 0.9rem; }
-}
+.site-header__mobile-context, .site-header__mobile-nav, .site-header__fallback { display: none; }
+.site-header__main-nav > a { display: inline-flex; min-height: 2.75rem; align-items: center; }
 @media (max-width: 55.99rem) {
-  .site-header__main-nav,
-  .site-header__more { display: none; }
+  .site-header__main-nav { display: none; }
   .site-header__panel {
     min-height: calc(100dvh - var(--header-height));
     max-height: calc(100dvh - var(--header-height));
@@ -371,9 +299,17 @@ onBeforeUnmount(() => {
   .site-header__mobile-nav > a { min-height: 4.25rem; }
 }
 .site-header__main-nav > a,
-.site-header__live-link,
-.site-header__more > summary,
-.site-header__more > nav > a { font-size: 0.875rem; }
+.site-header__live-link { font-size: 0.875rem; }
+/* A compact native disclosure survives missing scripts without a hydration layout jump. */
+@media (max-width: 55.99rem) {
+  .site-header:not(.is-enhanced) .nav-toggle { display: none; }
+  .site-header:not(.is-enhanced) .site-header__fallback { display: block; margin-left: auto; }
+  .site-header__fallback > summary { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--text); background: var(--bg-raised); border: 1px solid var(--line); border-radius: 0.2rem; list-style: none; cursor: pointer; }
+  .site-header__fallback > summary::-webkit-details-marker { display: none; }
+  .site-header__fallback > nav { position: absolute; top: 100%; right: var(--page-gutter); left: var(--page-gutter); display: grid; grid-template-columns: 1fr; max-height: calc(100dvh - var(--header-height) - 1rem); gap: 0.4rem; padding: 1rem; overflow-y: auto; background: var(--bg); border: 1px solid var(--storybook-rule); box-shadow: var(--shadow-deep); }
+  .site-header__fallback:not([open]) > nav { display: none; }
+  .site-header__fallback > nav > a { min-height: 2.75rem; white-space: normal; }
+}
 /* One sign above all rooms; the Ghostie stays clear of navigation hit areas. */
 .site-header { box-shadow: 0 0.3rem 1.5rem #10080c24; }
 .site-header__inner { min-height: var(--header-height); }

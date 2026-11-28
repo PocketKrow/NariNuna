@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { gzipSync } from "node:zlib";
-import { test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test.skip(!process.env.NARI_REVIEW_LABEL, "Run explicitly for paired base/candidate review.");
 
@@ -25,12 +25,15 @@ for (const width of [320, 390, 768, 1440]) {
     await page.route("https://i.ytimg.com/**", (route) => route.abort());
     for (const [name, path] of [
       ["home", "/"], ["meet", "/meet-nari/"], ["streams", "/streams/"], ["nails", "/nail-studio/"],
-      ["haven", "/haven/"], ["support", "/support/"], ["resources", "/resources/"], ["work", "/work-with-nari/"], ["stories", "/stories/"],
+      ["haven", "/haven/"], ["work", "/work-with-nari/"],
     ]) {
       await page.goto(path);
       await settle(page);
       // Let visible islands replace failed remote thumbnails before collecting image locators.
-      for (const card of await page.locator(".media-card").all()) await card.scrollIntoViewIfNeeded();
+      for (const island of await page.locator('astro-island[client="visible"]').all()) {
+        await island.evaluate((host) => host.firstElementChild?.scrollIntoView({ block: "center" }));
+        await expect(island).not.toHaveAttribute("ssr");
+      }
       await page.waitForFunction(() => [...document.querySelectorAll('astro-island[client="visible"]')].every((island) => !island.hasAttribute("ssr")));
       await page.waitForFunction(() => document.querySelectorAll('.media-card__image img[src^="https://i.ytimg.com"]').length === 0);
       for (const image of await page.locator("img").all()) {
@@ -82,8 +85,7 @@ test("review evidence: actual interaction styles", async ({ page }, testInfo) =>
   await page.route("https://i.ytimg.com/**", (route) => route.abort());
   const observations = [];
   for (const [path, linkSelector, paperSelector] of [
-    ["/stories/", ".media-card--album > a", ".memory-album__pages"],
-    ["/nail-studio/", ".studio-workbench__notes .text-link", ".studio-workbench__notes"],
+    ["/streams/", ".media-card--broadcast > a", ".clip-desk__moments"],
     ["/work-with-nari/", ".letter-link", ".collaboration-letter"],
   ]) {
     await page.goto(path);

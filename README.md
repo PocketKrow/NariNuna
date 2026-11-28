@@ -1,6 +1,6 @@
 # Nari Nuna's Haven
 
-A warm illustrated Astro website for Nari: streaming, self-taught nail art, community and creative collaboration. Twelve real static documents, focused Vue islands and ordinary links. The complete Haven refresh is reviewed on `beta` in draft PR #37; see [the refresh record](docs/46_BETA_HAVEN_REFRESH.md).
+A warm illustrated Astro website for Nari: streaming, self-taught nail art, community and creative collaboration. Five principal destinations, Home and Credits keep the public journey focused. Stories, Resources and Support remain small bookmark bridges to their consolidated content. Twelve static documents include those bridges, the secret room and the 404; focused Vue islands enhance ordinary links.
 
 ## Run
 
@@ -38,7 +38,7 @@ The client uses **Cloud Run services with source deployment and Google's Node.js
 
 This replaces the earlier Compute Engine VM instructions. The client does not need to provision a VM, install Nginx manually, reserve a VM IP or maintain an operating system for this deployment path. Cloud Run handles external HTTPS; the serving process receives HTTP inside the container.
 
-**Current repository status:** `npm run build` produces the validated static artifact, but `npm start` still runs `astro preview --ignore-lock`. Astro preview is a local QA server, not the production entrypoint. The existing start configuration also defaults to port 8080 instead of reading Cloud Run's supplied `PORT`. A production static-serving entrypoint is still required before this repository can be treated as production-ready for Cloud Run. Updating this README does not implement that runtime change.
+**Runtime:** `npm start` serves the validated `dist/` artifact through a dependency-free Node HTTP server. It reads Cloud Run's `PORT`, binds to `0.0.0.0`, and enforces the generated security/cache rules. `npm run preview` remains Astro's local preview command. Production release still requires the recorded content, artwork, host and manual QA approvals.
 
 ### 1. Configure the source build
 
@@ -59,9 +59,9 @@ The existing `build` script includes type checks, credit validation, Astro gener
 
 The production origin is baked into canonical/social metadata and the sitemap. Changing only runtime variables will not rewrite already-built HTML; rebuild after an origin change. Preview builds should keep preview context so they remain noindex. A temporary Cloud Run URL is not automatically adopted as the production canonical origin.
 
-### 2. Complete the application startup contract
+### 2. Application startup contract
 
-Before production deployment, the repository's `start` script must launch a production static server that:
+The repository's `start` script launches `scripts/serve-static.mjs`, which:
 
 - Serves only the built `dist/` artifact and requires no build tools at startup.
 - Listens on `0.0.0.0` and the injected `PORT` environment variable, with 8080 as a local default.
@@ -70,11 +70,11 @@ Before production deployment, the repository's `start` script must launch a prod
 - Revalidates HTML/unversioned files and applies immutable caching to successful responses under `/assets/` and `/media/responsive/`.
 - Starts in the foreground, fails clearly if the build is missing, and handles Cloud Run shutdown signals cleanly.
 
-Any package needed by that entrypoint must be available as a production dependency. `npm run preview` remains the local Astro preview command.
+The entrypoint uses Node built-ins only, so it also runs after development dependencies are pruned. It supports HEAD, ETag revalidation and negotiated Brotli/gzip for text assets. Missing hashed files receive a revalidated branded 404 rather than immutable caching. Invalid/traversing paths are rejected and files outside the build root are never served.
 
 Cloud Run injects `PORT` into the ingress container, defaulting to 8080; do not hardcode the serving port or bind only to localhost. Cloud Run terminates TLS, so the application should serve HTTP internally. External HTTPS security headers still apply: the repository's loopback HTTP QA exception is not the production policy.
 
-Once this entrypoint is implemented and validated, the client's source-deployment workflow can build the repository and start it through `package.json`, without manual VM administration. Until then, a successful source build or a working preview process is not proof of a supported production deployment.
+The manually dispatched Cloud Run workflow validates required production variables, runs the repository/browser gates and enforces `npm run verify:release` before Google authentication. It accepts only `main`; unresolved release records intentionally prevent deployment. `.gcloudignore` keeps local caches, prior builds and generated authentication files out of the source upload. This task has not deployed or verified a Cloud Run revision.
 
 ### 3. Verify the build and deployed revision
 
@@ -88,7 +88,7 @@ npm ci --include=dev
 npm run check
 ```
 
-This verifies the artifact; it does not certify the pending production entrypoint. After the startup change, exercise the production entrypoint with a nondefault `PORT`, direct routes, real 404s and emitted headers before deploying.
+The gate exercises the production entrypoint on a nondefault injected `PORT`, direct routes, real 404s, generated headers, caching, conditional responses, compression and unsafe paths. Verify the actual Cloud Run revision separately after an authorized deployment.
 
 On the resulting Cloud Run revision, verify:
 
@@ -151,8 +151,8 @@ Preserve approved copy, original artwork, source masters, privacy, credit and pe
 
 `npm run verify:release` rebuilds through the complete pipeline and remains blocked until actual client/content/rights/production-host/manual-QA records are cleared. On 19 October 2026, `npm audit --json` and `npm audit --omit=dev --json` both reported zero vulnerabilities after targeted Vue 3.5.44, selector parser 7.1.6 and source-map-js 1.2.2 patches. Reproduce audits on the intended lockfile; CI checks both trees at moderate severity or higher. This is dated evidence, not a permanent guarantee.
 
-`npm start` currently provides foreground Astro preview at 0.0.0.0:8080; caller host/port flags override those defaults. It requires `dist/`. The Cloud Run production entrypoint remains pending as described in [the Cloud Run deployment section](#deploy-to-google-cloud-run).
+`npm start` runs the foreground production static server at `0.0.0.0:$PORT` (default 8080). Optional `--host`, `--port` and `--outDir` arguments override local defaults. It requires a validated `dist/` and needs no build tools at startup. See [Cloud Run deployment](#deploy-to-google-cloud-run).
 
 Builds default to noindex previews with no canonical/sitemap. Only an explicit `NARI_DEPLOY_CONTEXT=production` plus the approved HTTPS `NARI_SITE_ORIGIN` emits absolute production metadata and the public sitemap. Cloud Run is the selected hosting service; the approved production origin and client-specific service settings remain operator inputs.
 
-Read [the vNext implementation and current evidence](docs/43_VNEXT_EXPERIENCE.md), [the documentation hub](docs/README.md), and `AGENTS.md` before making changes. Earlier documents are dated history where superseded by the current implementation records.
+Read [the consolidated V1 implementation and evidence](docs/49_V1_CONSOLIDATION.md), [the documentation hub](docs/README.md), and `AGENTS.md` before making changes. Earlier documents are dated history where superseded by the current implementation records.

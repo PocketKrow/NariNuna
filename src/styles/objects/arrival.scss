@@ -17,8 +17,9 @@
 .arrival-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-block: 1.5rem 0; }
 .room-arrival--home h1 { display: flex; flex-wrap: wrap; gap: 0.25em; font-size: clamp(3.2rem, 5.5vw, 4.7rem); }
 .room-arrival--home .social-dock { display: flex; flex-wrap: wrap; justify-content: start; width: fit-content; max-width: 100%; margin-block: 1.25rem 0; gap: 0.35rem; }
-.room-arrival--home .social-dock > a { width: 2.75rem; height: 2.75rem; border-radius: 0.25rem; background: var(--bg-inset); border: 1px solid var(--storybook-rule); }
-.room-arrival--home .social-dock__label { display: none; }
+.room-arrival--home .social-dock > a { display: inline-flex; width: auto; min-height: 2.75rem; height: auto; aspect-ratio: auto; gap: 0.4rem; padding: 0.55rem 0.65rem; border-radius: 0.25rem; background: var(--bg-inset); border: 1px solid var(--storybook-rule); }
+.room-arrival--home .social-dock__label { display: inline; font-size: 0.75rem; }
+.room-arrival--home .social-dock__icon { width: 1rem; height: 1rem; flex: none; }
 @media (min-width: 64rem) {
   .room-arrival { min-height: 29rem; }
   .room-arrival__painting { position: absolute; inset: 0.5rem; aspect-ratio: auto; background-size: cover; background-position: center top; }

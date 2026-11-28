@@ -3,7 +3,7 @@
 import { ArrowUpRight, Heart } from "@lucide/vue";
 import GhostieArt from "@/components/art/GhostieArt.vue";
 import { havenRoomNotes } from "@/data/rooms";
-import { footerNavigation } from "@/data/navigation";
+import { primaryNavigation, footerNavigation } from "@/data/navigation";
 import { socialLinks } from "@/data/socials";
 interface Props {
   currentPath: string;
@@ -36,11 +36,7 @@ const roomNote = havenRoomNotes[currentPath] ?? "The little world next door.";
     </div>
     <div class="site-footer__bottom">
       <nav aria-label="Footer navigation">
-        <a href="/meet-nari/" aria-current={currentPath === "/meet-nari/" ? "page" : undefined}>Meet Nari</a>
-        <a href="/streams/" aria-current={currentPath === "/streams/" ? "page" : undefined}>Streams</a>
-        <a href="/nail-studio/" aria-current={currentPath === "/nail-studio/" ? "page" : undefined}>Nail Studio</a>
-        <a href="/haven/" aria-current={currentPath === "/haven/" ? "page" : undefined}>The Haven</a>
-        {footerNavigation.map((item) => (
+        {[...primaryNavigation, ...footerNavigation].map((item) => (
           <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</a>
         ))}
       </nav>

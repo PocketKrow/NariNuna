@@ -1,5 +1,13 @@
 # Current State Audit
 
+## 28 November 2026 — consolidated V1 candidate
+
+`codex/nari-first-visit` continues PR #39 (`b7006de`) with five direct navigation destinations and no More submenu. Duplicate clips live in Streams, resources beside Nail Studio practice, and optional support in Haven. The old document URLs and fragments remain small noindex bookmark bridges. Home makes collaboration visible and labels public profiles. Existing paintings and responsive source bytes are preserved; three unused room stylesheets are retired.
+
+The new production server uses Node built-ins, reads Cloud Run's `PORT`, applies generated CSP/cache headers, supports compression/revalidation, and returns branded unknown-path 404s. QA and production share the HTTP core. CI uses current action runtimes and cancels obsolete PR runs; owner-dispatched production delivery validates configuration and existing release records before GCP authentication. No production deployment is performed by this task.
+
+[Document 49](49_V1_CONSOLIDATION.md) owns fresh checks, browser scope, delivery and remaining release inputs. All earlier validation below is historical. Automated accessibility scans and keyboard checks do not establish screen-reader or native 400% zoom approval.
+
 ## 18 November 2026 — PR 39 composition
 
 [PR 39 composition](48_PR39_COMPOSITION.md) records the owner-requested spacing, artwork placement and contextual Ghostie pass on `codex/nari-first-visit`. Earlier branch/evidence sections below remain historical.

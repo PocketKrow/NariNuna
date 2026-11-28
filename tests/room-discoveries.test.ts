@@ -4,9 +4,9 @@ import { havenRooms } from "@/data/rooms";
 import { roomDiscoveries } from "@/data/roomDiscoveries";
 
 describe("cross-room discoveries", () => {
-  it("keeps four unique details between ordinary rooms without exposing the secret route", () => {
+  it("keeps unique details between ordinary rooms without exposing the secret route", () => {
     const rooms = new Set(havenRooms.map((room) => room.href));
-    expect(roomDiscoveries).toHaveLength(4);
+    expect(roomDiscoveries).toHaveLength(2);
     expect(new Set(roomDiscoveries.map(({ id }) => id)).size).toBe(roomDiscoveries.length);
     for (const discovery of roomDiscoveries) {
       expect(rooms.has(discovery.from)).toBe(true);

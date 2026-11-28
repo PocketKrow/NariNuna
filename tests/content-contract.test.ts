@@ -11,25 +11,17 @@ describe("content contracts", () => {
     const paths = [...primaryNavigation, ...footerNavigation].map((item) => item.href);
 
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths).toContain("/");
-    expect(paths.filter((path) => path !== "/").every((path) => path.endsWith("/"))).toBe(true);
+    expect(primaryNavigation).toHaveLength(5);
+    expect(paths.every((path) => path.split("#")[0]!.endsWith("/"))).toBe(true);
     expect(paths).toEqual([
-      "/",
-      "/meet-nari/",
-      "/streams/",
-      "/haven/",
-      "/work-with-nari/",
-      "/resources/",
-      "/nail-studio/",
-      "/stories/",
-      "/support/",
-      "/credits/"
+      "/meet-nari/", "/streams/", "/nail-studio/", "/haven/", "/work-with-nari/",
+      "/haven/#support", "/credits/"
     ]);
   });
 
   it("provides a description for each ordinary navigation destination", () => {
     const paths = [...primaryNavigation, ...footerNavigation].map((item) => item.href);
-    expect(new Set(havenRooms.map((room) => room.href))).toEqual(new Set(paths));
+    expect(new Set(havenRooms.map((room) => room.href))).toEqual(new Set(["/", ...paths.map((path) => path.split("#")[0])]));
     expect(havenRooms.every((room) => havenRoomNotes[room.href] === room.note && room.note.length > 0)).toBe(true);
   });
 

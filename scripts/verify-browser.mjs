@@ -89,10 +89,9 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.waitForTimeout(100);
   assert.equal(await page.locator("body").evaluate((el) => el.classList.contains("nav-is-open")), false);
-  await page.locator(".site-header__more > summary").click();
-  await page.keyboard.press("Escape");
-  assert.equal(await page.locator(".site-header__more").getAttribute("open"), null);
-  log.push("Resize closes mobile menu; desktop More closes on Escape.");
+  assert.equal(await page.locator(".site-header__more").count(), 0);
+  assert.equal(await page.locator(".site-header__main-nav > a").count(), 5);
+  log.push("Resize closes the mobile menu; five direct desktop destinations replace the More menu.");
   await page.goto(`${preview.origin}/haven/#haven-door`);
   await page.waitForFunction(() =>
     [...document.querySelectorAll('astro-island[client="load"]')].every((el) => !el.hasAttribute("ssr")),
@@ -130,7 +129,7 @@ try {
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), "auto");
   log.push("Changing reduced motion disables smooth scrolling.");
   await context.route("https://i.ytimg.com/**", (r) => r.abort());
-  for (const route of ["/streams/", "/stories/"]) {
+  for (const route of ["/streams/"]) {
     await page.goto(preview.origin + route);
     await page.waitForFunction(() =>
       [...document.querySelectorAll('astro-island[client="load"]')].every((el) => !el.hasAttribute("ssr")),
@@ -138,7 +137,13 @@ try {
     assert.equal(await page.locator('.media-card__image img[src^="https://i.ytimg.com"]').count(), 0);
     assert.equal(await page.locator('.media-card__image img[src^="/media/responsive/"]').count(), 3);
   }
-  log.push("Early blocked thumbnails recover to three local illustrations on Streams and Stories.");
+  log.push("Early blocked thumbnails recover to three local illustrations on Streams.");
+  for (const [path, destination] of [["/stories/", "/streams/#selected-moments"], ["/support/", "/haven/#support"], ["/resources/", "/nail-studio/#learning-shelf"]]) {
+    await page.goto(preview.origin + path);
+    await page.locator(`main .button[href="${destination}"]`).click();
+    await page.waitForURL(preview.origin + destination);
+  }
+  log.push("Existing Stories, Support and Resources bookmarks lead to their consolidated sections.");
   assert.equal((await page.goto(`${preview.origin}/missing-room/`)).status(), 404);
   assert.match(await page.locator("h1").innerText(), /Ghostie moved/);
   log.push("Unknown URLs render the branded 404 with status 404.");
@@ -148,7 +153,9 @@ try {
   const nojsPage = await nojs.newPage();
   await nojsPage.goto(`${preview.origin}/`);
   assert.match(await nojsPage.locator("h1").innerText(), /Nari/);
-  await nojsPage.locator('.no-script-navigation a[href="/meet-nari/"]').click();
+  await nojsPage.locator(".site-header__fallback > summary").focus();
+  await nojsPage.keyboard.press("Enter");
+  await nojsPage.locator('.site-header__fallback-nav a[href="/meet-nari/"]').click();
   await nojsPage.waitForURL("**/meet-nari/");
   assert.match(await nojsPage.locator("h1").innerText(), /Hi, I'm Nari/);
   log.push("At 320px with JavaScript disabled, content and ordinary-room navigation remain usable.");

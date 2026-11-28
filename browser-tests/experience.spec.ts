@@ -36,7 +36,10 @@ for (const width of [390, 1440]) {
       // Normalize Linux test fonts so CI checks composition rather than the host's optional serif aliases.
       await page.addStyleTag({ content: ':root { --font-display: "DejaVu Serif"; --font-body: "DejaVu Sans"; --font-detail: "DejaVu Sans Mono"; }' });
       // Hydrate visible clips before resolving images; a failed SSR thumbnail may detach on mount.
-      for (const card of await page.locator(".media-card").all()) await card.scrollIntoViewIfNeeded();
+      for (const island of await page.locator('astro-island[client="visible"]').all()) {
+        await island.evaluate((host) => host.firstElementChild?.scrollIntoView({ block: "center" }));
+        await expect(island).not.toHaveAttribute("ssr");
+      }
       await page.waitForFunction(() => [...document.querySelectorAll('astro-island[client="visible"]')].every((el) => !el.hasAttribute("ssr")));
       await expect(page.locator('.media-card__image img[src^="https://i.ytimg.com"]')).toHaveCount(0);
       for (const image of await page.locator("img").all()) {
@@ -91,6 +94,113 @@ test("navigation and every doorway state pass axe", async ({ page }) => {
   await page.getByRole("button", { name: "Close the door behind me" }).click();
   await scan(page);
 });
+
+const navigationPaths = ["/meet-nari/", "/streams/", "/nail-studio/", "/haven/", "/work-with-nari/"];
+
+for (const viewport of [{ width: 320, height: 568 }, { width: 896, height: 568 }]) {
+  test(`five-destination navigation stays reachable at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/"); await settle(page);
+    await expect(page.locator(".site-header__more")).toHaveCount(0);
+    const mobile = viewport.width < 896;
+    const navigation = page.locator(mobile ? ".site-header__mobile-nav" : ".site-header__main-nav");
+    if (mobile) await page.getByRole("button", { name: "Open navigation" }).click();
+    await expect(navigation.locator("a")).toHaveCount(5);
+    expect(await navigation.locator("a").evaluateAll((links) => links.map((link) => link.getAttribute("href")))).toEqual(navigationPaths);
+    for (const link of await navigation.locator("a").all()) {
+      await link.focus();
+      await expect(link).toBeFocused();
+      const box = await link.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 1);
+      expect(box!.y).toBeGreaterThanOrEqual(0);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height + 1);
+    }
+    if (mobile) {
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("button", { name: "Open navigation" })).toBeFocused();
+      await expect(page.locator("#main-content")).not.toHaveAttribute("inert");
+      await page.getByRole("button", { name: "Open navigation" }).click();
+    }
+    await navigation.locator('a[href="/work-with-nari/"]').focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/work-with-nari\//);
+    await settle(page);
+    if (mobile) await page.getByRole("button", { name: "Open navigation" }).click();
+    await expect(page.locator(mobile ? ".site-header__mobile-nav" : ".site-header__main-nav").locator('a[aria-current="page"]')).toHaveAttribute("href", "/work-with-nari/");
+  });
+}
+
+test("native navigation remains usable before enhancement or without JavaScript", async ({ browser }) => {
+  for (const failure of ["disabled-js", "blocked-header-module"] as const) {
+    const context = await browser.newContext({ javaScriptEnabled: failure !== "disabled-js", viewport: { width: 320, height: 568 } });
+    const page = await context.newPage();
+    if (failure === "blocked-header-module") await page.route(/\/assets\/SiteHeader\./, (route) => route.abort());
+    await page.goto("http://127.0.0.1:4175/");
+    const navigation = page.locator(".site-header__fallback-nav");
+    const summary = page.locator(".site-header__fallback > summary");
+    await expect(navigation).toBeHidden();
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    await expect(navigation).toBeVisible();
+    await expect(page.getByRole("button", { name: "Open navigation" })).toBeHidden();
+    expect(await navigation.locator("a").evaluateAll((links) => links.map((link) => link.getAttribute("href")))).toEqual(navigationPaths);
+    const destination = navigation.locator('a[href="/work-with-nari/"]');
+    await destination.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/work-with-nari\//);
+    await expect(page.locator("h1")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+    await context.close();
+  }
+});
+
+for (const open of [false, true]) {
+  test(`delayed header enhancement preserves geometry and ${open ? "an open menu" : "summary focus"}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    let resumeHeader: (() => void) | undefined;
+    const headerGate = new Promise<void>((resolve) => { resumeHeader = resolve; });
+    let intercepted = false;
+    await page.route(/\/assets\/SiteHeader\./, async (route) => {
+      intercepted = true;
+      await headerGate;
+      await route.continue();
+    });
+    try {
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+      await expect.poll(() => intercepted).toBe(true);
+      const geometry = () => page.locator(".site-header").evaluate((header) => ({
+        height: header.getBoundingClientRect().height,
+        mainTop: document.querySelector("main")!.getBoundingClientRect().top,
+      }));
+      const before = await geometry();
+      const summary = page.locator(".site-header__fallback > summary");
+      await summary.focus();
+      if (open) {
+        await page.keyboard.press("Enter");
+        await expect(page.locator(".site-header__fallback-nav")).toBeVisible();
+        expect(Math.abs((await geometry()).mainTop - before.mainTop)).toBeLessThan(1);
+      }
+      resumeHeader?.();
+      await settle(page);
+      const after = await geometry();
+      expect(Math.abs(after.height - before.height)).toBeLessThan(1);
+      expect(Math.abs(after.mainTop - before.mainTop)).toBeLessThan(1);
+      if (open) {
+        await expect(page.locator(".site-header__mobile-nav a").first()).toBeFocused();
+        await expect(page.getByRole("button", { name: "Close navigation" })).toHaveAttribute("aria-expanded", "true");
+        await expect(page.locator("#main-content")).toHaveAttribute("inert", "");
+        await page.keyboard.press("Escape");
+      }
+      await expect(page.getByRole("button", { name: "Open navigation" })).toBeFocused();
+    } finally {
+      resumeHeader?.();
+    }
+  });
+}
 
 test("static documents survive JavaScript and enhancement failure", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 568 } });

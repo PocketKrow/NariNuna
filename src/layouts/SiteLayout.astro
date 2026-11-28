@@ -2,7 +2,6 @@
 // One document shell owns metadata, early hero delivery, landmarks.
 import SiteHeader from "@/components/layout/SiteHeader.vue";
 import SiteFooter from "@/components/layout/SiteFooter.astro";
-import { primaryNavigation, footerNavigation } from "@/data/navigation";
 import { siteConfiguration, pageMetadata } from "../../scripts/site-metadata.mjs";
 import pages from "@/data/projectPages.json";
 import { environmentArtwork } from "@/data/artwork";
@@ -17,7 +16,6 @@ if (!page) throw new Error(`Unregistered Haven page: ${Astro.props.pageId}`);
 const metadata = pageMetadata(page, siteConfiguration());
 const secret = page.id === "prinnyCult";
 const preloadSources = page.hero ? heroSources(environmentArtwork[page.hero as keyof typeof environmentArtwork]) : [];
-const noScriptLinks = [...primaryNavigation, ...footerNavigation];
 ---
 
 <!doctype html>
@@ -67,18 +65,6 @@ const noScriptLinks = [...primaryNavigation, ...footerNavigation];
           Skip to content
         </a>
         <SiteHeader currentPath={page.path} client:load />
-        <noscript>
-          <style is:inline>
-            .nav-toggle {
-              display: none;
-            }
-          </style>
-          <nav class="no-script-navigation page-width" aria-label="Haven rooms">
-            {noScriptLinks.map(({ href, label }) => (
-              <a href={href}>{label}</a>
-            ))}
-          </nav>
-        </noscript>
         <main id="main-content" tabindex="-1">
           <slot />
         </main>
@@ -91,16 +77,5 @@ const noScriptLinks = [...primaryNavigation, ...footerNavigation];
   /* Astro's island host must not introduce boxes between existing grid/flex compositions. */
   astro-island {
     display: contents;
-  }
-  .no-script-navigation {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    padding-block: 1rem;
-  }
-  .no-script-navigation a {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
   }
 </style>
