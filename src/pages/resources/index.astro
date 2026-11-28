@@ -1,78 +1,13 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import RoomArrival from "@/components/astro/RoomArrival.astro";
-
-// Render three stable shelf fragments with curating copy. Category positions below must remain Nail desk, Creator shelf, Game pile.
-import RoomDiscovery from "@/components/ui/RoomDiscovery.vue";
-import { BookMarked } from "@lucide/vue";
-import { environmentArtwork } from "@/data/artwork";
-import { resourceCategories } from "@/data/content";
-
-const resourceShelves = [
-  { id: "nail-desk", category: resourceCategories[0] },
-  { id: "creator-shelf", category: resourceCategories[1] },
-  { id: "game-pile", category: resourceCategories[2] },
-];
+import RoomMoved from "@/components/astro/RoomMoved.astro";
 ---
 
 <SiteLayout pageId="resources">
-  <!-- Shelf fragments are public link contracts; curating descriptions are not product endorsements. -->
-  <RoomArrival room="resources" artwork={environmentArtwork.resources} description="A painted autumn library of books, creative tools, and helpful little Ghosties.">
-
-      <p class="eyebrow">
-        <BookMarked size={16} aria-hidden="true" /> the very helpful shelf
-      </p>
-      <h1>
-        Useful things.
-        <br />
-        <em>Chosen with care.</em>
-      </h1>
-      <p>
-        The shelves are sparse on purpose. Nothing gets a label until Nari has actually used it and wants to explain why
-        it belongs here.
-      </p>
-
-  </RoomArrival>
-  <!-- Keep the three shelves even while recommendations are being curated. -->
-  <section class="resource-library room-section page-width" aria-labelledby="shelf-title">
-    <header class="resource-library__index">
-      <p class="room-kicker">The collection</p>
-      <h2 id="shelf-title">
-        A little less searching.
-        <br />
-        <em>A little more making.</em>
-      </h2>
-      <p class="room-caption">Empty space beats a recommendation she cannot stand behind.</p>
-      <RoomDiscovery discoveryId="shelf-broadcast-stub" />
-    </header>
-    <div class="resource-library__shelves">
-      {resourceShelves.map((shelf, index) => (
-        <article id={shelf.id} class="resource-shelf">
-          <div class="resource-shelf__heading">
-            <span class="resource-shelf__number" aria-hidden="true">
-              0{index + 1}
-            </span>
-            <div>
-              <p class="room-kicker">{shelf.category.status}</p>
-              <h3>{shelf.category.title}</h3>
-            </div>
-          </div>
-          <p>{shelf.category.description}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-  <!-- Policy remains separate from the curating shelves; no endorsements are implied. -->
-  <section class="resource-review page-width" aria-label="Recommendation policy">
-    <div class="shelf-policy">
-      <BookMarked size={24} aria-hidden="true" />
-      <div>
-        <h2>A recommendation should earn its place.</h2>
-        <p>Nari's picks will include her own context and clear disclosures for any paid or affiliate relationship.</p>
-      </div>
-    </div>
-  </section>
+  <div id="nail-desk">
+    <RoomMoved title="A smaller shelf, closer to the making." description="Nari's tools and recommendations are still being curated. The learning note now lives beside her practice at the nail desk." href="/nail-studio/#learning-shelf" label="Visit the learning shelf">
+      <p id="creator-shelf">For the on-air side of the Haven, <a href="/streams/">visit the broadcast desk</a>.</p>
+      <p id="game-pile">Looking for a little game chaos? <a href="/streams/#selected-moments">Start with a stream moment</a>.</p>
+    </RoomMoved>
+  </div>
 </SiteLayout>
-<style lang="scss">
-  @use "../../styles/rooms/resources.scss";
-</style>

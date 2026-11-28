@@ -1,18 +1,15 @@
-// Canonical document destinations and visibility groups. Header composes principal/More links; the secret room is intentionally absent.
+// Five destinations own the public journey; supporting content lives in those rooms.
 import type { NavigationItem } from "@/types/content";
 
 export const primaryNavigation: NavigationItem[] = [
-  { label: "Home", href: "/" },
   { label: "Meet Nari", href: "/meet-nari/" },
   { label: "Streams", href: "/streams/" },
+  { label: "Nail Studio", shortLabel: "Nails", href: "/nail-studio/" },
   { label: "The Haven", shortLabel: "Haven", href: "/haven/" },
-  { label: "Work With Nari", shortLabel: "Work", href: "/work-with-nari/" },
-  { label: "Resources", href: "/resources/" },
-  { label: "Nail Studio", shortLabel: "Nails", href: "/nail-studio/" }
+  { label: "Work With Nari", shortLabel: "Work with Nari", href: "/work-with-nari/" }
 ];
 
 export const footerNavigation: NavigationItem[] = [
-  { label: "Story Time", href: "/stories/" },
-  { label: "Support", href: "/support/" },
+  { label: "Support Nari", href: "/haven/#support" },
   { label: "Credits", href: "/credits/" }
 ];

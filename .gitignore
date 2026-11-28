@@ -47,3 +47,6 @@ review-evidence/
 review-base/
 review-candidate/
 review-base-source/
+
+# Local task scripts and rendered inspection captures.
+/work/

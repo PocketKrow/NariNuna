@@ -2,9 +2,8 @@
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import RoomArrival from "@/components/astro/RoomArrival.astro";
 
-// Present self-taught practice and the illustrated desk honestly. Keep the real-photo hold and exact resource-shelf destination.
+// Practice, the real-photo hold and the compact learning shelf now share one room.
 import ArtworkCreditLink from "@/components/art/ArtworkCreditLink.vue";
-import RoomDiscovery from "@/components/ui/RoomDiscovery.vue";
 import { ArrowRight, Paintbrush } from "@lucide/vue";
 import GhostieArt from "@/components/art/GhostieArt.vue";
 import { environmentArtwork } from "@/data/artwork";
@@ -24,10 +23,11 @@ import { environmentArtwork } from "@/data/artwork";
         </h1>
         <p>Nari is self-taught, still practicing, and learning one tiny detail at a time.</p>
 
+        <a class="button button--ember" href="#nari-workbench">Pull up to the workbench <ArrowRight size={17} aria-hidden="true" /></a>
         <ArtworkCreditLink creditId="website-storybook-artwork" />
 
   </RoomArrival>
-  <section class="studio-workbench room-section page-width" aria-labelledby="workbench-title">
+  <section id="nari-workbench" class="studio-workbench room-section page-width" aria-labelledby="workbench-title">
     <header class="room-heading">
       <div>
         <p class="room-kicker">Polish · practice · a little patience</p>
@@ -40,34 +40,30 @@ import { environmentArtwork } from "@/data/artwork";
       <p>Color, tiny details, glitter experiments, and honest practice on her own nails.</p>
     </header>
     <div class="studio-workbench__spread">
-      <!-- This hold remains until real, approved photographs replace the illustrative workspace. -->
-      <div class="studio-portfolio-hold">
-        <GhostieArt variant="study" sizes="128px" />
-        <div>
-          <p class="room-kicker">The real-work collection</p>
-          <h3>The gallery is waiting for the real thing.</h3>
-          <p>
-            Nari's own approved photographs will go here. The desk above is a workspace illustration.
-          </p>
-        </div>
-      </div>
       <div class="studio-workbench__notes" data-surface="paper">
         <article>
           <p class="room-kicker">The practice</p>
           <h3>A little better, one set at a time.</h3>
           <p>Personal practice on her own nails, with room to experiment and learn.</p>
         </article>
-        <article>
+        <article id="learning-shelf">
           <p class="room-kicker">The learning</p>
           <h3>Tools for the next set.</h3>
-          <p>Tools and recommendations are still being curated.</p>
-          <a class="text-link" href="/resources/#nail-desk">
-            Nail desk shelf · still curating <ArrowRight size={16} aria-hidden="true" />
-          </a>
+          <p>Nail tools, creative resources, and game picks are still being curated. Future recommendations will include Nari's own context and clear disclosures for any paid or affiliate relationship.</p>
         </article>
       </div>
+      <!-- This hold remains until real, approved photographs replace the illustrative workspace. -->
+      <div class="studio-portfolio-hold">
+        <GhostieArt variant="study" sizes="64px" />
+        <div>
+          <p class="room-kicker">The real-work collection</p>
+          <h3>Real work belongs here.</h3>
+          <p>
+            Nari's own photographs will go here when they're ready to share. The desk above is an illustration of the workspace.
+          </p>
+        </div>
+      </div>
     </div>
-    <RoomDiscovery discoveryId="workbench-bookmark" />
     <p class="studio-scope">
       Self-taught nail art and personal practice. No salon services or bookings; educational content is not medical
       advice.
@@ -76,4 +72,7 @@ import { environmentArtwork } from "@/data/artwork";
 </SiteLayout>
 <style lang="scss">
   @use "../../styles/rooms/nails.scss";
+</style>
+<style>
+  #learning-shelf { scroll-margin-top: calc(var(--header-height) + 1rem); }
 </style>

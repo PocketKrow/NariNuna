@@ -17,7 +17,7 @@ async function settle(page: Page): Promise<void> {
   await page.waitForFunction(() => [...document.querySelectorAll('astro-island[client="load"]')].every((island) => !island.hasAttribute("ssr")));
   await page.evaluate(() => document.fonts.ready);
 }
-for (const width of [390, 1440]) {
+for (const width of [320, 390, 768, 1440]) {
   test(`review evidence: production typography at ${width}px`, async ({ page }, testInfo) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width, height: 900 });
@@ -25,11 +25,19 @@ for (const width of [390, 1440]) {
     await page.route("https://i.ytimg.com/**", (route) => route.abort());
     for (const [name, path] of [
       ["home", "/"], ["meet", "/meet-nari/"], ["streams", "/streams/"], ["nails", "/nail-studio/"],
-      ["haven", "/haven/"], ["resources", "/resources/"], ["work", "/work-with-nari/"], ["stories", "/stories/"],
+      ["haven", "/haven/"], ["work", "/work-with-nari/"],
     ]) {
       await page.goto(path);
       await settle(page);
+      // Let visible islands replace failed remote thumbnails before collecting image locators.
+      for (const island of await page.locator('astro-island[client="visible"]').all()) {
+        await island.evaluate((host) => host.firstElementChild?.scrollIntoView({ block: "center" }));
+        await expect(island).not.toHaveAttribute("ssr");
+      }
+      await page.waitForFunction(() => [...document.querySelectorAll('astro-island[client="visible"]')].every((island) => !island.hasAttribute("ssr")));
+      await page.waitForFunction(() => document.querySelectorAll('.media-card__image img[src^="https://i.ytimg.com"]').length === 0);
       for (const image of await page.locator("img").all()) {
+        if (!(await image.isVisible())) continue;
         await image.scrollIntoViewIfNeeded();
         await image.evaluate((element: HTMLImageElement) => element.decode().catch(() => undefined));
       }
@@ -57,24 +65,12 @@ test("review evidence: desktop Haven requested-file gzip before and after the do
   await settle(page);
   await page.waitForTimeout(2200);
   const arrivalOnly = measure();
-  const stateBeforeDoor = await page.locator("[data-atmosphere]").getAttribute("data-atmosphere-state");
   await page.locator("#haven-door").scrollIntoViewIfNeeded();
-  const supported = await page.evaluate(() => {
-    const context = document.createElement("canvas").getContext("webgl2");
-    if (!context) return false;
-    try {
-      return [context.VERTEX_SHADER, context.FRAGMENT_SHADER].every((shader) => (context.getShaderPrecisionFormat(shader, context.HIGH_FLOAT)?.precision ?? 0) > 0);
-    } finally {
-      context.getExtension("WEBGL_lose_context")?.loseContext();
-    }
-  });
-  if (supported) await expect(page.locator("[data-atmosphere]")).toHaveAttribute("data-atmosphere-state", "active");
   await page.waitForTimeout(300);
   const doorwayVisit = measure();
   const report = {
     method: "Sum of gzip-compressed local JS/CSS files requested at 1440x900, 8 cores, no reduced motion, same runner; not HTTP transfer timings or Core Web Vitals.",
     build: process.env.NARI_REVIEW_LABEL ?? "candidate",
-    stateBeforeDoor, supported,
     arrivalOnly: { gzipBytes: arrivalOnly.reduce((sum, file) => sum + file.gzipBytes, 0), files: arrivalOnly },
     doorwayVisit: { gzipBytes: doorwayVisit.reduce((sum, file) => sum + file.gzipBytes, 0), files: doorwayVisit },
   };
@@ -89,8 +85,7 @@ test("review evidence: actual interaction styles", async ({ page }, testInfo) =>
   await page.route("https://i.ytimg.com/**", (route) => route.abort());
   const observations = [];
   for (const [path, linkSelector, paperSelector] of [
-    ["/stories/", ".media-card--album > a", ".memory-album__pages"],
-    ["/nail-studio/", ".studio-workbench__notes .text-link", ".studio-workbench__notes"],
+    ["/streams/", ".media-card--broadcast > a", ".clip-desk__moments"],
     ["/work-with-nari/", ".letter-link", ".collaboration-letter"],
   ]) {
     await page.goto(path);

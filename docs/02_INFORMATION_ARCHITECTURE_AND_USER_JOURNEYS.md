@@ -1,5 +1,13 @@
 # Information Architecture and User Journeys
 
+## Current V1 navigation — 28 November 2026
+
+The brand returns Home. Meet Nari → Streams → Nail Studio → The Haven → Work With Nari are five direct ordinary links on desktop and in one mobile drawer. There is no More submenu. Supporting links are Support Nari (`/haven/#support`) and Credits. The same links remain available before hydration, with JavaScript disabled, or if the navigation module fails.
+
+Streams owns all selected clips; `/stories/` is a bookmark bridge. Nail Studio owns the compact, honestly still-curating learning shelf; `/resources/` retains its three old fragments as a bridge. Haven owns free support and the subordinate optional wishlist; `/support/` is a bridge. These three documents carry no hero preload or public sitemap entry. The seven indexable destinations are Home, the five principal rooms, and Credits. New navigation never promotes an empty shelf or a second copy of the clips.
+
+First visit: meet Nari in the painted Home arrival → sample a clip or choose a room → read Haven values before community entry. Collaborator visit: Work With Nari is directly reachable from the shared navigation and Home closing note → read fits and brief requirements → use the existing public profiles until a professional inbox is approved. This section and ADR-013 supersede the historical navigation below.
+
 > **20 October 2026 refinement:** [Document 45](45_COHESIVE_REFINEMENT.md) owns current paper interaction/focus tokens, Home → Haven introduction → charter → door, shared Streams/Story Time collection labels and truthful curating-shelf links. Routes, content approval boundaries and Main's visual foundation remain. Historical descriptions below are not fresh validation.
 
 **Status:** `LOCKED` route model; content depth still evolving  
