@@ -1,3 +1,5 @@
+export const nailSalonUrl = "https://www.amazon.com/shop/profile/amzn1.account.AE2OHCTPJ2UF3PZJXZERPDTGRJJQ";
+
 export type NailCollectionId = "beginner" | "art" | "gel" | "supplies";
 
 interface NailProduct {

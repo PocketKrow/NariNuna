@@ -4,8 +4,9 @@ import RoomArrival from "@/components/astro/RoomArrival.astro";
 import ArtworkCreditLink from "@/components/art/ArtworkCreditLink.vue";
 import { ArrowRight, ArrowUpRight, ChevronDown, Droplet, Paintbrush, ShieldCheck, Sparkles, Toolbox } from "@lucide/vue";
 import GhostieArt from "@/components/art/GhostieArt.vue";
-import { environmentArtwork } from "@/data/artwork";
-import { nailCollections, type NailCollectionId } from "@/data/nailProducts";
+import ResponsiveArtwork from "@/components/art/ResponsiveArtwork.vue";
+import { communityGhostieArtwork, environmentArtwork } from "@/data/artwork";
+import { nailCollections, nailSalonUrl, type NailCollectionId } from "@/data/nailProducts";
 
 const collectionIcons = {
   beginner: Paintbrush,
@@ -16,6 +17,17 @@ const collectionIcons = {
 ---
 
 <SiteLayout pageId="nailStudio">
+  <div class="studio-storefront page-width">
+    <a class="studio-storefront__link" href={nailSalonUrl} rel="noreferrer">
+      <ResponsiveArtwork artwork={communityGhostieArtwork.nailTech} alt="" sizes="56px" loading="eager" />
+      <span class="studio-storefront__label">
+        <strong>Nari Nuna’s Nail Salon</strong>
+        <span>View the full collection on Amazon</span>
+      </span>
+      <span class="studio-storefront__arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
+    </a>
+  </div>
+
   <!-- Illustrated atmosphere leads into practice notes and an honest real-work hold; artwork is not portfolio evidence. -->
   <RoomArrival room="nails" artwork={environmentArtwork.nails} description="Nari paints a practice tip at her illustrated autumn workbench while a Ghostie studies a polish bottle. This is atmosphere, not a nail portfolio.">
 
@@ -95,7 +107,7 @@ const collectionIcons = {
       <ShieldCheck size={22} aria-hidden="true" />
       <div>
         <h2 id="studio-disclosure-title">A note on links and safety</h2>
-        <p>These picks are unsponsored. Every product link goes directly to Amazon.com, where Amazon's privacy policy applies. Check the listing for current details and availability.</p>
+        <p>These picks are unsponsored. The Nail Salon and product links go directly to Amazon.com, where Amazon's privacy policy applies. Check each listing for current details and availability.</p>
         <p>Follow the manufacturer's instructions for use. Nari shares her own nail practice for learning and inspiration. It’s not medical advice or a salon service.</p>
       </div>
     </div>

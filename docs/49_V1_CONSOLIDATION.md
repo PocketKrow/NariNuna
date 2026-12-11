@@ -72,7 +72,9 @@ The managed desktop reserves port 8080 once its browser starts. The default-port
 
 **Record ID** `CONTENT-2026-NAIL-CATALOG` · **State** Draft for PR #39 review · **Drafted** 2026-12-11
 
-The supplied `narinuna-nail-products.md` identifies 64 products and the exact direct US Amazon listing for each. The requester confirmed that these are unsponsored supplies Nari uses on her own nails. The review shelf presents the retained display names by collection at `/nail-studio/#learning-shelf`. It omits saved prices, original storefront profile links, and product photos. No website-cleared photos were supplied. Collection icons describe the groups.
+The supplied `narinuna-nail-products.md` identifies 64 products and the exact direct US Amazon listing for each. The requester confirmed that these are unsponsored supplies Nari uses on her own nails. The review shelf presents the retained display names by collection at `/nail-studio/#learning-shelf`. It omits saved prices and product photos. No website-cleared photos were supplied. Collection icons describe the groups.
+
+At Nari's request, a centered link above the studio painting opens the full Nail Salon collection on Amazon. The link uses the supplied profile path without sharing parameters, follows the shelf's no-referrer policy and reuses the local nail-tech Ghostie. The destination lives alongside the listings in `src/data/nailProducts.ts`.
 
 The rendered page includes the direct destination, Amazon privacy and product safety note, and unsponsored wording. Product links use same-tab, no-referrer navigation. The shelf uses no Amazon embeds, requests, or client-side code. The older Resources URL still leads to the shelf, and the workbench still holds a place for Nari's real nail work.
 

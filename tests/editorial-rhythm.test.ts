@@ -29,7 +29,10 @@ describe("room reading order", () => {
     const links = [...html.matchAll(/href="https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})" rel="noreferrer"/g)];
     expect(links).toHaveLength(64);
     expect(new Set(links.map(([, asin]) => asin)).size).toBe(64);
-    expect(html.match(/https:\/\/www\.amazon\.com\//g)).toHaveLength(64);
+    const storefront = 'href="https://www.amazon.com/shop/profile/amzn1.account.AE2OHCTPJ2UF3PZJXZERPDTGRJJQ" rel="noreferrer"';
+    expect(html).toContain(storefront);
+    expect(html.indexOf(storefront)).toBeLessThan(html.indexOf("<h1"));
+    expect(html.match(/https:\/\/www\.amazon\.com\//g)).toHaveLength(65);
     expect(html).not.toMatch(/<iframe|src="[^"]*(?:amazon\.com|media-amazon\.com)/i);
     expect(html.indexOf('id="learning-shelf"')).toBeLessThan(html.indexOf('id="studio-disclosure-title"'));
     expect(html).toContain("These picks are unsponsored.");

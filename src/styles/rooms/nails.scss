@@ -1,3 +1,79 @@
+.studio-storefront {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding-block-start: clamp(1rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 36rem) {
+  .studio-storefront::before,
+  .studio-storefront::after {
+    content: "";
+    flex: 1;
+    max-inline-size: 15rem;
+    block-size: 1px;
+    background: linear-gradient(to right, transparent, var(--storybook-gold));
+  }
+
+  .studio-storefront::after { transform: scaleX(-1); }
+}
+
+.studio-storefront__link {
+  display: grid;
+  grid-template-columns: clamp(2.25rem, 12vw, 3.5rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  padding: 0.55rem clamp(0.75rem, 3vw, 1.5rem);
+  color: var(--cream);
+  background: linear-gradient(115deg, var(--bg-soft), var(--storybook-plum));
+  border: 1px solid var(--storybook-gold);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 3px var(--bg-raised), 0 0.25rem 0 var(--bg-inset);
+  text-decoration: none;
+}
+
+.studio-storefront__label {
+  display: grid;
+  gap: 0.2rem;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.studio-storefront__label strong {
+  color: var(--storybook-gold);
+  font: 600 clamp(1.1rem, 3vw, 1.4rem)/1.2 var(--font-display);
+}
+
+.studio-storefront__arrow {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ember);
+  color: var(--ink);
+}
+
+.studio-storefront__link:is(:hover, :focus-visible) .studio-storefront__arrow {
+  background: var(--cream);
+}
+
+// Give enlarged text the full button width when the icons would split words.
+@container (max-width: 16rem) {
+  .studio-storefront__link {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+
+  .studio-storefront__link :global(img),
+  .studio-storefront__arrow { display: none; }
+  .studio-storefront__label span { text-decoration: underline; }
+}
+
 // Warm paper and plum dividers carry the studio's workbench material into the shelf.
 .nail-shelf__collections {
   display: grid;
