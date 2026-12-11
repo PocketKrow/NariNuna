@@ -68,6 +68,7 @@ Current data modules:
 | `navigation.ts` | Primary and footer routes | Uniqueness, Home presence, trailing slash |
 | `socials.ts` | Public social links + Twitch/Discord/Throne constants | HTTPS, unique URLs, date shape |
 | `media.ts` | Three outbound YouTube Shorts | Count, ID uniqueness, Shorts URL, thumbnail origin, general rating |
+| `nailProducts.ts` | Four nail collections of display brands, titles, and ASINs | Typed local records, rendered unique direct Amazon links without tags, and disclosure |
 | `content.ts` | Community values, resource categories, identity pillars | TypeScript only |
 | `artCredits.json` + `artCredits.ts` | Public-safe credit groups, asset-family dispositions and page-visible records | TypeScript projection, standalone validator and Vitest mutation/rendering tests |
 

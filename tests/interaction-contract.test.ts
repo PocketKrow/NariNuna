@@ -62,7 +62,7 @@ describe("client-feedback interaction contracts", () => {
     expect(home).not.toContain("haven-landing__rooms");
     expect(home).not.toContain('number: "01"');
     expect(nails).toContain('id="learning-shelf"');
-    expect(nails).toContain("Nail tools, creative resources, and game picks are still being curated.");
+    expect(nails).toContain('href="#learning-shelf"');
     expect(nails).not.toContain('href="/resources/');
   });
 
@@ -157,7 +157,7 @@ describe("client-feedback interaction contracts", () => {
       expect(source).not.toContain("resource-samples");
     }
     expect(page).toContain('href="/nail-studio/#learning-shelf"');
-    expect(nails).toContain("clear disclosures for any paid or affiliate relationship");
+    expect(nails).toContain("These picks are unsponsored.");
   });
 
   it("keeps icon buttons uniform and disables new motion when reduced motion is requested", () => {

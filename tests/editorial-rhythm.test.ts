@@ -23,12 +23,17 @@ describe("room reading order", () => {
     expect(html).not.toMatch(/<iframe|<video|autoplay|No pretend live schedule/);
   });
 
-  it("omits client samples while retaining the honest curating state", async () => {
+  it("renders the 64 catalog destinations without affiliate tags or Amazon embeds", () => {
     const html = readFileSync(`dist/${NailsPage}`, "utf8");
     expect(html).not.toMatch(/Client preview|Demonstration only:|Demo entry|Practice-station reset/);
-    expect(html).toContain("Nail tools, creative resources, and game picks are still being curated.");
-    expect(html).toContain("Future recommendations will include Nari's own context");
-    expect(html).toContain("clear disclosures for any paid or affiliate relationship.");
+    const links = [...html.matchAll(/href="https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})" rel="noreferrer"/g)];
+    expect(links).toHaveLength(64);
+    expect(new Set(links.map(([, asin]) => asin)).size).toBe(64);
+    expect(html.match(/https:\/\/www\.amazon\.com\//g)).toHaveLength(64);
+    expect(html).not.toMatch(/<iframe|src="[^"]*(?:amazon\.com|media-amazon\.com)/i);
+    expect(html.indexOf('id="learning-shelf"')).toBeLessThan(html.indexOf('id="studio-disclosure-title"'));
+    expect(html).toContain("These picks are unsponsored.");
+    expect(html).toContain("privacy policy applies");
   });
 
   it("puts free support before the wishlist and preserves the boundary", async () => {

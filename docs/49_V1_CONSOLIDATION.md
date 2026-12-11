@@ -67,3 +67,15 @@ The hosted preview's Netlify review drawer injected a fixed 780x48px iframe over
 The first remote run passed Node 22 repository checks, all eight visual baselines, both paired captures and preview deployment, but Chromium and Firefox both found the same Haven overflow at 390px with 200% text. DejaVu Serif reproduced it locally: the fixed companion column left too little heading width. The support welcome now wraps its companion and copy according to available space. A font-variation regression covers DejaVu Serif, Liberation Serif and generic serif. Six focused checks, including both unchanged Haven baselines, passed after the correction.
 
 The managed desktop reserves port 8080 once its browser starts. The default-port startup test explicitly skips only when that port is already occupied; the injected-port/runtime tests continue to run. The follow-up local unit run passed 105 tests with that single infrastructure skip, plus HTTP verification. Remote CI owns the free-port Node 22 result for the delivered revision.
+
+## Nail Studio catalog review
+
+**Record ID** `CONTENT-2026-NAIL-CATALOG` · **State** Draft for PR #39 review · **Drafted** 2026-12-11
+
+The supplied `narinuna-nail-products.md` identifies 64 products and the exact direct US Amazon listing for each. The requester confirmed that these are unsponsored supplies Nari uses on her own nails. The review shelf presents the retained display names by collection at `/nail-studio/#learning-shelf`. It omits saved prices, original storefront profile links, and product photos. No website-cleared photos were supplied. Collection icons describe the groups.
+
+The rendered page includes the direct destination, Amazon privacy and product safety note, and unsponsored wording. Product links use same-tab, no-referrer navigation. The shelf uses no Amazon embeds, requests, or client-side code. The older Resources URL still leads to the shelf, and the workbench still holds a place for Nari's real nail work.
+
+Node 22 passed the 12-page build, 106 repository tests, and HTTP artifact verification. Chromium exercise opened all collections at 320, 390, 768 and 1440px, including with text enlarged to 200%, with no overflow or outside requests. The two Nail Studio baselines were refreshed after visual review. Automated Amazon listing requests returned HTTP 503, so live listing availability remains unverified.
+
+Final public wording approval stays with Nari. Recheck product listings and any change in material relationship at release. Review website rights, credit, and privacy records before adding product photos. To remove a listing, edit its ASIN record in `src/data/nailProducts.ts` and update the catalog count assertions.

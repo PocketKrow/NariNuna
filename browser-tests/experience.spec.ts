@@ -97,6 +97,41 @@ test("navigation and every doorway state pass axe", async ({ page }) => {
 
 const navigationPaths = ["/meet-nari/", "/streams/", "/nail-studio/", "/haven/", "/work-with-nari/"];
 
+test.describe("Nail Studio shelf", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 568 } });
+
+  test("opens collections by keyboard and follows a product without sending a referrer", async ({ page }) => {
+    const requests: string[] = [];
+    const listing = "https://www.amazon.com/dp/B0DJQGC34H";
+    await page.route("https://www.amazon.com/**", async (route) => {
+      requests.push(route.request().url());
+      await route.fulfill({ body: "Amazon listing fixture" });
+    });
+    await page.goto("/nail-studio/#learning-shelf");
+    const categories = page.locator("#learning-shelf details");
+    await expect(categories).toHaveCount(4);
+    await expect(page.locator("#learning-shelf details[open]")).toHaveCount(0);
+    const nailArt = categories.filter({ hasText: "Seasonal stickers" });
+    const summary = nailArt.locator("summary");
+    const product = nailArt.getByRole("link", { name: /Snowflake Nail Stickers.*Amazon/ });
+    await expect(nailArt.locator("a").first()).toBeHidden();
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    await expect(product).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(product).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    expect(requests).toEqual([]);
+    const [request] = await Promise.all([
+      page.waitForRequest(listing),
+      page.keyboard.press("Enter"),
+    ]);
+    await expect(page).toHaveURL(listing);
+    expect(request.headers().referer).toBeUndefined();
+    expect(requests).toEqual([listing]);
+  });
+});
+
 test("Haven support reflows with enlarged text across system serif fonts", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 568 });
   await page.emulateMedia({ reducedMotion: "reduce" });

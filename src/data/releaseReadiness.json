@@ -6,7 +6,7 @@
     { "id": "final-nari-content-approval", "category": "content", "status": "pending", "summary": "Final public wording approval is not recorded; reconcile Nari’s actual approval evidence before release.", "releaseBlocking": true },
     { "id": "identity-canon-approval", "category": "content", "status": "pending", "summary": "The public identity and canon relationship still needs Nari's decision.", "releaseBlocking": true },
     { "id": "real-nail-studio-content", "category": "content", "status": "pending", "summary": "The flagship Nail Studio does not yet contain Nari's approved real work.", "releaseBlocking": true },
-    { "id": "approved-resources", "category": "content", "status": "pending", "summary": "Resource recommendations remain intentionally curated; the compact learning shelf now lives in Nail Studio.", "releaseBlocking": false },
+    { "id": "approved-resources", "category": "content", "status": "pending", "summary": "Nail Studio contains the supplied unsponsored catalog for review. Final public wording and listing review are pending.", "releaseBlocking": false },
     { "id": "approved-story-content", "category": "content", "status": "pending", "summary": "Personal stories remain intentionally omitted pending Nari's input; selected stream clips live in Streams.", "releaseBlocking": false },
     { "id": "professional-contact-route", "category": "content", "status": "pending", "summary": "A dedicated public professional contact route has not been approved.", "releaseBlocking": true },
     { "id": "canonical-discord-destination", "category": "content", "status": "manual-review", "summary": "The Discord destination must be reverified immediately before release.", "releaseBlocking": true },

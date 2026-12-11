@@ -88,10 +88,10 @@ Migration note: the former page-local gateway data and postcard rail were remove
 | Content | Current state | Blocker/action |
 |---|---|---|
 | Environment hero | Original placeholder | Final environment adoption/replacement |
-| Gallery/process/tool pillars | Page-local holds | Approved content model |
-| Gallery | Numbered empty-state frames | Real nail images, labels, rights, privacy |
+| Workbench | Short note on self-taught practice | Approved guides and process photos |
+| Gallery | Page-local photo hold | Real nail images, labels, rights, privacy |
 | Education | Scope statement only | Approved guides, sources, safety wording |
-| Resources/products | No published items | Nari use/review + relationship disclosure |
+| Resources/products | 64 unsponsored picks in `src/data/nailProducts.ts` for PR review | [Catalog provenance and remaining publication review](49_V1_CONSOLIDATION.md#nail-studio-catalog-review) |
 
 Never migrate generated nail examples into this inventory as production work.
 

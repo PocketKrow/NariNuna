@@ -42,7 +42,7 @@
     "title": "Nail Studio",
     "socialImage": "/media/storybook/share/nari-nails-social.jpg",
     "hero": "nails",
-    "description": "Step into Nari's Nail Studio for creative process notes, future galleries, tools, and self-taught nail-art learning.",
+    "description": "Browse the nail art, gels, tools, and beginner supplies Nari uses for her self-taught nail practice.",
     "socialDescription": "Tiny canvases, big Nari energy, and a self-taught creative doing things her way.",
     "routeName": "nail-studio",
     "source": "nail-studio/index.astro"
