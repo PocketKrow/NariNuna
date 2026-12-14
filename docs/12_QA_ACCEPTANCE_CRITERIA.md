@@ -161,6 +161,8 @@ Also test 200% text zoom and 400% page zoom rather than treating fixed widths as
 - [ ] Every image has rights/credit/metadata/privacy record and good responsive detail.
 - [ ] Techniques/materials/education are factual and scoped.
 - [ ] No service, licensure, client, sanitation guarantee, or medical inference.
+- [ ] Each product collection can be opened with keyboard, touch, and JavaScript disabled.
+- [ ] The shelf sends no requests to Amazon before navigation. Product links match the source ASINs and use no-referrer navigation.
 
 ### The Haven
 

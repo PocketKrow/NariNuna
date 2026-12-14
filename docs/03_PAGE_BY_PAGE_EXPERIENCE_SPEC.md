@@ -205,23 +205,23 @@ Each media moment requires unique ID, title, description, platform, HTTPS source
 
 ## Nail Studio — `/nail-studio/`
 
-**Implementation:** `nail-studio/index.html`, `src/pages/NailStudioPage.vue`  
+**Implementation:** `src/pages/nail-studio/index.astro`<br />
 **Primary audience:** Nail learners, craft-curious viewers, collaborators  
 **Job:** Treat Nari's self-taught practice as flagship creative and educational work without inventing professional services.  
 **Emotional outcome:** “This craft is taken seriously, and the limits are honest.”
 
 ### Required sequence
 
-1. Tactile studio atmosphere hero.
-2. Gallery, process notes, and tool-cabinet pillars.
-3. Reserved real-work gallery.
-4. Scope and safety note.
+1. Centered link to Nari Nuna’s Nail Salon on Amazon, followed by the illustrated studio hero.
+2. Nail picks at `#learning-shelf`, grouped into four native disclosures.
+3. Workbench note and reserved real-work gallery at `#nari-workbench`.
+4. Amazon destination, unsponsored relationship, privacy, and safety note.
 
 ### Action hierarchy
 
-- Primary after content exists: approved gallery or guide.
-- Secondary: related Resources.
-- Never: Book now, services, clients, salon, consultation, medical advice.
+- Open the full collection on Amazon or browse the nail picks by category. Individual product cards link directly to Amazon.com.
+- Secondary: browse any future approved gallery or guide from the workbench.
+- The Nail Salon name identifies the Amazon collection. Avoid service, booking, client, consultation, or medical claims.
 
 ### Asset and content dependencies
 

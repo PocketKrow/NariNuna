@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 const WorkPage = "work-with-nari/index.html";
 const StreamsPage = "streams/index.html";
-const ResourcesPage = "resources/index.html";
-const SupportPage = "support/index.html";
+const NailsPage = "nail-studio/index.html";
+const HavenPage = "haven/index.html";
 
 // Protect visitor journeys in rendered output, rather than historical CSS spellings.
 describe("room reading order", () => {
@@ -23,16 +23,29 @@ describe("room reading order", () => {
     expect(html).not.toMatch(/<iframe|<video|autoplay|No pretend live schedule/);
   });
 
-  it("omits client samples while retaining the honest curating state", async () => {
-    const html = readFileSync(`dist/${ResourcesPage}`, "utf8");
+  it("renders the 64 catalog destinations without affiliate tags or Amazon embeds", () => {
+    const html = readFileSync(`dist/${NailsPage}`, "utf8");
     expect(html).not.toMatch(/Client preview|Demonstration only:|Demo entry|Practice-station reset/);
-    expect(html).toContain("The shelves are sparse on purpose");
-    expect(html).toContain("Empty space beats a recommendation");
-    expect(html).toContain("A recommendation should earn its place.");
+    const links = [...html.matchAll(/href="https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})" rel="noreferrer"/g)];
+    expect(links).toHaveLength(64);
+    expect(new Set(links.map(([, asin]) => asin)).size).toBe(64);
+    const storefront = 'href="https://www.amazon.com/shop/profile/amzn1.account.AE2OHCTPJ2UF3PZJXZERPDTGRJJQ" rel="noreferrer"';
+    expect(html).toContain(storefront);
+    const bannerEnd = html.indexOf("</section>", html.indexOf("<h1"));
+    expect(bannerEnd).toBeGreaterThan(0);
+    expect(html.indexOf(storefront)).toBeGreaterThan(bannerEnd);
+    expect(html.indexOf(storefront)).toBeLessThan(html.indexOf('id="learning-shelf"'));
+    expect(html.match(/https:\/\/www\.amazon\.com\//g)).toHaveLength(65);
+    expect(html).not.toMatch(/<iframe|src="[^"]*(?:amazon\.com|media-amazon\.com)/i);
+    expect(html.indexOf('id="learning-shelf"')).toBeLessThan(html.indexOf('id="studio-disclosure-title"'));
+    expect(html).toContain("These picks are unsponsored.");
+    expect(html).toContain("privacy policy applies");
   });
 
   it("puts free support before the wishlist and preserves the boundary", async () => {
-    const html = readFileSync(`dist/${SupportPage}`, "utf8");
+    const html = readFileSync(`dist/${HavenPage}`, "utf8");
+    expect(html).toContain('id="support"');
+    expect(html).toContain("You never need to spend money to belong here.");
     expect(html.indexOf("Just be here")).toBeLessThan(html.indexOf("There's a wishlist, too."));
     expect(html).toContain("Financial support never buys access");
     expect(html).not.toMatch(/<form|<iframe/);

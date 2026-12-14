@@ -1,0 +1,125 @@
+---
+import { Search, X } from "@lucide/vue";
+---
+<!-- Only expose search once it's connected. The four native collections work independently. -->
+<nail-search hidden>
+  <div class="search-box">
+    <Search size={19} aria-hidden="true" />
+    <input type="search" aria-label="Search nail picks" placeholder="Search by product or brand" aria-controls="nail-collections" />
+    <button type="button" aria-label="Clear search" hidden><X size={19} aria-hidden="true" /></button>
+  </div>
+  <span role="status"></span>
+</nail-search>
+
+<script>
+  class NailSearch extends HTMLElement {
+    private listeners?: AbortController;
+
+    connectedCallback() {
+      const input = this.querySelector("input");
+      const clear = this.querySelector("button");
+      const status = this.querySelector('[role="status"]');
+      const shelf = document.getElementById("nail-collections");
+      if (!input || !clear || !status || !shelf) return;
+
+      const collections = Array.from(shelf.querySelectorAll("details"), (group) => ({
+        group,
+        count: group.querySelector(".nail-collection__count"),
+        wasOpen: group.open,
+        products: Array.from(group.querySelectorAll("li"), (item) => ({
+          item,
+          text: [".nail-product__brand", ".nail-product__title"]
+            .map((selector) => item.querySelector(selector)?.textContent).join(" ").toLowerCase()
+        }))
+      }));
+
+      let filtering = false;
+      const filter = () => {
+        const query = input.value.trim().toLowerCase();
+        const terms = query.split(/\s+/);
+        let total = 0;
+        for (const collection of collections) {
+          const { group, count, products } = collection;
+          if (!filtering) collection.wasOpen = group.open;
+          let matches = 0;
+          for (const { item, text } of products) {
+            item.hidden = !terms.every((term) => text.includes(term));
+            if (!item.hidden) matches++;
+          }
+          group.hidden = !matches;
+          group.open = query ? matches > 0 : collection.wasOpen;
+          if (count) count.textContent = matches === 1 ? "1 item" : matches + " items";
+          total += matches;
+        }
+        filtering = !!query;
+        clear.hidden = !input.value;
+        status.textContent = total === 0 ? "No matches. Try a different brand or product."
+          : total === 1 ? "1 item" : total + " items";
+      };
+
+      this.listeners = new AbortController();
+      const { signal } = this.listeners;
+      input.addEventListener("input", filter, { signal });
+      window.addEventListener("pageshow", filter, { signal });
+      clear.addEventListener("click", () => {
+        input.value = "";
+        filter();
+        input.focus();
+      }, { signal });
+      filter();
+      this.hidden = false;
+    }
+
+    disconnectedCallback() {
+      this.listeners?.abort();
+    }
+  }
+  customElements.define("nail-search", NailSearch);
+</script>
+
+<style>
+  nail-search:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    color: var(--text-muted);
+    margin-block-end: 1.5rem;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    flex: 1 1 24rem;
+    max-width: 32rem;
+    min-width: 0;
+    gap: 0.65rem;
+    padding-inline: 1rem 0.4rem;
+    background: var(--bg-inset);
+    border: 1px solid var(--paper-edge);
+    border-radius: var(--radius-pill);
+  }
+  .search-box:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+  input {
+    width: 100%;
+    min-width: 0;
+    height: 3.2rem;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    outline: none;
+  }
+  input::placeholder { color: var(--text-muted); }
+  input::-webkit-search-cancel-button { display: none; }
+  button:not([hidden]) {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-raised);
+    cursor: pointer;
+  }
+  button:hover { background: var(--bg-soft); }
+</style>

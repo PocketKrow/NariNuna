@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // Render the shared public-profile directory in its reviewed order. Inline platform glyphs are decorative; visible labels carry meaning.
+import TwitchMark from "./TwitchMark.vue";
 import { nariLinks } from "@/data/socials";
 </script>
 
@@ -15,16 +16,10 @@ import { nariLinks } from "@/data/socials";
       target="_blank"
       rel="noreferrer noopener"
     >
-      <svg class="social-dock__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-        <g v-if="link.platform === 'twitch'">
-          <path
-            fill-rule="evenodd"
-            d="M5.4 3 3.8 6.9v12.2h4.3V22h3l2.8-2.9h3.7l3-3V3H5.4Zm13.2 11.9-2.2 2.1h-4.1l-2.3 2.3V17H6.2V5.2h12.4v9.7Z"
-          />
-          <path d="M10.3 8.1h1.9v4.7h-1.9zm4.5 0h1.9v4.7h-1.9z" />
-        </g>
+      <TwitchMark v-if="link.platform === 'twitch'" class="social-dock__icon" />
+      <svg v-else class="social-dock__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
         <path
-          v-else-if="link.platform === 'youtube'"
+          v-if="link.platform === 'youtube'"
           fill-rule="evenodd"
           d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29.4 29.4 0 0 0 2 12c0 1.6.1 3.2.4 4.8a2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2c.3-1.6.4-3.2.4-4.8s-.1-3.2-.4-4.8ZM10 15.3V8.7l5.7 3.3-5.7 3.3Z"
         />
