@@ -86,7 +86,8 @@ describe("client-feedback interaction contracts", () => {
 
     expect(floorboard).toContain("font-size: 0.875rem");
     expect(floorboard).toContain("min-height: 2.75rem");
-    expect(doorway).toContain(".haven-threshold__count");
+    expect(doorway).toContain('role="status"');
+    expect(doorway).toContain(".knocks");
     expect(doorway).toContain("font-size: 0.8rem");
     expect(doorway).toContain("font-size: 0.8125rem");
     expect(cult).toContain("font-size: 0.875rem");

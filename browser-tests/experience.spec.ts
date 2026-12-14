@@ -373,6 +373,38 @@ for (const failure of ["disabled-js", "blocked-door-module"] as const) {
   });
 }
 
+for (const width of [320, 1440]) {
+  test(`painted door lights both lanterns before revealing the invitation at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 860 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/haven/#haven-door");
+    await settle(page);
+    const porch = page.locator(".haven-threshold");
+    const door = porch.locator(".haven-threshold__door");
+    const lanterns = porch.locator(".lamp--lit");
+    const progress = porch.getByRole("status");
+    const invite = porch.getByRole("link", { name: /Enter Nari's Haven on Discord/ });
+    await door.locator("img").evaluate((image: HTMLImageElement) => image.decode());
+    for (let step = 0; step < 3; step++) {
+      await expect(invite).toHaveCount(0);
+      await expect(lanterns).toHaveCount(step);
+      await expect(progress).toContainText(`${step} of 3 knocks`);
+      await expect(porch.locator('[aria-current="step"]')).toContainText(["Arrive", "Belong", "Promise"][step]);
+      if (step) await expect(porch.locator(".porch__guest img")).toHaveAttribute("src", step === 1 ? /sleeping/ : /peek/);
+      await door.click();
+    }
+    await expect(invite).toBeFocused();
+    await expect(invite).toHaveAttribute("href", discordUrl);
+    await expect(porch.locator(".porch__guest")).toHaveCount(0);
+    await expect(porch.getByRole("img", { name: /Nari reaches out/ })).toBeVisible();
+    await expect(door).toHaveCSS("opacity", "0");
+    await porch.getByRole("button", { name: "Close the door behind me" }).click();
+    await expect(invite).toHaveCount(0);
+    await expect(lanterns).toHaveCount(0);
+    await expect(door).toHaveCSS("opacity", "1");
+  });
+}
+
 for (const control of ["painted-door", "story-action"] as const) {
   test(`three keyboard knocks and focus/reset via ${control}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });

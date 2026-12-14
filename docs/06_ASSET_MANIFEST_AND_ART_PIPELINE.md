@@ -1,5 +1,9 @@
 # Asset Manifest and Art Pipeline
 
+## 14 December 2026 — Haven porch
+
+The Haven invitation reuses Home’s `src/assets/source/room-entrances/haven-door.webp` from [document 46](46_BETA_HAVEN_REFRESH.md). Astro shares the local 192, 320 and 500 pixel variants. The opening uses the existing vertical [interior painting](25_HIGH_RESOLUTION_GHOSTIE_VISUAL_REBUILD.md) and the sleeping and peeking community Ghosties appear only outside. The arch clips the paintings in CSS. The two lamp outlines and star are decorative inline vectors authored in `HavenDoor.vue`. No new character art, external service, source edit or rights change is involved. Review status and publication restrictions still apply.
+
 ## 14 December 2026 — locally served type
 
 [Document 50](50_NEW_YEAR_HAVEN.md) uses unmodified Latin variable WOFF2 files from Fontsource. The original SIL Open Font License 1.1 notices and copyright statements ship under `public/fonts/`. No font service receives visitor requests.
