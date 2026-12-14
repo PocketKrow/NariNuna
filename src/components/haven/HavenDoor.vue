@@ -194,6 +194,9 @@ async function closeFromStory(): Promise<void> {
   --jamb: 26.9cqw;
   --crown: 7.95cqw;
   --sill: 12.1cqw;
+  /* The hinge must be edge-on before the room expands. Restore the arch first on reset. */
+  --swing: 500ms;
+  --restore-arch: 260ms;
   --arch: 50% 50% 0 0 / 28% 28% 0 0;
   container-type: inline-size;
   position: relative;
@@ -239,11 +242,11 @@ async function closeFromStory(): Promise<void> {
 .haven-threshold__gathering {
   background: radial-gradient(ellipse at 50% 60%, #a9503e, #3f1c2d 72%);
   clip-path: inset(var(--crown) var(--jamb) var(--sill) round var(--arch));
-  transition: clip-path 260ms ease-in;
+  transition: clip-path var(--restore-arch) ease-in;
 }
 .haven-threshold--open .haven-threshold__gathering {
   clip-path: inset(0 round 0);
-  transition: clip-path 560ms cubic-bezier(0.32, 0, 0.2, 1) 500ms;
+  transition: clip-path 560ms cubic-bezier(0.32, 0, 0.2, 1) var(--swing);
 }
 .haven-threshold__gathering > img {
   width: 100%;
@@ -256,14 +259,14 @@ async function closeFromStory(): Promise<void> {
   border-radius: inherit;
   pointer-events: none;
   box-shadow: inset 0 0 1cqw #10040b99;
-  transition: opacity 260ms ease;
+  transition: opacity 160ms ease var(--restore-arch);
 }
 .haven-threshold--open .porch__arch::after { opacity: 0; transition-delay: 300ms; }
 .porch__arch:has(:focus-visible) { outline: 4px solid var(--focus); outline-offset: 3px; }
 .haven-threshold__door {
   background: none;
   perspective: 95cqw;
-  perspective-origin: 50% 52%;
+  perspective-origin: left 52%;
   cursor: pointer;
 }
 .haven-threshold__door:disabled { cursor: default; }
@@ -273,7 +276,7 @@ async function closeFromStory(): Promise<void> {
   background: #60252c;
   backface-visibility: hidden;
   transform-origin: left center;
-  transition: transform 740ms cubic-bezier(0.22, 0.65, 0.27, 1);
+  transition: transform var(--swing) cubic-bezier(0.22, 0.65, 0.27, 1);
   box-shadow: 0.6cqw 0 0 #4b2119, 1.2cqw 0 1.5cqw #15080cad;
 }
 .door-leaf img {
@@ -291,6 +294,7 @@ async function closeFromStory(): Promise<void> {
   transition: opacity 540ms ease;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .porch[data-knocks="0"] .door-leaf { transition-delay: var(--restore-arch); }
   .porch[data-knocks="1"] .door-leaf { animation: hinge-tap 290ms ease-out; }
   @keyframes hinge-tap {
     30% { transform: rotateY(2.5deg); }
@@ -302,11 +306,11 @@ async function closeFromStory(): Promise<void> {
 .porch[data-knocks="2"] .porch__arch::after {
   box-shadow: inset -1.2cqw -0.65cqw 1.8cqw #ffb758d9, inset 0 0 0.3cqw #ffcf85;
 }
-.haven-threshold--open .door-leaf { transform: rotateY(93deg); }
+.haven-threshold--open .door-leaf { transform: rotateY(90deg); }
 .haven-threshold--open .door-leaf::after { opacity: 1; }
 .haven-threshold--open .haven-threshold__door {
   opacity: 0;
-  transition: opacity 0s 740ms;
+  transition: opacity 0s var(--swing);
   pointer-events: none;
 }
 .porch__symbol {
