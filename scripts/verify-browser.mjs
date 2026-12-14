@@ -15,6 +15,21 @@ const browser = await chromium
     throw error;
   });
 const log = [];
+
+// A local illustration is also the pre-hydration state. Wait for the visible
+// island to mount before deciding that a blocked thumbnail has recovered.
+async function settleBlockedClips(page) {
+  for (const card of await page.locator(".media-card").all()) {
+    await card.scrollIntoViewIfNeeded();
+    await page.waitForFunction((element) =>
+      !element.closest("astro-island[ssr]") &&
+      !element.querySelector('.media-card__image img[src^="https://i.ytimg.com"]') &&
+      element.querySelector('.media-card__image img[src^="/media/responsive/"]')?.naturalWidth > 0,
+      await card.elementHandle(),
+    );
+  }
+}
+
 // Every route is checked with the actual CSP, failed remote thumbnails, and hydrated Vue islands.
 async function verifyDocuments() {
   for (const width of [320, 390, 768, 1440]) {
@@ -32,9 +47,7 @@ async function verifyDocuments() {
       await page.waitForFunction(() =>
         [...document.querySelectorAll('astro-island[client="load"]')].every((el) => !el.hasAttribute("ssr")),
       );
-      // Exercise below-fold visibility before checking the clip's failed-thumbnail recovery.
-      for (const card of await page.locator(".media-card").all()) await card.scrollIntoViewIfNeeded();
-      await page.waitForFunction(() => document.querySelectorAll('.media-card__image img[src^="https://i.ytimg.com"]').length === 0);
+      await settleBlockedClips(page);
       assert.equal(await page.locator("h1").count(), 1, `${width}px ${path}: one heading`);
       assert.equal(await page.locator("main").count(), 1, `${width}px ${path}: one main`);
       assert.equal(
@@ -134,7 +147,7 @@ try {
     await page.waitForFunction(() =>
       [...document.querySelectorAll('astro-island[client="load"]')].every((el) => !el.hasAttribute("ssr")),
     );
-    await page.waitForFunction(() => !document.querySelector('.media-card__image img[src^="https://i.ytimg.com"]'));
+    await settleBlockedClips(page);
     assert.equal(await page.locator('.media-card__image img[src^="https://i.ytimg.com"]').count(), 0);
     assert.equal(await page.locator('.media-card__image img[src^="/media/responsive/"]').count(), 3);
   }
