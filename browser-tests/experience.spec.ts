@@ -384,6 +384,8 @@ for (const width of [320, 1440]) {
     const lanterns = porch.locator(".lamp--lit");
     const progress = porch.getByRole("status");
     const invite = porch.getByRole("link", { name: /Enter Nari's Haven on Discord/ });
+    const room = porch.locator(".haven-threshold__gathering");
+    const painting = porch.getByRole("img", { name: /Nari reaches out/ });
     const panel = door.locator(".door-leaf");
     const exterior = await porch.locator(".porch__wall, .door-leaf img").evaluateAll((images: HTMLImageElement[]) =>
       Promise.all(images.map(async (image) => { await image.decode(); return image.currentSrc; })),
@@ -396,6 +398,7 @@ for (const width of [320, 1440]) {
     for (let step = 0; step < 3; step++) {
       await expect(invite).toHaveCount(0);
       await expect(lanterns).toHaveCount(step);
+      await expect(painting).toHaveCount(0);
       await expect(progress).toContainText(`${step} of 3 knocks`);
       await expect(porch.locator('[aria-current="step"]')).toContainText(["Arrive", "Belong", "Promise"][step]);
       if (step) await expect(porch.locator(".porch__guest img")).toHaveAttribute("src", step === 1 ? /sleeping/ : /peek/);
@@ -405,15 +408,46 @@ for (const width of [320, 1440]) {
     await expect(invite).toBeFocused();
     await expect(invite).toHaveAttribute("href", discordUrl);
     await expect(porch.locator(".porch__guest")).toHaveCount(0);
-    await expect(porch.getByRole("img", { name: /Nari reaches out/ })).toBeVisible();
+    await expect(painting).toBeVisible();
+    expect(await painting.evaluate(async (img: HTMLImageElement) => {
+      await img.decode();
+      return img.currentSrc;
+    })).toMatch(/haven-common-room.*\.webp$/);
+    await expect(progress).toContainText("Welcome to the common room");
+    await expect(room).toHaveCSS("transition-property", "none");
+    await expect(room).toHaveCSS("clip-path", /^inset\(0px( round 0px)?\)$/);
+    expect(await room.boundingBox()).toEqual(await porch.locator(".porch__wall").boundingBox());
     await expect(door).toHaveCSS("opacity", "0");
     await porch.getByRole("button", { name: "Close the door behind me" }).click();
     await expect(invite).toHaveCount(0);
+    await expect(painting).toHaveCount(0);
+    await expect(room).toHaveAttribute("aria-hidden", "true");
     await expect(lanterns).toHaveCount(0);
     await expect(door).toHaveCSS("opacity", "1");
     await expect(panel).toHaveCSS("transform", "none");
   });
 }
+
+test("the room and invitation share the phone viewport when space permits", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/haven/#haven-door");
+  await settle(page);
+  const door = page.locator(".haven-threshold__door");
+  const invite = page.getByRole("link", { name: /Enter Nari's Haven on Discord/ });
+  for (const size of ["100%", "200%"]) {
+    await page.evaluate((value) => { document.documentElement.style.fontSize = value; }, size);
+    for (let i = 0; i < 3; i++) await door.click();
+    await expect(invite).toBeFocused();
+    await expect(invite).toBeInViewport({ ratio: 1 });
+    if (size === "100%") {
+      const room = page.locator(".haven-threshold__gathering");
+      await expect(room).toBeInViewport({ ratio: 1 });
+      expect((await room.boundingBox())!.y).toBeGreaterThanOrEqual((await page.locator(".site-header").boundingBox())!.height);
+    }
+    await page.getByRole("button", { name: "Close the door behind me" }).click();
+  }
+});
 
 for (const control of ["painted-door", "story-action"] as const) {
   test(`three keyboard knocks and focus/reset via ${control}`, async ({ page }) => {

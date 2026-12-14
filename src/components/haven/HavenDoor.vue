@@ -1,15 +1,14 @@
 <script setup lang="ts">
 // Presentation and focus owner for the three-knock sequence. The composable owns steps and image eligibility; opening is narrative, not access control.
 import GhostieArt from "@/components/art/GhostieArt.vue";
-import ResponsiveArtwork from "@/components/art/ResponsiveArtwork.vue";
 import { ArrowUpRight, DoorClosed, Heart, HeartHandshake, ShieldCheck } from "@lucide/vue";
 import { computed, nextTick, onMounted, ref } from "vue";
 import { useHavenDoor } from "@/composables/useHavenDoor";
 
-import { environmentArtwork } from "@/data/artwork";
 import { discordUrl } from "@/data/socials";
 
-defineProps<{ exterior: { src: string; srcset: string } }>();
+type DoorwayArt = { src: string; srcset: string };
+defineProps<{ exterior: DoorwayArt; interior: DoorwayArt }>();
 const porchSizes = "(min-width: 88rem) 652px, (min-width: 48rem) 46vw, (min-width: 34rem) 470px, 90vw";
 
 const { knocksRequired, step, threshold, loadInterior, prepareInterior, isOpen, knock, closeDoor } = useHavenDoor();
@@ -56,9 +55,16 @@ async function knockFromStory(event: MouseEvent): Promise<void> {
   knock();
   if (shouldTransferFocus) {
     await nextTick();
-    // Keep the room in view on phones when the link needs only a small scroll.
-    discordAction.value?.focus({ preventScroll: true });
-    discordAction.value?.scrollIntoView({ block: "nearest" });
+    // Keep the whole painting below the sticky header when it fits. On short
+    // screens or with enlarged text, keep the focused invitation in view.
+    const room = threshold.value;
+    const invite = discordAction.value;
+    invite?.focus({ preventScroll: true });
+    if (room && room.offsetHeight + parseFloat(getComputedStyle(room).scrollMarginTop) <= window.innerHeight) {
+      room.scrollIntoView({ block: "nearest" });
+    } else {
+      invite?.scrollIntoView({ block: "end" });
+    }
   }
 }
 
@@ -85,16 +91,16 @@ async function closeFromStory(): Promise<void> {
       <!-- One responsive file supplies both the fixed stone surround and the hinged leaf. -->
       <img v-bind="exterior" :sizes="porchSizes" class="porch__wall" width="768" height="768" alt="" loading="lazy" decoding="async" />
       <span v-for="side in [1, 2]" :key="side" class="lamp" :class="{ 'lamp--lit': step >= side }" aria-hidden="true"></span>
+      <!-- Reveal the same painting through the opening and across the whole scene. -->
+      <figure v-if="loadInterior" class="haven-threshold__gathering" :aria-hidden="!isOpen ? 'true' : undefined">
+        <img
+          v-if="!roomFailed" v-bind="interior" :sizes="porchSizes" width="768" height="768" decoding="async"
+          alt="Nari reaches out from the sofa between two Ghosties. A chair and a cup of tea are waiting by the fire."
+          @error="roomFailed = true"
+        />
+        <Heart v-else class="porch__symbol" aria-hidden="true" />
+      </figure>
       <div class="porch__arch">
-        <figure v-if="loadInterior" class="haven-threshold__gathering" :aria-hidden="!isOpen ? 'true' : undefined">
-          <ResponsiveArtwork
-            v-if="!roomFailed" :fallback-width="320" loading="eager" :artwork="environmentArtwork.havenDoorInterior"
-            sizes="(min-width: 64rem) 350px, (min-width: 48rem) 25vw, 250px"
-            alt="Nari reaches out to welcome you as a Ghostie offers a mug beside the fire."
-            @error="roomFailed = true"
-          />
-          <Heart v-else class="porch__symbol" aria-hidden="true" />
-        </figure>
         <button
           class="haven-threshold__door"
           type="button"
@@ -116,20 +122,18 @@ async function closeFromStory(): Promise<void> {
     </div>
 
     <div class="welcome">
-      <p class="eyebrow">Nari’s Haven <span aria-hidden="true">✦</span> Discord</p>
-      <Transition name="haven-story" mode="out-in">
-        <div :key="step" class="welcome__story">
-          <template v-if="!isOpen">
-            <h3 id="haven-door-title">{{ currentStage.title }}<br /><em>{{ currentStage.reply }}</em></h3>
-            <p v-if="enhanced">{{ currentStage.text }}</p>
-          </template>
-          <template v-else>
-            <h3 id="haven-door-title">There you are!<br /><em>I saved you a seat.</em></h3>
-            <p>Come tell us what you’re playing, show off your latest nails, or just curl up and lurk. I’m glad you made it in.</p>
-          </template>
-        </div>
-      </Transition>
-      <ol v-if="enhanced" class="knocks" aria-label="Your three knocks at the Haven door">
+      <p class="eyebrow">{{ isOpen ? "Common room" : "Nari’s Haven" }} <span aria-hidden="true">✦</span> Discord</p>
+      <div :key="step" class="welcome__story">
+        <template v-if="!isOpen">
+          <h3 id="haven-door-title">{{ currentStage.title }}<br /><em>{{ currentStage.reply }}</em></h3>
+          <p v-if="enhanced">{{ currentStage.text }}</p>
+        </template>
+        <template v-else>
+          <h3 id="haven-door-title">There you are!<br /><em>I saved you a seat.</em></h3>
+          <p>That chair by the fire is yours. Talk games, show me your nails, or just curl up and lurk.</p>
+        </template>
+      </div>
+      <ol v-if="enhanced && !isOpen" class="knocks" aria-label="Your three knocks at the Haven door">
         <li
           v-for="index in knocksRequired" :key="index"
           :class="{ 'is-answered': step >= index }"
@@ -141,7 +145,7 @@ async function closeFromStory(): Promise<void> {
         </li>
       </ol>
       <p v-if="enhanced" class="sr-only" role="status">
-        {{ step }} of {{ knocksRequired }} knocks. {{ isOpen ? "Welcome to the Haven." : currentStage.text }}
+        {{ step }} of {{ knocksRequired }} knocks. {{ isOpen ? "Welcome to the common room. I saved you a seat." : currentStage.text }}
       </p>
       <div class="actions" :hidden="!enhanced">
         <button v-if="!isOpen" ref="storyAction" class="button button--ember haven-threshold__action" type="button" :disabled="!enhanced" @click="knockFromStory">
@@ -172,6 +176,7 @@ async function closeFromStory(): Promise<void> {
 <style scoped>
 .haven-threshold {
   --porch-shade: #25141f;
+  scroll-margin-top: calc(var(--header-height) + 0.75rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
@@ -186,6 +191,10 @@ async function closeFromStory(): Promise<void> {
 /* Coordinates are percentages of the square porch master. The wall never moves.
    A matching, clipped copy on the leaf pivots about the painted left hinges. */
 .porch {
+  --jamb: 26.9cqw;
+  --crown: 7.95cqw;
+  --sill: 12.1cqw;
+  --arch: 50% 50% 0 0 / 28% 28% 0 0;
   container-type: inline-size;
   position: relative;
   isolation: isolate;
@@ -213,13 +222,10 @@ async function closeFromStory(): Promise<void> {
 .lamp + .lamp { left: 88.2%; }
 .lamp--lit { opacity: 0; }
 .porch__arch {
-  --jamb: 26.9cqw;
-  --crown: 7.95cqw;
   position: absolute;
-  inset: var(--crown) var(--jamb) 12.1cqw;
+  inset: var(--crown) var(--jamb) var(--sill);
   overflow: hidden;
-  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
-  background: radial-gradient(ellipse at 50% 60%, #a9503e, #3f1c2d 72%);
+  border-radius: var(--arch);
 }
 .haven-threshold__gathering, .haven-threshold__door, .door-leaf, .door-leaf::after, .porch__arch::after {
   position: absolute;
@@ -229,6 +235,15 @@ async function closeFromStory(): Promise<void> {
   padding: 0;
   width: 100%;
   height: 100%;
+}
+.haven-threshold__gathering {
+  background: radial-gradient(ellipse at 50% 60%, #a9503e, #3f1c2d 72%);
+  clip-path: inset(var(--crown) var(--jamb) var(--sill) round var(--arch));
+  transition: clip-path 260ms ease-in;
+}
+.haven-threshold--open .haven-threshold__gathering {
+  clip-path: inset(0 round 0);
+  transition: clip-path 560ms cubic-bezier(0.32, 0, 0.2, 1) 500ms;
 }
 .haven-threshold__gathering > img {
   width: 100%;
@@ -241,9 +256,9 @@ async function closeFromStory(): Promise<void> {
   border-radius: inherit;
   pointer-events: none;
   box-shadow: inset 0 0 1cqw #10040b99;
-  transition: box-shadow 540ms ease;
+  transition: opacity 260ms ease;
 }
-.haven-threshold--open .porch__arch::after { box-shadow: inset 1cqw 0 3cqw #160910c9, inset 0 0 0.5cqw #ffce7c; }
+.haven-threshold--open .porch__arch::after { opacity: 0; transition-delay: 300ms; }
 .porch__arch:has(:focus-visible) { outline: 4px solid var(--focus); outline-offset: 3px; }
 .haven-threshold__door {
   background: none;
@@ -254,7 +269,7 @@ async function closeFromStory(): Promise<void> {
 .haven-threshold__door:disabled { cursor: default; }
 .door-leaf {
   overflow: hidden;
-  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  border-radius: var(--arch);
   background: #60252c;
   backface-visibility: hidden;
   transform-origin: left center;
@@ -335,7 +350,7 @@ async function closeFromStory(): Promise<void> {
   filter: drop-shadow(0 5px 5px #250c19a6);
 }
 .porch__guest--awake { left: auto; right: 12%; }
-.actions .invite { scroll-margin-block-end: 1rem; }
+.actions .invite { scroll-margin-block-end: 1rem; margin-block-start: 1.5rem; }
 
 .welcome { text-align: center; min-width: 0; }
 .welcome .eyebrow {
@@ -364,6 +379,7 @@ async function closeFromStory(): Promise<void> {
   text-wrap: balance;
 }
 .welcome__story p { min-height: 3lh; }
+.haven-threshold--open .welcome__story p { min-height: 0; }
 .knocks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -409,8 +425,11 @@ async function closeFromStory(): Promise<void> {
 .actions .text-button { min-height: 2.75rem; font-size: 0.95rem; }
 .invite { background: var(--lavender); color: var(--ink); }
 .invite:hover { background: var(--cream); }
-.haven-story-enter-active { transition: opacity 160ms ease; }
-.haven-story-enter-from { opacity: 0; }
+/* Insert the final copy before measuring the invitation for focus. */
+@media (prefers-reduced-motion: no-preference) {
+  .welcome__story { animation: haven-story 160ms ease; }
+  @keyframes haven-story { from { opacity: 0; } }
+}
 
 /* The native disclosure remains visible until Vue is ready. */
 .haven-invitation-fallback { margin: 1rem auto; text-align: center; }
@@ -429,8 +448,13 @@ async function closeFromStory(): Promise<void> {
   .knocks { margin-block: 1rem; }
 }
 @media (max-width: 22rem) {
+  .welcome .eyebrow { gap: 0.5rem; letter-spacing: 0.1em; }
   .welcome__story p { min-height: 4lh; }
   .actions .button { min-height: 3.5rem; font-size: 0.92rem; padding-inline: 0.6rem; }
+}
+@media (max-width: 47.99rem) and (max-height: 40rem) {
+  .actions .invite { margin-block-start: 0.75rem; }
+  .haven-threshold--open .eyebrow { display: none; }
 }
 @media (min-width: 33rem) and (max-width: 47.99rem) {
   .porch {
@@ -451,7 +475,7 @@ async function closeFromStory(): Promise<void> {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .haven-threshold .haven-threshold__door, .door-leaf, .door-leaf::after, .lamp, .porch__arch::after, .haven-story-enter-active { transition: none; }
+  .haven-threshold .haven-threshold__gathering, .haven-threshold .haven-threshold__door, .door-leaf, .door-leaf::after, .lamp, .porch__arch::after { transition: none; }
   .haven-threshold__knock-response { display: none; animation: none; }
 }
 </style>

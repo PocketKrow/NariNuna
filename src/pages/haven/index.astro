@@ -1,5 +1,7 @@
 ---
+import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
+import room from "@/assets/source/room-entrances/haven-common-room.png";
 import porch from "@/assets/source/room-entrances/haven-porch.png";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import RoomArrival from "@/components/astro/RoomArrival.astro";
@@ -15,7 +17,11 @@ import { environmentArtwork } from "@/data/artwork";
 import { communityValues } from "@/data/content";
 import { throneUrl } from "@/data/socials";
 
-const exterior = await getImage({ src: porch, format: "webp", width: 768, widths: [384, 640, 768], quality: 78 });
+async function doorwayArt(src: ImageMetadata, quality: number) {
+  const image = await getImage({ src, format: "webp", width: 768, widths: [384, 640, 768], quality });
+  return { src: image.src, srcset: image.srcSet.attribute };
+}
+const [exterior, interior] = await Promise.all([doorwayArt(porch, 78), doorwayArt(room, 74)]);
 ---
 
 <SiteLayout pageId="haven">
@@ -75,7 +81,7 @@ const exterior = await getImage({ src: porch, format: "webp", width: 768, widths
   <!-- The public fragment targets both invitation and optional discovery, after the charter. -->
   <section id="haven-door" class="haven-entry page-width section-pad" aria-labelledby="haven-entry-title" data-experience>
     <h2 id="haven-entry-title" class="sr-only">The door to Nari’s Discord</h2>
-    <HavenDoor client:load exterior={{ src: exterior.src, srcset: exterior.srcSet.attribute }} />
+    <HavenDoor client:load exterior={exterior} interior={interior} />
     <LooseFloorboard client:load />
   </section>
   <section id="support" class="haven-support page-width" aria-labelledby="support-title">

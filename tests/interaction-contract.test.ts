@@ -19,15 +19,16 @@ describe("client-feedback interaction contracts", () => {
     expect(doorway).toContain('name: "Third knock"');
     expect(doorway).toContain('aria-label="Your three knocks at the Haven door"');
     expect(doorway).toContain(':aria-current="!isOpen && step === index - 1 ? \'step\' : undefined"');
-    expect(doorway).toContain("environmentArtwork.havenDoorInterior");
+    expect(doorway).toContain('v-bind="interior"');
+    expect(sourceAt("src/pages/haven/index.astro")).toContain("haven-common-room.png");
     expect(doorway).toContain('v-if="loadInterior" class="haven-threshold__gathering"');
     expect(doorway).toContain(':aria-hidden="!isOpen ? \'true\' : undefined"');
     expect(doorway).toContain('v-if="step > 0" :key="step" class="haven-threshold__knock-response"');
-    expect(doorway).toContain('<Transition name="haven-story" mode="out-in">');
+    expect(doorway).toContain('<div :key="step" class="welcome__story">');
     expect(doorway).toContain('ref="storyAction"');
     expect(doorway).toContain('ref="discordAction"');
     expect(doorway).toContain('document.activeElement === storyAction.value');
-    expect(doorway).toContain("discordAction.value?.focus({ preventScroll: true })");
+    expect(doorway).toContain("invite?.focus({ preventScroll: true })");
     expect(doorway).toContain('scrollIntoView({ block: "nearest" })');
     expect(doorway).toContain("storyAction.value?.focus()");
     expect(doorway).toContain("@keyframes haven-knock-ring");
@@ -42,7 +43,7 @@ describe("client-feedback interaction contracts", () => {
     expect(openState).toContain(':href="discordUrl"');
     expect(openState).toContain('@click="closeFromStory"');
 
-    const transitionedCopy = doorway.slice(doorway.indexOf('<Transition name="haven-story"'), doorway.indexOf("</Transition>") + 13);
+    const transitionedCopy = doorway.slice(doorway.indexOf('class="welcome__story"'), doorway.indexOf('<ol v-if="enhanced'));
     expect(transitionedCopy).not.toContain("haven-threshold__action");
   });
 
