@@ -1,6 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import porch from "@/assets/source/room-entrances/haven-door.webp";
+import { getImage } from "astro:assets";
+import porch from "@/assets/source/room-entrances/haven-porch.png";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import RoomArrival from "@/components/astro/RoomArrival.astro";
 
@@ -14,6 +14,8 @@ import LooseFloorboard from "@/components/haven/LooseFloorboard.vue";
 import { environmentArtwork } from "@/data/artwork";
 import { communityValues } from "@/data/content";
 import { throneUrl } from "@/data/socials";
+
+const exterior = await getImage({ src: porch, format: "webp", width: 768, widths: [384, 640, 768], quality: 78 });
 ---
 
 <SiteLayout pageId="haven">
@@ -73,9 +75,7 @@ import { throneUrl } from "@/data/socials";
   <!-- The public fragment targets both invitation and optional discovery, after the charter. -->
   <section id="haven-door" class="haven-entry page-width section-pad" aria-labelledby="haven-entry-title" data-experience>
     <h2 id="haven-entry-title" class="sr-only">The door to Nari’s Discord</h2>
-    <HavenDoor client:load>
-      <Image src={porch} widths={[192, 320, 500]} sizes="(min-width: 64rem) 312px, (min-width: 48rem) 27vw, (min-width: 28rem) 240px, 52vw" alt="" loading="lazy" decoding="async" />
-    </HavenDoor>
+    <HavenDoor client:load exterior={{ src: exterior.src, srcset: exterior.srcSet.attribute }} />
     <LooseFloorboard client:load />
   </section>
   <section id="support" class="haven-support page-width" aria-labelledby="support-title">

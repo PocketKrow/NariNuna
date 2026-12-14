@@ -76,20 +76,20 @@ stateDiagram-v2
   Invite --> Threshold: Close door
 ```
 
-The Haven porch on `codex/haven-porch` branches from `codex/nari-first-visit` at `8141a44`. The charter still precedes `/haven/#haven-door`. The Astro page supplies the same painted entrance used on Home. The Vue island controls the invitation and `useHavenDoor` retains local state and deferred interior loading.
+The Haven porch on `codex/haven-porch` branches from `codex/nari-first-visit` at `8141a44`. The charter still precedes `/haven/#haven-door`. The Astro page supplies the [autumn porch](asset-records/ASSET-2026-025-haven-porch.md). The door pivots at the left jamb while the surrounding arch stays fixed. The Vue island controls the invitation and `useHavenDoor` retains local state and deferred interior loading.
 
 | Knocks | Visible response |
 |---|---|
 | 0 | The painted door and its brass knocker invite the first knock. |
 | 1 | The left lantern lights and a Ghostie naps in a blanket. Quiet visitors are welcome. |
-| 2 | The right lantern lights and a Ghostie peeks out. Nari asks people to respect boundaries and privacy. |
-| 3 | The scene reveals the common room and the Discord link receives focus. Joining requires a separate action. |
+| 2 | The right lantern lights, the door opens a crack and a Ghostie peeks out. Nari asks people to respect boundaries and privacy. |
+| 3 | The door swings inward. Focus moves to the Discord link and scrolls just enough to show it. Joining requires a separate action. |
 
 Both the door and the adjacent button accept pointer and keyboard activation. The first two knocks keep the focused control mounted. A status region announces progress and the story. The ordered list marks the current step and completed steps with text and check marks. Closing the invitation resets both lamps and returns keyboard focus to the story button. No state is saved across visits.
 
 The brass ripple, short fade and room reveal respond only to knocks. Reduced motion shows the new state immediately. Image failure cannot delay the invitation. If JavaScript is disabled or the component fails to load, a native disclosure provides the same destination after the charter. The sequence is a welcome, with no access control, tracking or recorded consent.
 
-Review at 320 and 1440 pixels using the painted door, then use the story button with a keyboard. Verify that reset hides the invitation, that no navigation occurs while knocking and that the separate floorboard still works. Reverting the porch commit restores both prior snapshots and the previous interaction. The Discord destination still needs its release check.
+Review at 320 and 1440 pixels using the painted door, then use the story button with a keyboard. Verify that reset hides the invitation, that no navigation occurs while knocking and that the separate floorboard still works. Revert the hinged door revision to return to the original PR #40 design and its two snapshots. The Discord destination still needs its release check.
 
 ### Loose floorboard
 

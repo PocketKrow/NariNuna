@@ -9,6 +9,9 @@ import { useHavenDoor } from "@/composables/useHavenDoor";
 import { environmentArtwork } from "@/data/artwork";
 import { discordUrl } from "@/data/socials";
 
+defineProps<{ exterior: { src: string; srcset: string } }>();
+const porchSizes = "(min-width: 88rem) 652px, (min-width: 48rem) 46vw, (min-width: 34rem) 470px, 90vw";
+
 const { knocksRequired, step, threshold, loadInterior, prepareInterior, isOpen, knock, closeDoor } = useHavenDoor();
 // The server-rendered disclosure survives disabled JavaScript or a failed island import.
 const enhanced = ref(false);
@@ -29,7 +32,7 @@ const stages = [
     name: "Second knock",
     title: "Oh, hey!",
     reply: "I heard you.",
-    text: "One lantern’s on. See who stole my blanket? It’s okay to be a quiet Ghostie, too. Give us another knock.",
+    text: "One lantern’s glowing. See who stole my blanket? It’s okay to be a quiet Ghostie, too. Give us another knock.",
     action: "Give the second knock"
   },
   {
@@ -53,7 +56,9 @@ async function knockFromStory(event: MouseEvent): Promise<void> {
   knock();
   if (shouldTransferFocus) {
     await nextTick();
-    discordAction.value?.focus();
+    // Keep the room in view on phones when the link needs only a small scroll.
+    discordAction.value?.focus({ preventScroll: true });
+    discordAction.value?.scrollIntoView({ block: "nearest" });
   }
 }
 
@@ -76,51 +81,37 @@ async function closeFromStory(): Promise<void> {
     @focusin="prepareInterior"
     aria-labelledby="haven-door-title"
   >
-    <div class="porch">
-      <div class="porch__frame">
-        <!-- Twin brass lamps are decorative. The ordered list conveys the same progress. -->
-        <svg
-          v-for="side in [1, 2]" :key="side" class="lamp" :class="{ 'lamp--lit': step >= side }"
-          aria-hidden="true" viewBox="0 0 56 164" fill="none" stroke="currentColor" stroke-width="1.35"
+    <div class="porch" :data-knocks="step">
+      <!-- One responsive file supplies both the fixed stone surround and the hinged leaf. -->
+      <img v-bind="exterior" :sizes="porchSizes" class="porch__wall" width="768" height="768" alt="" loading="lazy" decoding="async" />
+      <span v-for="side in [1, 2]" :key="side" class="lamp" :class="{ 'lamp--lit': step >= side }" aria-hidden="true"></span>
+      <div class="porch__arch">
+        <figure v-if="loadInterior" class="haven-threshold__gathering" :aria-hidden="!isOpen ? 'true' : undefined">
+          <ResponsiveArtwork
+            v-if="!roomFailed" :fallback-width="320" loading="eager" :artwork="environmentArtwork.havenDoorInterior"
+            sizes="(min-width: 64rem) 350px, (min-width: 48rem) 25vw, 250px"
+            alt="Nari reaches out to welcome you as a Ghostie offers a mug beside the fire."
+            @error="roomFailed = true"
+          />
+          <Heart v-else class="porch__symbol" aria-hidden="true" />
+        </figure>
+        <button
+          class="haven-threshold__door"
+          type="button"
+          :aria-label="isOpen ? 'The Haven doorway is open' : currentStage.action"
+          :disabled="!enhanced || isOpen"
+          @click="knockFromStory"
         >
-          <path d="M28 0v57m0 20v-8m0 74v13" />
-          <path d="m28 55 4 7-4 7-4-7zM28 148l4 6-4 7-4-7z" fill="currentColor" />
-          <circle cx="28" cy="79" r="5" />
-          <path d="m8 99 6 36 14 8 14-8 6-36z" class="lamp__glass" />
-          <path fill="#3b2024" d="M4 99q18-6 24-17 6 11 24 17l-2 3H6zm7 35h34l-4 5-13 5-13-5z" />
-          <path d="m17 102 3 32m19-32-3 32M9 97h38M19 97l9-13 9 13" />
-          <path class="lamp__flame" d="M28 106q1 6 5 12 4 10-5 13-9-3-5-13z" />
-        </svg>
-        <svg class="porch__crown" aria-hidden="true" viewBox="0 0 160 42" fill="currentColor">
-          <path d="M80 0Q82 18 96 21Q82 24 80 42Q78 24 64 21Q78 18 80 0M54 16l4 5-4 5-4-5zm52 0 4 5-4 5-4-5z" />
-          <path d="M1 38Q22 23 44 22M116 22q22 1 43 16" fill="none" stroke="currentColor" />
-        </svg>
-        <div class="porch__arch">
-          <figure v-if="loadInterior" class="haven-threshold__gathering" :aria-hidden="!isOpen ? 'true' : undefined">
-            <ResponsiveArtwork
-              v-if="!roomFailed" :fallback-width="320" loading="eager" :artwork="environmentArtwork.havenDoorInterior"
-              sizes="(min-width: 64rem) 360px, (min-width: 48rem) 30vw, 260px"
-              alt="Nari reaches out to welcome you as a Ghostie offers a mug beside the fire."
-              @error="roomFailed = true"
-            />
-            <Heart v-else class="porch__symbol" aria-hidden="true" />
-          </figure>
-          <button
-            class="haven-threshold__door"
-            type="button"
-            :aria-label="isOpen ? 'The Haven doorway is open' : currentStage.action"
-            :disabled="!enhanced || isOpen"
-            @click="knockFromStory"
-          >
+          <span class="door-leaf">
             <DoorClosed class="porch__symbol" aria-hidden="true" />
-            <slot />
+            <img v-bind="exterior" :sizes="porchSizes" width="768" height="768" alt="" loading="lazy" decoding="async" draggable="false" />
             <span class="knocker" aria-hidden="true"></span>
-          </button>
-          <span v-if="step > 0" :key="step" class="haven-threshold__knock-response" aria-hidden="true"></span>
-        </div>
-        <div v-if="step === 1 || step === 2" class="porch__guest" :class="{ 'porch__guest--awake': step === 2 }">
-          <GhostieArt :variant="step === 1 ? 'sleeping' : 'peek'" sizes="110px" loading="eager" />
-        </div>
+            <span v-if="step > 0" :key="step" class="haven-threshold__knock-response" aria-hidden="true"></span>
+          </span>
+        </button>
+      </div>
+      <div v-if="step === 1 || step === 2" class="porch__guest" :class="{ 'porch__guest--awake': step === 2 }">
+        <GhostieArt :variant="step === 1 ? 'sleeping' : 'peek'" sizes="110px" loading="eager" />
       </div>
     </div>
 
@@ -180,119 +171,129 @@ async function closeFromStory(): Promise<void> {
 
 <style scoped>
 .haven-threshold {
+  --porch-shade: #25141f;
   display: grid;
-  align-items: center;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
-  padding-block: clamp(2rem, 4vw, 3.5rem);
-  border-block: 1px solid var(--storybook-rule);
-  background: radial-gradient(ellipse at 50% 35%, #70384755, transparent 66%);
+  align-items: center;
   overflow-wrap: anywhere;
+  overflow: clip;
+  background: radial-gradient(ellipse at 70% 35%, #4f2633, transparent 60%), var(--porch-shade);
+  border: 1px solid var(--storybook-rule);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1.25rem 3rem #12081140;
 }
 
-/* The closed door is the same painting as the entrance on Home. Keep the
-   aperture proportional so the ripple stays on the brass knocker. */
+/* Coordinates are percentages of the square porch master. The wall never moves.
+   A matching, clipped copy on the leaf pivots about the painted left hinges. */
 .porch {
-  display: grid;
-  place-items: center;
+  container-type: inline-size;
   position: relative;
   isolation: isolate;
-  padding-block: 1.25rem 0.75rem;
-  background: radial-gradient(ellipse closest-side, #ffb16442, #b3584222 76%, transparent);
+  aspect-ratio: 1;
+  width: 100%;
 }
-.porch__frame {
-  --brass: #e9b878;
-  --curve: 50% 50% 0 0 / 30% 30% 0 0;
-  width: min(60%, 240px);
-  aspect-ratio: 3 / 5;
-  position: relative;
-  border-radius: var(--curve);
-  box-shadow: 0 0 0 3px #341924, 0 0 0 4px var(--brass), 0 0 0 10px #472732,
-    0 0 0 11px #ac7250, 0 1rem 3rem #10061299;
-}
-.porch__frame::before,
-.porch__frame::after {
-  content: "";
+.porch__wall {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-}
-.porch__frame::before {
-  inset: -6% -11% 0;
-  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
-  border: 1px solid #ffce9844;
-  mask-image: linear-gradient(transparent 0%, black 10% 40%, transparent 95%);
-}
-.porch__frame::after {
-  inset: 100% -11% auto;
-  height: 3%;
-  border-radius: 4px;
-  box-shadow: 0 5px 12px #130c16aa;
-  background: linear-gradient(#dc9a68 0 8%, #885135 10% 25%, #49232a 28% 54%, #a16347 58% 65%, #351924 70%);
-}
-.porch__crown {
-  position: absolute;
-  width: 60%;
-  left: 20%;
-  top: -8%;
-  color: var(--storybook-gold);
-  filter: drop-shadow(0 2px 5px #39131b);
-  z-index: 1;
 }
 .lamp {
   position: absolute;
-  width: 19%;
-  top: 3%;
-  right: 111%;
-  color: #d39569;
-  --glass: #452431;
-  --fire: #da9064;
+  left: 11.8%;
+  top: 37%;
+  width: 30%;
+  aspect-ratio: 0.76;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side, #28152afd 0%, #371929db 24%, #28152a99 42%, transparent);
+  transition: opacity 360ms ease;
 }
-.lamp + .lamp { left: 111%; right: auto; }
-.lamp__glass { fill: var(--glass); }
-.lamp__flame { fill: var(--fire); stroke: none; }
-.lamp--lit {
-  --glass: #ffab4b;
-  --fire: #fffae0;
-  color: #ffe0a1;
-  filter: drop-shadow(0 0 9px #ff943a);
-}
-.lamp--lit .lamp__glass { filter: drop-shadow(0 0 15px #ff9636); }
+.lamp + .lamp { left: 88.2%; }
+.lamp--lit { opacity: 0; }
 .porch__arch {
+  --jamb: 26.9cqw;
+  --crown: 7.95cqw;
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  inset: var(--crown) var(--jamb) 12.1cqw;
   overflow: hidden;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
   background: radial-gradient(ellipse at 50% 60%, #a9503e, #3f1c2d 72%);
 }
-.haven-threshold__door,
-.haven-threshold__gathering {
+.haven-threshold__gathering, .haven-threshold__door, .door-leaf, .door-leaf::after, .porch__arch::after {
   position: absolute;
   inset: 0;
-  height: 100%;
-  width: 100%;
   margin: 0;
-  padding: 0;
   border: 0;
-  background: transparent;
-  border-radius: inherit;
+  padding: 0;
+  width: 100%;
+  height: 100%;
 }
-.haven-threshold__door {
-  cursor: pointer;
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 620ms var(--ease-out), opacity 430ms ease;
-}
-.haven-threshold__door:disabled { cursor: default; }
-.porch__frame:has(.haven-threshold__door:focus-visible) {
-  outline: 4px solid var(--focus);
-  outline-offset: 14px;
-}
-.haven-threshold__door :deep(img), .haven-threshold__gathering > img {
+.haven-threshold__gathering > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 33%;
+  object-position: center;
 }
-.haven-threshold__gathering { display: grid; place-items: center; }
+.porch__arch::after {
+  content: "";
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 1cqw #10040b99;
+  transition: box-shadow 540ms ease;
+}
+.haven-threshold--open .porch__arch::after { box-shadow: inset 1cqw 0 3cqw #160910c9, inset 0 0 0.5cqw #ffce7c; }
+.porch__arch:has(:focus-visible) { outline: 4px solid var(--focus); outline-offset: 3px; }
+.haven-threshold__door {
+  background: none;
+  perspective: 95cqw;
+  perspective-origin: 50% 52%;
+  cursor: pointer;
+}
+.haven-threshold__door:disabled { cursor: default; }
+.door-leaf {
+  overflow: hidden;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  background: #60252c;
+  backface-visibility: hidden;
+  transform-origin: left center;
+  transition: transform 740ms cubic-bezier(0.22, 0.65, 0.27, 1);
+  box-shadow: 0.6cqw 0 0 #4b2119, 1.2cqw 0 1.5cqw #15080cad;
+}
+.door-leaf img {
+  position: absolute;
+  width: 100cqw;
+  height: 100cqw;
+  max-width: none;
+  left: calc(-1 * var(--jamb));
+  top: calc(-1 * var(--crown));
+}
+.door-leaf::after {
+  content: "";
+  background: linear-gradient(90deg, #17081322, #190513b8);
+  opacity: 0;
+  transition: opacity 540ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .porch[data-knocks="1"] .door-leaf { animation: hinge-tap 290ms ease-out; }
+  @keyframes hinge-tap {
+    30% { transform: rotateY(2.5deg); }
+    65% { transform: rotateY(0deg); }
+    80% { transform: rotateY(0.6deg); }
+  }
+}
+.porch[data-knocks="2"] .door-leaf { transform: rotateY(8deg); }
+.porch[data-knocks="2"] .porch__arch::after {
+  box-shadow: inset -1.2cqw -0.65cqw 1.8cqw #ffb758d9, inset 0 0 0.3cqw #ffcf85;
+}
+.haven-threshold--open .door-leaf { transform: rotateY(93deg); }
+.haven-threshold--open .door-leaf::after { opacity: 1; }
+.haven-threshold--open .haven-threshold__door {
+  opacity: 0;
+  transition: opacity 0s 740ms;
+  pointer-events: none;
+}
 .porch__symbol {
   position: absolute;
   width: 26%;
@@ -302,40 +303,39 @@ async function closeFromStory(): Promise<void> {
   stroke-width: 1;
   color: var(--storybook-gold);
 }
-.haven-threshold__door :deep(img) { position: relative; }
-.haven-threshold--open .haven-threshold__door { clip-path: inset(0 0 0 100%); opacity: 0; pointer-events: none; }
 .knocker, .haven-threshold__knock-response {
   position: absolute;
-  left: 74%;
-  top: 26%;
-  width: 17%;
+  left: 50%;
+  top: 48.6%;
+  width: 28%;
   aspect-ratio: 1;
   translate: -50% -50%;
-  border: 1px solid #ffdfa9cf;
   border-radius: 50%;
-  box-shadow: 0 0 13px #ffb15177, inset 0 0 9px #ffb15144;
   pointer-events: none;
 }
 .haven-threshold__door:is(:hover,:focus-visible) .knocker {
-  border-color: var(--cream);
-  box-shadow: 0 0 22px #ffc677, inset 0 0 12px #ffcb78;
+  box-shadow: 0 0 3cqw #ffb754bd, inset 0 0 1.5cqw #ffd48a;
 }
-.haven-threshold__knock-response { animation: haven-knock-ring 540ms ease-out both; }
+.haven-threshold__knock-response {
+  border: 2px solid #ffdfa9;
+  box-shadow: 0 0 1cqw #ffb15177, inset 0 0 0.7cqw #ffb15144;
+  animation: haven-knock-ring 480ms ease-out both;
+}
 @keyframes haven-knock-ring {
   from { scale: 0.8; opacity: 1; }
-  to { scale: 3.2; opacity: 0; }
+  to { scale: 2.6; opacity: 0; }
 }
 .porch__guest {
   position: absolute;
-  z-index: 1;
-  width: 42%;
-  left: -23%;
-  bottom: -5%;
+  width: 21%;
+  left: 12%;
+  bottom: 3%;
   aspect-ratio: 1;
   pointer-events: none;
   filter: drop-shadow(0 5px 5px #250c19a6);
 }
-.porch__guest--awake { left: auto; right: -23%; }
+.porch__guest--awake { left: auto; right: 12%; }
+.actions .invite { scroll-margin-block-end: 1rem; }
 
 .welcome { text-align: center; min-width: 0; }
 .welcome .eyebrow {
@@ -418,8 +418,13 @@ async function closeFromStory(): Promise<void> {
 .haven-invitation-fallback p { margin-block: 1rem; }
 
 @media (max-width: 47.99rem) {
-  .haven-threshold { gap: 1.25rem; padding-block: 1.5rem; }
-  .porch__frame { width: min(60%, 240px, max(164px, 23svh)); }
+  .haven-threshold { gap: 0.5rem; padding-bottom: 1.5rem; }
+  .porch {
+    width: min(100%, 470px);
+    margin-inline: auto;
+    mask-image: linear-gradient(black 91%, transparent);
+  }
+  .welcome { padding-inline: 0.85rem; }
   .welcome .eyebrow, .welcome__story h3 { margin-block-end: 0.65rem; }
   .knocks { margin-block: 1rem; }
 }
@@ -427,17 +432,26 @@ async function closeFromStory(): Promise<void> {
   .welcome__story p { min-height: 4lh; }
   .actions .button { min-height: 3.5rem; font-size: 0.92rem; padding-inline: 0.6rem; }
 }
-@media (min-width: 48rem) {
-  .haven-threshold {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    background: radial-gradient(ellipse at 25% 48%, #74374b66, transparent 61%);
+@media (min-width: 33rem) and (max-width: 47.99rem) {
+  .porch {
+    mask-image: linear-gradient(black 91%, transparent), linear-gradient(90deg, transparent, black 10% 90%, transparent);
+    mask-composite: intersect;
   }
-  .porch__frame { width: min(60%, 312px); }
-  .welcome { padding: 1rem 0.5rem; }
+}
+@media (min-width: 48rem) {
+  .haven-threshold { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); }
+  .porch { mask-image: linear-gradient(90deg, black 88%, transparent); }
+  .welcome { padding: 1.5rem 1.25rem 1.5rem 0.75rem; }
   .welcome__story h3 { font-size: clamp(2rem, 4vw, 3.65rem); }
 }
+@media (min-width: 48rem) and (max-width: 63rem) {
+  .porch {
+    mask-image: linear-gradient(90deg, black 88%, transparent), linear-gradient(transparent, black 8% 91%, transparent);
+    mask-composite: intersect;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .haven-threshold__door, .haven-story-enter-active { transition: none; }
+  .haven-threshold .haven-threshold__door, .door-leaf, .door-leaf::after, .lamp, .porch__arch::after, .haven-story-enter-active { transition: none; }
   .haven-threshold__knock-response { display: none; animation: none; }
 }
 </style>

@@ -27,7 +27,8 @@ describe("client-feedback interaction contracts", () => {
     expect(doorway).toContain('ref="storyAction"');
     expect(doorway).toContain('ref="discordAction"');
     expect(doorway).toContain('document.activeElement === storyAction.value');
-    expect(doorway).toContain("discordAction.value?.focus()");
+    expect(doorway).toContain("discordAction.value?.focus({ preventScroll: true })");
+    expect(doorway).toContain('scrollIntoView({ block: "nearest" })');
     expect(doorway).toContain("storyAction.value?.focus()");
     expect(doorway).toContain("@keyframes haven-knock-ring");
     expect(doorway).toContain("@media (prefers-reduced-motion: reduce)");

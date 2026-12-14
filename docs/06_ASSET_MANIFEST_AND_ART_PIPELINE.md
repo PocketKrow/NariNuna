@@ -2,7 +2,7 @@
 
 ## 14 December 2026 — Haven porch
 
-The Haven invitation reuses Home’s `src/assets/source/room-entrances/haven-door.webp` from [document 46](46_BETA_HAVEN_REFRESH.md). Astro shares the local 192, 320 and 500 pixel variants. The opening uses the existing vertical [interior painting](25_HIGH_RESOLUTION_GHOSTIE_VISUAL_REBUILD.md) and the sleeping and peeking community Ghosties appear only outside. The arch clips the paintings in CSS. The two lamp outlines and star are decorative inline vectors authored in `HavenDoor.vue`. No new character art, external service, source edit or rights change is involved. Review status and publication restrictions still apply.
+The [autumn porch](asset-records/ASSET-2026-025-haven-porch.md) is a new character-free review illustration. Astro creates local 384, 640 and 768 pixel WebP versions. The stationary stonework and hinged door select the same image. The opening uses the existing vertical [interior painting](25_HIGH_RESOLUTION_GHOSTIE_VISUAL_REBUILD.md) and the sleeping and peeking Ghosties appear only outside. The Home entrance remains unchanged. Existing credits, approval requirements and publication restrictions still apply.
 
 ## 14 December 2026 — locally served type
 

@@ -384,13 +384,22 @@ for (const width of [320, 1440]) {
     const lanterns = porch.locator(".lamp--lit");
     const progress = porch.getByRole("status");
     const invite = porch.getByRole("link", { name: /Enter Nari's Haven on Discord/ });
-    await door.locator("img").evaluate((image: HTMLImageElement) => image.decode());
+    const panel = door.locator(".door-leaf");
+    const exterior = await porch.locator(".porch__wall, .door-leaf img").evaluateAll((images: HTMLImageElement[]) =>
+      Promise.all(images.map(async (image) => { await image.decode(); return image.currentSrc; })),
+    );
+    expect(exterior).toHaveLength(2);
+    expect(exterior[0]).toMatch(/haven-porch.*\.webp$/);
+    expect(exterior[1]).toBe(exterior[0]);
+    await expect(panel).toHaveCSS("transition-property", "none");
+    await expect(panel).toHaveCSS("transform", "none");
     for (let step = 0; step < 3; step++) {
       await expect(invite).toHaveCount(0);
       await expect(lanterns).toHaveCount(step);
       await expect(progress).toContainText(`${step} of 3 knocks`);
       await expect(porch.locator('[aria-current="step"]')).toContainText(["Arrive", "Belong", "Promise"][step]);
       if (step) await expect(porch.locator(".porch__guest img")).toHaveAttribute("src", step === 1 ? /sleeping/ : /peek/);
+      if (step === 2) await expect(panel).not.toHaveCSS("transform", "none");
       await door.click();
     }
     await expect(invite).toBeFocused();
@@ -402,6 +411,7 @@ for (const width of [320, 1440]) {
     await expect(invite).toHaveCount(0);
     await expect(lanterns).toHaveCount(0);
     await expect(door).toHaveCSS("opacity", "1");
+    await expect(panel).toHaveCSS("transform", "none");
   });
 }
 
