@@ -57,14 +57,17 @@
   "type": "module",
   "displayName": "Nari Nuna's Haven",
   "overrides": {
+    "svgo": {
+      "css-what": "8.1.0"
+    },
     "@eslint/config-array": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.13"
     },
     "eslint": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.13"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.13"
     }
   }
 }
