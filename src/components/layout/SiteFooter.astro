@@ -134,11 +134,11 @@ const roomNote = havenRoomNotes[currentPath] ?? "The little world next door.";
     min-height: 2.75rem;
     align-items: center;
     gap: 0.3rem;
-    padding: 0.42rem 0.65rem;
+    padding: 0.42rem 1rem;
     color: var(--story-chip-copy);
-    background: var(--story-chip);
+    background: var(--bg);
     border: 1px solid var(--story-line);
-    border-radius: 0.2rem;
+    border-radius: var(--radius-pill);
     font-size: 0.875rem;
     font-weight: 750;
     text-decoration: none;
@@ -160,7 +160,7 @@ const roomNote = havenRoomNotes[currentPath] ?? "The little world next door.";
   .site-footer__bottom nav a[aria-current="page"],
   .site-footer__bottom nav a:hover,
   .site-footer__socials > a:hover {
-    color: var(--text);
+    color: var(--rose);
   }
   .site-footer__socials > a:focus-visible,
   .site-footer__bottom nav a:focus-visible,

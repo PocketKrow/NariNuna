@@ -33,9 +33,11 @@ for (const width of [390, 1440]) {
       await page.route("https://i.ytimg.com/**", (route) => route.abort());
       await page.goto(path);
       await settle(page);
-      // Normalize Linux test fonts so CI checks composition rather than the host's optional serif aliases.
-      await page.addStyleTag({ content: ':root { --font-display: "DejaVu Serif"; --font-body: "DejaVu Sans"; --font-detail: "DejaVu Sans Mono"; }' });
-      // Hydrate visible clips before resolving images; a failed SSR thumbnail may detach on mount.
+      // Local font files keep these snapshots independent of optional Linux font aliases.
+      const fonts = await page.evaluate(() => Array.from(document.fonts)
+        .filter((face) => face.status === "loaded").map((face) => face.family));
+      expect(fonts).toEqual(expect.arrayContaining(["Fraunces", "Nunito"]));
+      // Hydrate visible clips before resolving images.
       for (const island of await page.locator('astro-island[client="visible"]').all()) {
         await island.evaluate((host) => host.firstElementChild?.scrollIntoView({ block: "center" }));
         await expect(island).not.toHaveAttribute("ssr");
@@ -287,6 +289,11 @@ test("static documents survive JavaScript and enhancement failure", async ({ bro
   for (const route of pages) {
     await page.goto(`http://127.0.0.1:4175${route.path}`);
     await expect(page.locator("h1")).toHaveCount(1);
+    if (route.path === "/streams/") {
+      await expect(page.locator('.media-card__image img[src^="/media/responsive/"]')).toHaveCount(3);
+      await expect(page.locator('.media-card__image img[src^="https:"]')).toHaveCount(0);
+    }
+    if (route.path === "/nail-studio/") await expect(page.getByRole("searchbox")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
   }
   await context.close();
@@ -443,4 +450,60 @@ test("stream dates roll off an open page while the Twitch schedule stays reachab
   await page.clock.fastForward("05:00");
   await expect(sample).toBeHidden();
   await expect(page.getByRole("link", { name: "Check stream times on Twitch" })).toBeVisible();
+});
+
+test("nail search filters across collections and restores the reader's open shelf", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/nail-studio/#learning-shelf");
+  const search = page.getByRole("searchbox", { name: "Search nail picks" });
+  const shelf = page.locator("#learning-shelf");
+  const collections = shelf.locator("details");
+  const status = shelf.getByRole("status");
+  await expect(search).toBeVisible();
+  await collections.first().locator("summary").click();
+  await search.fill("  SNOWflake   stickers ");
+  await expect(status).toHaveText("1 item");
+  await expect(shelf.locator("details:visible")).toHaveCount(1);
+  await expect(shelf.getByRole("link", { name: /Snowflake Nail Stickers/ })).toBeVisible();
+  await search.fill("Seche");
+  await expect(status).toHaveText("2 items");
+  await expect(shelf.locator(".nail-product:visible")).toHaveCount(2);
+  await search.fill("no-such-product");
+  await expect(status).toContainText("No matches");
+  await expect(shelf.locator("details:visible")).toHaveCount(0);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Clear search" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(search).toBeFocused();
+  await expect(status).toHaveText("64 items");
+  await expect(shelf.locator("details:visible")).toHaveCount(4);
+  await expect(shelf.locator("details[open]")).toHaveCount(1);
+  await expect(collections.first()).toHaveAttribute("open", "");
+});
+
+test("the painted scene never covers the greeting or primary actions", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [390, 928, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await settle(page);
+    for (const target of await page.locator(".arrival-subtitle, .arrival-actions a").all()) {
+      await target.scrollIntoViewIfNeeded();
+      expect(await target.evaluate((node) => {
+        const { x, y, width, height } = node.getBoundingClientRect();
+        return node.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+      }), String(width)).toBe(true);
+    }
+  }
+});
+
+test("a successful thumbnail replaces the local clip painting", async ({ page }) => {
+  await page.route("https://i.ytimg.com/**", (route) =>
+    route.fulfill({ path: "public/favicon.png", contentType: "image/png" }));
+  await page.goto("/");
+  const image = page.locator(".media-card__image");
+  await image.scrollIntoViewIfNeeded();
+  await expect(image.locator(".media-card__thumbnail")).toHaveCSS("opacity", "1");
+  await expect(image.locator("img")).toHaveCount(1);
+  await expect(image.locator("img")).toHaveAttribute("referrerpolicy", "no-referrer");
 });

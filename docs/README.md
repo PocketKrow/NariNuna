@@ -1,5 +1,9 @@
 # Nari Nuna's Haven — Documentation Hub
 
+## Current review
+
+[50 — A new welcome for Nari’s Haven](50_NEW_YEAR_HAVEN.md) covers the redesigned introductions, local fonts, Meet Nari portrait, searchable Nail Studio, clip fallback and QA on PR #39.
+
 ## Current V1 candidate
 
 [49 — V1 consolidation and runtime](49_V1_CONSOLIDATION.md) owns the current work on `codex/nari-first-visit`, continuing the artwork/composition from PR #39. The five principal destinations are Meet Nari, Streams, Nail Studio, The Haven and Work With Nari. Home and Credits complete the public site. Stories, Resources and Support retain small compatibility documents; their content now lives in the principal rooms.

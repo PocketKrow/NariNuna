@@ -4,7 +4,7 @@ import type { CommunityValue, ResourceCategory } from "@/types/content";
 export const communityValues: CommunityValue[] = [
   {
     title: "Treat people like people",
-    description: "Decency is the floor. Respect, kindness, and care are how the room stays safe enough for real joy."
+    description: "Say hi to new faces. If a joke hurts someone, listen and give them room."
   },
   {
     title: "Bring your whole weird self",
@@ -12,11 +12,11 @@ export const communityValues: CommunityValue[] = [
   },
   {
     title: "Protect without controlling",
-    description: "Found family means support and boundaries together—not ownership, pressure, or cruelty disguised as loyalty."
+    description: "Check in, ask before giving advice, and respect a no. Nobody owes you their time or private details."
   },
   {
     title: "Make something together",
-    description: "Games, nails, stories, jokes, and shared learning turn a chat room into a place people remember."
+    description: "Share a nail idea, cheer someone through a tough level, or laugh with us when the plan falls apart."
   }
 ];
 
@@ -45,16 +45,16 @@ export const identityPillars = [
   {
     eyebrow: "The host",
     title: "Big-sister warmth",
-    text: "Nari wants people to laugh, learn, feel comfortable, and occasionally hear the direct truth they needed."
+    text: "Rough day? Grab a snack and hang out with us. You don’t owe anyone the whole story."
   },
   {
     eyebrow: "The spark",
     title: "Playful chaos",
-    text: "Gaming panic, tangents, sharp jokes, and wholehearted enthusiasm keep the Haven from ever feeling staged."
+    text: "I can handle a little panic in a game. Figuring out what I was saying before chat sent me on a tangent? Good luck."
   },
   {
     eyebrow: "The craft",
     title: "Nail-art curiosity",
-    text: "Self-taught practice, color, process, and a frankly unreasonable affection for nail polish all belong here."
+    text: "I’m self-taught, and my own nails are my practice set. Picking just one color might be the hardest part."
   }
 ];

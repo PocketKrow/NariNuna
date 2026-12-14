@@ -1,14 +1,14 @@
 // Integrated painting treatment over world geometry: palette, veils and room atmosphere. Later layers intentionally refine size and framing.
 /* cards. Paintings own the first viewport; the interface sits inside the room. */
 :root {
-  --font-display: "Palatino Linotype", "Book Antiqua", Iowan Old Style, Baskerville, serif;
-  --storybook-gold: #dfae77;
+  --font-display: Fraunces, "Palatino Linotype", "Book Antiqua", Iowan Old Style, Baskerville, serif;
+  --storybook-gold: #ffcb92;
   --storybook-paper: #f4e6d5;
   --storybook-ink: #21151e;
   --storybook-plum: #352033;
   --storybook-rule: rgb(233 194 163 / 29%);
   --header-height: 5.15rem;
-  --page-width: 82rem;
+  --page-width: 78rem;
   --scene-veil: linear-gradient(90deg, rgb(27 15 21 / 96%) 0%, rgb(33 19 27 / 88%) 30%, rgb(36 20 30 / 56%) 51%, rgb(33 19 29 / 10%) 74%, rgb(27 16 23 / 19%) 100%);
 }
 
@@ -27,21 +27,14 @@
 }
 
 .brand-mark strong {
-  font-size: 1.18rem;
-  font-style: italic;
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
   font-weight: 650;
   letter-spacing: -0.035em;
 }
 
-.brand-mark small {
-  color: var(--storybook-gold);
-  font-size: 0.49rem;
-  letter-spacing: 0.155em;
-}
-
 .site-header nav a {
-  font-size: 0.75rem;
-  font-weight: 610;
+  font-size: clamp(0.88rem, 1.12vw, 1rem);
+  font-weight: 750;
 }
 
 .site-header nav a[aria-current="page"]::after {
@@ -198,10 +191,6 @@
 @media (max-width: 42rem) {
   :root {
     --header-height: 4.6rem;
-  }
-
-  .brand-mark small {
-    font-size: 0.43rem;
   }
 
   .social-dock > a {

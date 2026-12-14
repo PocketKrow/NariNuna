@@ -33,7 +33,7 @@ describe("Astro document contracts", () => {
   it("renders meaningful page content without a full-app mount or client router", () => {
     const home = readFileSync("dist/index.html", "utf8");
     const secret = readFileSync("dist/the-prinny-cult/index.html", "utf8");
-    expect(home).toContain("Your favorite chaotic big sister.");
+    expect(home).toContain("Your chaotic big-sister VTuber.");
     // The browser journey regression verifies the primary action without freezing editorial wording.
     expect(home).toContain('href="/haven/"');
     expect(home).not.toContain('id="app"');

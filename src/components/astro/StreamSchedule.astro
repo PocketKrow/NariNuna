@@ -3,9 +3,11 @@ import { ArrowUpRight, CalendarDays } from "@lucide/vue";
 import { getPublishedStreamSchedule, streamSchedule } from "@/data/schedule";
 import { twitchUrl } from "@/data/socials";
 
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
 const schedule = getPublishedStreamSchedule(streamSchedule);
 ---
-<aside class="stream-schedule page-width" aria-label="Stream schedule">
+<aside class:list={["stream-schedule", compact ? "stream-schedule--compact" : "page-width"]} aria-label="Stream schedule">
   <div class="stream-schedule__bar">
     <CalendarDays size={18} aria-hidden="true" />
     <a class="text-link" href={twitchUrl + "/schedule"}>Check stream times on Twitch <ArrowUpRight size={15} aria-hidden="true" /></a>
@@ -73,6 +75,10 @@ const schedule = getPublishedStreamSchedule(streamSchedule);
   .stream-schedule { margin-block: 1rem; }
   .stream-schedule__bar { display: flex; gap: 0.65rem; align-items: center; color: var(--storybook-gold); border-block-end: 1px solid var(--storybook-rule); }
   .stream-schedule__bar .text-link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; }
+  .stream-schedule--compact { margin: 0; }
+  .stream-schedule--compact .stream-schedule__bar { border: none; }
+  .stream-schedule__bar .text-link { color: var(--storybook-gold); }
+  .stream-schedule__bar svg { flex: none; }
   stream-dates:not([hidden]) { display: block; padding: clamp(1rem, 3vw, 2rem); color: var(--ink); background: var(--storybook-paper); border-inline-start: 3px solid var(--paper-edge); }
   stream-dates h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
   stream-dates p { color: var(--ink-muted); margin: 0.4rem 0; }

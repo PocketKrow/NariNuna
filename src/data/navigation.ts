@@ -4,8 +4,8 @@ import type { NavigationItem } from "@/types/content";
 export const primaryNavigation: NavigationItem[] = [
   { label: "Meet Nari", href: "/meet-nari/" },
   { label: "Streams", href: "/streams/" },
-  { label: "Nail Studio", shortLabel: "Nails", href: "/nail-studio/" },
-  { label: "The Haven", shortLabel: "Haven", href: "/haven/" },
+  { label: "Nail Studio", href: "/nail-studio/" },
+  { label: "The Haven", href: "/haven/" },
   { label: "Work With Nari", shortLabel: "Work with Nari", href: "/work-with-nari/" }
 ];
 

@@ -1,14 +1,30 @@
 // Three equal room entrances, practical plans and one existing curated moment.
-.haven-corners { padding-block: clamp(1.75rem, 3vw, 2.5rem); }
+.home-scroll {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem auto;
+  border: 1px solid var(--storybook-rule);
+  border-radius: 50%;
+  background: var(--bg-raised);
+  color: var(--storybook-gold);
+  box-shadow: var(--shadow-soft);
+}
+.home-scroll:hover { background: var(--bg-soft); }
+.haven-corners { padding-block: clamp(3rem, 4vw, 4.5rem); }
+.haven-corners .room-heading { align-items: center; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.haven-corners .room-heading h2 { font-size: clamp(2.1rem, 3.5vw, 3.25rem); }
 .haven-corners__shelf { display: grid; gap: 1rem; }
-.haven-corner { --corner-accent: var(--storybook-gold); display: grid; min-width: 0; color: var(--ink); text-decoration: none; background: var(--storybook-paper); border: 1px solid var(--storybook-rule); box-shadow: 0.3rem 0.4rem 0 var(--bg-inset); transition: border-color 180ms ease, transform 180ms ease; --focus: var(--focus-on-paper); }
+.haven-corner { --corner-accent: var(--storybook-gold); display: grid; min-width: 0; color: var(--ink); text-decoration: none; background: var(--storybook-paper); border: 1px solid var(--storybook-rule); border-radius: 1.4rem; overflow: clip; box-shadow: var(--shadow-soft); transition: border-color 180ms ease, transform 180ms ease; --focus: var(--focus-on-paper); }
 .haven-corner:nth-child(2) { --corner-accent: var(--plum); }
 .haven-corner:nth-child(3) { --corner-accent: var(--lavender); }
-.haven-corner__frame { min-width: 0; overflow: hidden; aspect-ratio: 3 / 2; background: var(--bg-raised); border-bottom: 3px solid var(--corner-accent); }
+.haven-corner__frame { min-width: 0; overflow: hidden; aspect-ratio: 1.85; background: var(--bg-raised); border-bottom: 3px solid var(--corner-accent); }
 .haven-corner__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .haven-corner:nth-child(3) img { object-position: center 64%; }
-.haven-corner__caption { padding: 1.15rem; }
-.haven-corner__label { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.65rem; color: var(--ink-muted); font: 700 0.7rem/1.5 var(--font-detail); }
+.haven-corner__caption { padding: 1.45rem; }
+.haven-corner__label { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.65rem; color: var(--ink-muted); font: 800 0.83rem/1.5 var(--font-detail); }
 .haven-corner__label svg { flex: none; }
 .haven-corner h3 { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.5rem; font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
 .haven-corner h3 svg { flex: none; transition: transform 180ms ease; }
@@ -21,7 +37,7 @@
 .home-moment__intro h2 { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.12; }
 .home-moment__intro > p:not(.room-kicker) { max-width: 26rem; color: var(--text-muted); }
 // The clip and its companion share a frame; the mascot is attached to a useful next action.
-.home-moment__clip { min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--storybook-rule); background: var(--bg-inset); }
+.home-moment__clip { border-radius: var(--radius-md); min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--storybook-rule); background: var(--bg-inset); }
 .home-moment__clip :global(.media-card--broadcast:not(.media-card--featured) > a) { max-width: none; }
 .home-moment__clip :global(.media-card__image) { width: 100%; aspect-ratio: 16 / 9; }
 .home-moment__clip :global(.media-card__body h3) { font-size: 1.6rem; }
@@ -32,9 +48,9 @@
 .home-moment__footer .text-link { display: inline-flex; align-items: center; gap: 0.5rem; }
 
 .welcome-room { display: grid; gap: 0; padding-block: 1rem clamp(2rem, 4vw, 3rem); }
-.welcome-room__image { min-width: 0; padding: 0.5rem; border: 1px solid var(--storybook-rule); background: var(--bg-inset); box-shadow: 0 0.9rem 2rem #10080c40; }
+.welcome-room__image { border-radius: var(--radius-lg); overflow: clip; min-width: 0; border: 1px solid var(--storybook-rule); background: var(--bg-inset); box-shadow: 0 0.9rem 2rem #10080c40; }
 .welcome-room__image img { display: block; width: 100%; height: auto; }
-.welcome-room__note { position: relative; padding: clamp(1.5rem, 4vw, 2.5rem); color: var(--ink); background: var(--storybook-paper); border: 1px solid var(--paper-edge); border-top: 4px solid var(--plum); --focus: var(--focus-on-paper); }
+.welcome-room__note { border-radius: var(--radius-md); position: relative; padding: clamp(1.5rem, 4vw, 2.5rem); color: var(--ink); background: var(--storybook-paper); border: 1px solid var(--paper-edge); border-top: 4px solid var(--plum); --focus: var(--focus-on-paper); }
 .welcome-room__note h2 { margin: 0 0 1rem; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; }
 .welcome-room__note h2 em { color: var(--paper-edge); }
 .welcome-room__note > p:not(.room-kicker) { max-width: 32rem; color: var(--ink-muted); line-height: 1.75; }
@@ -56,7 +72,7 @@
   .home-moment__clip :global(.media-card__body) { padding: 0; }
   .welcome-room { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); align-items: center; }
   .welcome-room__note { margin-left: -1.5rem; box-shadow: 0 0.8rem 2rem #10080c40; }
-  .haven-corners__shelf { padding-bottom: 1.5rem; border-bottom: 4px solid var(--paper-edge); box-shadow: 0 5px 0 var(--bg-inset); }
+
 }
 @media (max-width: 39.99rem) {
   .haven-corner { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); align-items: stretch; }

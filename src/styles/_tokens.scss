@@ -1,7 +1,7 @@
 // Semantic Nari palette, spacing, typography and motion values. Historical theme proposals do not authorize restoring a picker.
 :root {
-    --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-detail: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-body: Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-detail: var(--font-body);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -20,7 +20,7 @@
 
   --shadow-soft: 0 1rem 3rem rgb(30 12 19 / 12%);
   --shadow-deep: 0 1.5rem 4rem rgb(22 8 13 / 28%);
-    --page-gutter: clamp(1rem, 4vw, 3rem);
+  --page-gutter: clamp(1.25rem, 6vw, 6rem);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;
@@ -29,22 +29,22 @@
 
 :root {
   color-scheme: dark;
-  --bg: #2a1820;
+  --bg: #291927;
   --bg-raised: #3b222e;
   --bg-soft: #4b2a38;
-  --bg-inset: #211218;
+  --bg-inset: #20131e;
   --surface: #f2dfcf;
   --surface-soft: #dfc6c2;
-  --text: #f9ede2;
+  --text: #fff3e6;
   --text-muted: #d9c4c1;
   --ink: #2c1821;
   --ink-muted: #6f4c58;
   --line: rgb(247 222 205 / 20%);
   --line-dark: rgb(55 26 39 / 18%);
   --plum: #8f607d;
-  --lavender: #c6a6d4;
-  --rose: #cf8d8f;
-  --ember: #df8a55;
+  --lavender: #e5baf0;
+  --rose: #ffb5be;
+  --ember: #ffbf93;
   --cream: #f9e8d6;
   --emerald: #4fc59e;
   --emerald-ink: #0b4c3d;
@@ -53,6 +53,6 @@
   --interaction-on-dark: var(--lavender);
   --interaction-on-paper: var(--emerald-ink);
   --focus: var(--focus-on-dark);
-  --page-glow: radial-gradient(circle at 80% 10%, rgb(216 116 72 / 17%), transparent 34%), radial-gradient(circle at 10% 30%, rgb(137 83 126 / 14%), transparent 32%);
+  --page-glow: radial-gradient(circle at 80% 10%, rgb(181 100 87 / 12%), transparent 34%), radial-gradient(circle at 10% 30%, rgb(137 83 126 / 14%), transparent 32%);
   --grain-opacity: 0.04;
 }

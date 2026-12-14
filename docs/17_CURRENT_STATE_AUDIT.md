@@ -1,5 +1,9 @@
 # Current State Audit
 
+## 14 December 2026 — new year review
+
+[Document 50](50_NEW_YEAR_HAVEN.md) records the UI and interaction changes on PR #39. Document 49 still owns the runtime, route structure and release boundaries.
+
 ## 28 November 2026 — consolidated V1 candidate
 
 `codex/nari-first-visit` continues PR #39 (`b7006de`) with five direct navigation destinations and no More submenu. Duplicate clips live in Streams, resources beside Nail Studio practice, and optional support in Haven. The old document URLs and fragments remain small noindex bookmark bridges. Home makes collaboration visible and labels public profiles. Existing paintings and responsive source bytes are preserved; three unused room stylesheets are retired.

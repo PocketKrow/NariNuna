@@ -1,15 +1,27 @@
 // The journal opens as an editorial spread. One paper surface owns the entries at every width.
 .nari-journal { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 2rem; }
-.nari-journal__opening { padding-top: 1rem; border-top: 2px solid var(--story-line); }
+.nari-journal__opening { padding-top: 0.5rem; }
 .nari-journal__note { max-width: 25rem; color: var(--text-muted); }
 .nari-journal__masthead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem 0.5rem; border-bottom: 1px solid var(--line-dark); }
 .nari-journal__masthead .room-kicker { margin: 0; color: var(--ink-muted); font-size: 0.7rem; }
 .nari-journal__masthead :global(.nari-journal__reader) { --ghostie-size: 4rem; width: 4rem; height: 4rem; flex: none; }
 .nari-journal__opening h2 { font-size: clamp(2rem, 3vw, 3rem); line-height: 1.15; }
 .nari-journal__opening > p:last-child { color: var(--text-muted); max-width: 22rem; }
-.nari-journal__surface { position: relative; padding: 1rem clamp(1.5rem, 3vw, 3rem) 1rem clamp(2rem, 4vw, 4rem); background: var(--storybook-paper); color: var(--ink); border: 1px solid var(--paper-edge); border-left: 0.5rem solid var(--paper-edge); box-shadow: 0.75rem 0.75rem 0 #1a0e1640; }
-.nari-journal__surface::before { position: absolute; inset: 0 0 auto; height: 0.4rem; background: var(--plum); content: ""; }
+.nari-journal__surface { position: relative; padding: 1rem clamp(1.5rem, 3vw, 3rem) 1rem clamp(2rem, 4vw, 4rem); background: var(--storybook-paper); color: var(--ink); border: 1px solid var(--paper-edge); border-left: 0.5rem solid var(--paper-edge); border-radius: var(--radius-md); box-shadow: 0.75rem 0.75rem 0 #1a0e1640; }
+.nari-journal__surface::before { position: absolute; inset: 0 0 auto; height: 0.4rem; margin-inline: 1rem; background: var(--plum); content: ""; }
 .nari-journal__bookmark { position: absolute; top: -0.7rem; right: 1.5rem; padding: 0.75rem 0.6rem 1.15rem; background: #704758; color: #fff0e0; font: 0.65rem var(--font-detail); letter-spacing: 0.12em; clip-path: polygon(0 0,100% 0,100% 100%,50% 85%,0 100%); }
+.nari-journal__spread { display: grid; align-items: center; gap: 1rem; }
+.nari-journal__portrait {
+  align-self: end;
+  margin: 1.5rem auto 0;
+  width: min(100%, 12rem);
+  background: radial-gradient(ellipse at bottom, var(--lavender), transparent 72%);
+  border-bottom: 2px solid var(--paper-edge);
+}
+@media (min-width: 48rem) {
+  .nari-journal__spread { grid-template-columns: 23% minmax(0, 1fr); gap: 2rem; }
+  .nari-journal__portrait { align-self: center; }
+}
 .journal-entry { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem 1rem; padding-block: 2rem; }
 .journal-entry + .journal-entry { border-top: 1px solid var(--line-dark); }
 .journal-entry__marker { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; }
@@ -18,7 +30,7 @@
 .journal-entry__copy h3 { font-size: clamp(1.5rem, 2vw, 1.85rem); line-height: 1.2; }
 .journal-entry__copy p { color: var(--ink-muted); margin: 0; line-height: 1.8; max-width: 37rem; }
 .nari-journal > :global(.room-discovery) { grid-column: 1; margin-block: 0; }
-.nari-promise-note { display: block; width: calc(100% - var(--page-gutter) * 2); max-width: var(--page-width); padding: clamp(1.25rem, 3vw, 2.5rem); margin-block-end: 3rem; border: 1px solid var(--story-line); border-top: 3px solid var(--paper-edge); background: var(--bg-inset); box-shadow: inset 0 0 0 0.4rem var(--bg); }
+.nari-promise-note { display: block; width: calc(100% - var(--page-gutter) * 2); max-width: var(--page-width); padding: clamp(1.25rem, 3vw, 2.5rem); margin-block-end: 3rem; border: 1px solid var(--story-line); border-radius: var(--radius-lg); background: var(--bg-inset); box-shadow: inset 0 0 0 0.4rem var(--bg); }
 .nari-promise-note__heading { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
 .nari-promise-note__heading > div { min-width: 0; }
 .nari-promise-note__heading h2 { margin: 0; }

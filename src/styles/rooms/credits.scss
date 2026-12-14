@@ -1,6 +1,6 @@
 // A framed thank-you leads into one paper ledger. Attribution and display permission remain separate.
 .credits-opening { position: relative; isolation: isolate; display: grid; gap: 1.5rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
-.credits-opening__scene { min-height: 13rem; background: url('/media/storybook/welcome/welcome-room-1200.webp') center / cover no-repeat; border: 0.45rem solid var(--bg-raised); outline: 1px solid var(--storybook-rule); outline-offset: -1px; box-shadow: inset 0 0 0 1px var(--storybook-rule), var(--shadow-deep); pointer-events: none; }
+.credits-opening__scene { border-radius: var(--radius-lg); min-height: 13rem; background: url('/media/storybook/welcome/welcome-room-1200.webp') center / cover no-repeat; border: 0.45rem solid var(--bg-raised); outline: 1px solid var(--storybook-rule); outline-offset: -1px; box-shadow: inset 0 0 0 1px var(--storybook-rule), var(--shadow-deep); pointer-events: none; }
 .credits-opening__copy { max-width: 38rem; }
 .credits-opening h1 { margin-block: 0.75rem 1.25rem; font-size: clamp(2.25rem, 4vw, 3.8rem); line-height: 1.08; }
 .credits-opening h1 em { color: var(--lavender); font-weight: 500; }
@@ -18,7 +18,7 @@
 .credits-index > span { width: 100%; margin-block-end: 0.3rem; color: var(--text-muted); font: 700 0.75rem/1.5 var(--font-detail); }
 .credits-index a { display: inline-flex; min-height: 2.75rem; align-items: center; padding: 0.5rem 0.8rem; color: var(--text); background: var(--bg-raised); border: 1px solid var(--storybook-rule); font-size: 0.875rem; text-decoration: none; }
 .credits-index a:hover { border-color: var(--storybook-gold); background: var(--bg-soft); }
-.credits-ledger__groups { --focus: var(--focus-on-paper); padding: 0 clamp(1.25rem, 3vw, 3rem); color: var(--ink); background: var(--storybook-paper); border: 1px solid var(--paper-edge); border-top: 0.3rem solid var(--plum); box-shadow: 0.5rem 0.6rem 0 var(--bg-inset); }
+.credits-ledger__groups { border-radius: var(--radius-md); --focus: var(--focus-on-paper); padding: 0 clamp(1.25rem, 3vw, 3rem); color: var(--ink); background: var(--storybook-paper); border: 1px solid var(--paper-edge); border-top: 0.3rem solid var(--plum); box-shadow: 0.5rem 0.6rem 0 var(--bg-inset); }
 .credit-group { display: grid; gap: 1.5rem; padding-block: clamp(1.5rem, 3vw, 2.5rem); }
 .credit-group + .credit-group { border-top: 1px solid var(--line-dark); }
 .credit-group__heading { display: grid; align-content: start; gap: 0.35rem; min-width: 0; }

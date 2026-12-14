@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Five ordinary destinations, with a progressively enhanced mobile drawer. Keep the 56rem CSS breakpoint aligned with the listener.
-import { Menu, Radio, Sparkles, X } from "@lucide/vue";
+import { Menu, Sparkles, X } from "@lucide/vue";
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import TwitchMark from "@/components/ui/TwitchMark.vue";
 import GhostieArt from "@/components/art/GhostieArt.vue";
 import { havenRoomNotes } from "@/data/rooms";
 import { primaryNavigation } from "@/data/navigation";
@@ -111,7 +112,6 @@ onBeforeUnmount(() => {
         <span class="brand-mark__emblem"><GhostieArt variant="wave" sizes="48px" loading="eager" /></span>
         <span class="brand-mark__wording">
           <strong>Nari <i>Nuna</i></strong>
-          <small>The little world next door</small>
         </span>
       </a>
 
@@ -169,8 +169,8 @@ onBeforeUnmount(() => {
         </nav>
 
         <a class="site-header__live-link" :href="twitchUrl" target="_blank" rel="noreferrer noopener">
-          <Radio :size="16" aria-hidden="true" />
-          On Twitch
+          <TwitchMark />
+          Watch on Twitch
           <span class="sr-only"> (opens in a new tab)</span>
         </a>
       </div>
@@ -188,10 +188,6 @@ onBeforeUnmount(() => {
   flex: none;
   place-items: center;
   overflow: hidden;
-  padding: 0.15rem;
-  background: var(--bg-raised);
-  border: 1px solid var(--storybook-rule);
-  border-radius: 0.4rem;
 }
 .brand-mark__emblem :deep(.ghostie-art) {
   --ghostie-size: 100%;
@@ -209,8 +205,8 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 0;
 }
-.brand-mark__wording { display: grid; gap: 0.3rem; line-height: 1.05; }
-.brand-mark__wording small { margin: 0; }
+.brand-mark__wording { line-height: 1.05; }
+
 .site-header__mobile-context, .site-header__mobile-nav, .site-header__fallback { display: none; }
 .site-header__main-nav > a { display: inline-flex; min-height: 2.75rem; align-items: center; }
 @media (max-width: 55.99rem) {
@@ -291,20 +287,17 @@ onBeforeUnmount(() => {
     width: 2.75rem;
     height: 2.75rem;
   }
-  .brand-mark strong { display: grid; line-height: 0.9; }
-  .brand-mark strong i { padding-inline-start: 0.55rem; }
 }
 @media (max-width: 24rem) {
   .site-header__mobile-nav { grid-template-columns: 1fr; }
   .site-header__mobile-nav > a { min-height: 4.25rem; }
 }
-.site-header__main-nav > a,
-.site-header__live-link { font-size: 0.875rem; }
+
 /* A compact native disclosure survives missing scripts without a hydration layout jump. */
 @media (max-width: 55.99rem) {
   .site-header:not(.is-enhanced) .nav-toggle { display: none; }
   .site-header:not(.is-enhanced) .site-header__fallback { display: block; margin-left: auto; }
-  .site-header__fallback > summary { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--text); background: var(--bg-raised); border: 1px solid var(--line); border-radius: 0.2rem; list-style: none; cursor: pointer; }
+  .site-header__fallback > summary { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--text); background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius-md); list-style: none; cursor: pointer; }
   .site-header__fallback > summary::-webkit-details-marker { display: none; }
   .site-header__fallback > nav { position: absolute; top: 100%; right: var(--page-gutter); left: var(--page-gutter); display: grid; grid-template-columns: 1fr; max-height: calc(100dvh - var(--header-height) - 1rem); gap: 0.4rem; padding: 1rem; overflow-y: auto; background: var(--bg); border: 1px solid var(--storybook-rule); box-shadow: var(--shadow-deep); }
   .site-header__fallback:not([open]) > nav { display: none; }
@@ -315,12 +308,9 @@ onBeforeUnmount(() => {
 .site-header__inner { min-height: var(--header-height); }
 .brand-mark { min-width: 0; flex: 0 1 auto; gap: 0.7rem; }
 .brand-mark > span:last-child { min-width: 0; }
-.brand-mark strong { overflow-wrap: anywhere; font-size: 1.4rem; }
-.nav-toggle { flex: none; border-radius: 0.2rem; background: var(--bg-raised); }
-.brand-mark small { color: var(--text-muted); font-size: 0.58rem; letter-spacing: 0.09em; }
-.site-header__main-nav > a { border-radius: 0.2rem; }
-.site-header__main-nav > a[aria-current="page"] { background: var(--bg-soft); }
-.site-header__live-link { min-height: 2.75rem; border: 1px solid var(--storybook-rule); background: var(--bg-raised); border-radius: 0.2rem; }
+.brand-mark strong { overflow-wrap: anywhere; }
+.nav-toggle { flex: none; border-radius: var(--radius-md); background: var(--bg-raised); }
+.site-header__main-nav > a { border-radius: var(--radius-md); }
 @media (max-width: 55.99rem) {
   .site-header__mobile-nav > a { min-width: 0; }
   .site-header__mobile-nav > a strong, .site-header__mobile-nav > a small { overflow-wrap: anywhere; }
@@ -329,6 +319,5 @@ onBeforeUnmount(() => {
 @media (max-width: 30rem) {
   .brand-mark strong { display: block; font-size: 1.3rem; }
   .brand-mark strong i { padding-inline-start: 0; }
-  .brand-mark small { display: none; }
 }
 </style>

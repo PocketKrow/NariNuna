@@ -7,7 +7,7 @@ import { ArrowRight, Eye, MoonStar, Sparkles } from "@lucide/vue";
 import GhostieArt from "@/components/art/GhostieArt.vue";
 import ArtworkCreditLink from "@/components/art/ArtworkCreditLink.vue";
 import RoomDiscovery from "@/components/ui/RoomDiscovery.vue";
-import { environmentArtwork } from "@/data/artwork";
+import { environmentArtwork, nariArtwork } from "@/data/artwork";
 import { identityPillars } from "@/data/content";
 
 ---
@@ -42,7 +42,7 @@ import { identityPillars } from "@/data/content";
         <br />
         <em>A little chaos included.</em>
       </h2>
-      <p class="nari-journal__note">The warmth, the chaos, and the craft. Three very Nari things.</p>
+      <p class="nari-journal__note">New here? Start with a stream, peek at my polish shelf, or stay for the company.</p>
       <a class="text-link" href="#nari-boundaries">A word about boundaries <ArrowRight size={16} aria-hidden="true" /></a>
     </header>
     <div class="nari-journal__surface" data-material-reveal>
@@ -50,22 +50,24 @@ import { identityPillars } from "@/data/content";
         NARI
       </span>
       <div class="nari-journal__masthead">
-        <p class="room-kicker">The warmth, the chaos, and the craft.</p>
+        <p class="room-kicker">A few things about me</p>
         <GhostieArt class="nari-journal__reader" sizes="64px" variant="study" />
       </div>
-      <div class="nari-journal__entries">
-        {identityPillars.map((entry) => (
-          <article class="journal-entry">
-            <div class="journal-entry__marker">
-              <p class="room-kicker">{entry.eyebrow}</p>
-            </div>
-            <div class="journal-entry__copy">
-              <h3>{entry.title}</h3>
-              <p>{entry.text}</p>
-            </div>
-
-          </article>
-        ))}
+      <div class="nari-journal__spread">
+        <img class="nari-journal__portrait" src={nariArtwork.suppliedPortrait} width="883" height="1360" loading="lazy" decoding="async" alt="Nari’s VTuber model with emerald eyes, one floppy ear, one pointed ear and a lavender blouse." />
+        <div class="nari-journal__entries">
+          {identityPillars.map((entry) => (
+            <article class="journal-entry">
+              <div class="journal-entry__marker">
+                <p class="room-kicker">{entry.eyebrow}</p>
+              </div>
+              <div class="journal-entry__copy">
+                <h3>{entry.title}</h3>
+                <p>{entry.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
     <RoomDiscovery discoveryId="journal-letter" />

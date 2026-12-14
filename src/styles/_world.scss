@@ -5,8 +5,8 @@
 }
 
 .brand-mark i {
-  color: var(--lavender);
-  font-style: normal;
+  color: var(--rose);
+  font-style: italic;
 }
 
 .site-header__panel {
@@ -60,14 +60,6 @@
   border-radius: var(--radius-pill);
     font-weight: 780;
   text-decoration: none;
-}
-
-.site-header__live-link > span:first-child {
-  width: 0.45rem;
-  height: 0.45rem;
-  background: var(--emerald);
-  border-radius: 50%;
-  box-shadow: 0 0 0.6rem var(--emerald);
 }
 
 
@@ -406,12 +398,6 @@
     gap: 0.38rem;
   }
 
-  .brand-mark small {
-    max-width: 9.7rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 }
 
 @media (max-width: 56rem) {

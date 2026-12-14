@@ -134,6 +134,7 @@ try {
     await page.waitForFunction(() =>
       [...document.querySelectorAll('astro-island[client="load"]')].every((el) => !el.hasAttribute("ssr")),
     );
+    await page.waitForFunction(() => !document.querySelector('.media-card__image img[src^="https://i.ytimg.com"]'));
     assert.equal(await page.locator('.media-card__image img[src^="https://i.ytimg.com"]').count(), 0);
     assert.equal(await page.locator('.media-card__image img[src^="/media/responsive/"]').count(), 3);
   }

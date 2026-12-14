@@ -6,7 +6,7 @@
   align-items: start;
   padding-block: clamp(2rem, 4vw, 3rem);
 }
-.haven-charter__welcome { padding: 1.25rem 0; border-top: 2px solid var(--storybook-rule); }
+.haven-charter__welcome { padding: 0.5rem 0; }
 .haven-charter__welcome h2 { font-size: clamp(2.25rem, 3.5vw, 3.35rem); line-height: 1.12; }
 .haven-charter__intro { max-width: 25rem; margin: 1rem 0 0; color: var(--text-muted); line-height: 1.75; }
 // The caring companion signs off the charter on the same paper as its values.
@@ -20,10 +20,10 @@
   color: var(--ink);
   background: var(--storybook-paper);
   border: 1px solid var(--paper-edge);
-  border-top: 0.3rem solid var(--plum);
+  border-radius: var(--radius-lg);
   box-shadow: 0.5rem 0.6rem 0 #1a0e1640, 0 1rem 2rem #10080c30;
 }
-.haven-charter__paper::before { position: absolute; inset: 0.4rem; border: 1px solid var(--line-dark); content: ""; pointer-events: none; }
+.haven-charter__paper::before { position: absolute; inset: 0.4rem; border-radius: 1.4rem; border: 1px solid var(--line-dark); content: ""; pointer-events: none; }
 .haven-charter__paper-label { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.9rem; margin: 0; border-bottom: 1px solid var(--line-dark); color: var(--ink-muted); font: 700 0.7rem/1.5 var(--font-detail); letter-spacing: 0.09em; text-transform: uppercase; }
 .haven-charter__paper-label span { color: var(--ink-muted); }
 .haven-charter__values { list-style: none; margin: 0; padding: 0; }
