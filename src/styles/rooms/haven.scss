@@ -32,10 +32,7 @@
 .haven-charter__number { white-space: nowrap; color: var(--ink-muted); font: italic 1.5rem var(--font-display); }
 .haven-charter__values h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.2; }
 .haven-charter__values p { color: var(--ink-muted); margin: 0; line-height: 1.75; }
-.haven-entry { position: relative; isolation: isolate; padding-block: 2.5rem 4rem; }
-.haven-entry__heading { max-width: 46rem; padding-block: 1.5rem 2rem; margin-bottom: 1rem; border-top: 1px solid var(--storybook-rule); }
-.haven-entry__heading h2 { font-size: clamp(2rem, 3vw, 3rem); line-height: 1.15; }
-.haven-entry__heading > p:last-child { color: var(--text-muted); margin-bottom: 0; }
+.haven-entry { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); }
 // The charter heading and doorway carry their own frames; a fixed-height backdrop would cross enlarged text.
 .haven-entry::before { content: none; }
 @media (min-width: 48rem) {
@@ -52,6 +49,4 @@
   .haven-charter__welcome h2 { font-size: clamp(2rem, 8vw, 2.6rem); }
   .haven-charter__paper { padding-inline: 1.25rem; box-shadow: 0.25rem 0.35rem 0 #1a0e1640; }
   .haven-charter__values li { grid-template-columns: max-content minmax(0, 1fr); gap: 0.75rem; }
-  .haven-entry { padding-block: 2rem; }
-  .haven-entry__heading { padding-bottom: 1.25rem; }
 }
