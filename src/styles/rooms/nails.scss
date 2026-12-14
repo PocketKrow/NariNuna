@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   gap: clamp(0.75rem, 2vw, 1.5rem);
-  padding-block: 0.85rem;
+  padding-block-start: clamp(2rem, 4vw, 3rem);
 }
 
 @media (min-width: 36rem) {

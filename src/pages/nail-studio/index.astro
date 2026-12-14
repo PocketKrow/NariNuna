@@ -18,17 +18,6 @@ const collectionIcons = {
 ---
 
 <SiteLayout pageId="nailStudio">
-  <div class="studio-storefront page-width">
-    <a class="studio-storefront__link" href={nailSalonUrl} rel="noreferrer">
-      <ResponsiveArtwork artwork={communityGhostieArtwork.nailTech} alt="" sizes="56px" loading="eager" />
-      <span class="studio-storefront__label">
-        <strong>Nari Nuna’s Nail Salon</strong>
-        <span>View the full collection on Amazon</span>
-      </span>
-      <span class="studio-storefront__arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
-    </a>
-  </div>
-
   <!-- Illustrated atmosphere leads into practice notes and an honest real-work hold; artwork is not portfolio evidence. -->
   <RoomArrival room="nails" artwork={environmentArtwork.nails} description="Nari paints a practice tip at her illustrated autumn workbench while a Ghostie studies a polish bottle. This is atmosphere, not a nail portfolio.">
 
@@ -46,6 +35,17 @@ const collectionIcons = {
         <ArtworkCreditLink creditId="website-storybook-artwork" />
 
   </RoomArrival>
+
+  <div class="studio-storefront page-width">
+    <a class="studio-storefront__link" href={nailSalonUrl} rel="noreferrer">
+      <ResponsiveArtwork artwork={communityGhostieArtwork.nailTech} alt="" sizes="56px" loading="eager" />
+      <span class="studio-storefront__label">
+        <strong>Nari Nuna’s Nail Salon</strong>
+        <span>View the full collection on Amazon</span>
+      </span>
+      <span class="studio-storefront__arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
+    </a>
+  </div>
 
   <section id="learning-shelf" class="nail-shelf room-section page-width" aria-labelledby="nail-shelf-title">
     <header class="room-heading">

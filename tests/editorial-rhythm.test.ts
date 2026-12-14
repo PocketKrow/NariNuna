@@ -31,7 +31,10 @@ describe("room reading order", () => {
     expect(new Set(links.map(([, asin]) => asin)).size).toBe(64);
     const storefront = 'href="https://www.amazon.com/shop/profile/amzn1.account.AE2OHCTPJ2UF3PZJXZERPDTGRJJQ" rel="noreferrer"';
     expect(html).toContain(storefront);
-    expect(html.indexOf(storefront)).toBeLessThan(html.indexOf("<h1"));
+    const bannerEnd = html.indexOf("</section>", html.indexOf("<h1"));
+    expect(bannerEnd).toBeGreaterThan(0);
+    expect(html.indexOf(storefront)).toBeGreaterThan(bannerEnd);
+    expect(html.indexOf(storefront)).toBeLessThan(html.indexOf('id="learning-shelf"'));
     expect(html.match(/https:\/\/www\.amazon\.com\//g)).toHaveLength(65);
     expect(html).not.toMatch(/<iframe|src="[^"]*(?:amazon\.com|media-amazon\.com)/i);
     expect(html.indexOf('id="learning-shelf"')).toBeLessThan(html.indexOf('id="studio-disclosure-title"'));
