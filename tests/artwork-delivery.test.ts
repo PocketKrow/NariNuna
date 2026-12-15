@@ -63,8 +63,11 @@ describe("responsive artwork delivery", () => {
     const total = maximum(environmentArtwork.homeSunset) + maximum(communityGhostieArtwork.wave, 256);
     expect(total).toBeLessThanOrEqual(200_000);
     const home = readFileSync("dist/index.html", "utf8");
-    const entrances = home.match(/<img src="\/assets\/(?:broadcast-desk|polish-desk|haven-door)\.[^>]+>/g);
+    const entrances = home.match(/<img src="\/assets\/(?:sunlit-desks|haven-porch)\.[^>]+>/g);
     expect(entrances).toHaveLength(3);
+    const desks = entrances?.filter((tag) => tag.includes("/sunlit-desks."));
+    expect(desks).toHaveLength(2);
+    expect(new Set(desks?.map((tag) => tag.split('"')[1])).size).toBe(2);
     for (const tag of entrances ?? []) {
       expect(tag).toContain('loading="lazy"');
       expect(tag).toContain('192w,');
