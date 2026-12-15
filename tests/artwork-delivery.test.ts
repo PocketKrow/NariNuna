@@ -60,9 +60,11 @@ describe("responsive artwork delivery", () => {
   it("keeps the initial Home artwork below 200 KB with lazy room postcards", () => {
     // Byte budgets belong to build evidence, never the browser's selection API.
     const maximum = (source: keyof typeof manifest, maxWidth = Infinity) => Math.max(...manifest[source].candidates.filter((candidate) => candidate.width <= maxWidth).map((candidate) => candidate.bytes));
-    const total = maximum(environmentArtwork.homeSunset) + maximum(communityGhostieArtwork.wave, 256);
-    expect(total).toBeLessThanOrEqual(200_000);
     const home = readFileSync("dist/index.html", "utf8");
+    const bough = home.match(/\/assets\/autumn-bough\.[\w-]+\.webp/)?.[0];
+    expect(bough).toBeDefined();
+    const total = maximum(environmentArtwork.homeSunset) + maximum(communityGhostieArtwork.wave, 256) + readFileSync("dist" + bough).length;
+    expect(total).toBeLessThanOrEqual(200_000);
     const entrances = home.match(/<img src="\/assets\/(?:sunlit-desks|haven-porch)\.[^>]+>/g);
     expect(entrances).toHaveLength(3);
     const desks = entrances?.filter((tag) => tag.includes("/sunlit-desks."));
