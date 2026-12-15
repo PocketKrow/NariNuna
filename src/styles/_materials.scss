@@ -38,23 +38,23 @@
 
 
 // Dusk around the illustrated surfaces. Keep the two halves of the door in sync.
-.haven-corner__frame img { filter: brightness(0.78) saturate(0.83); }
+.haven-corner__frame img { filter: brightness(0.9); }
 .welcome-room__image img,
 .correspondence__margin img,
 .archive-piece img,
-.media-card__image img { filter: brightness(0.9) saturate(0.93); }
+.media-card__image img { filter: brightness(0.92); }
 .porch__wall, .door-leaf img, .haven-threshold__gathering > img {
-  filter: brightness(0.9) saturate(0.92);
+  filter: brightness(0.96);
 }
 
 // Frame supplied art without filtering the portrait or the hidden-room character.
 .hidden-floorboard__reveal img, .studio-storefront__link img, .tiny-easter-egg__card > img {
   background: radial-gradient(ellipse closest-side, #b9624859, transparent);
 }
-.welcome-room__image, .tiny-easter-egg__card {
+.tiny-easter-egg__card {
   position: relative;
 }
-.welcome-room__image::after, .tiny-easter-egg__card::after {
+.tiny-easter-egg__card::after {
   content: "";
   position: absolute;
   inset: 0 auto auto 0;

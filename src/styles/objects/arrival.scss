@@ -8,7 +8,7 @@
 }
 .room-arrival__painting {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   background: var(--responsive-hero-art) center top / cover no-repeat;
 }
 // Keep the light on the painting, separate from the text and focus layer.
@@ -16,17 +16,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(155deg, #65223824, #4a233306 66%, #33182c45);
-  pointer-events: none;
-}
-.room-arrival__painting::after {
-  content: "";
-  position: absolute;
-  inset: -0.5rem -0.5rem auto auto;
-  width: clamp(7rem, 17vw, 18rem);
-  aspect-ratio: 3 / 2;
-  background: var(--haven-bough) top left / contain no-repeat;
-  transform: scaleX(-1);
+  background: linear-gradient(155deg, #20153632, #2518361a 65%, #28163336);
   pointer-events: none;
 }
 .room-arrival__light { position: absolute; inset: 0; pointer-events: none; }
@@ -47,7 +37,7 @@
   font-weight: 550;
 }
 .room-arrival__copy .eyebrow {
-  color: var(--storybook-gold);
+  color: var(--emerald);
   font-size: 0.8rem;
   letter-spacing: 0.14em;
   gap: 0.65rem;
@@ -156,41 +146,38 @@
 .room-arrival--home .social-dock__icon { width: 1.55rem; height: 1.55rem; }
 
 @media (min-width: 58rem) {
-  .room-arrival { min-height: clamp(30rem, 37vw, 42rem); }
-  .room-arrival__painting { position: absolute; inset: 0; aspect-ratio: auto; background-position: 62% top; }
+  .room-arrival { min-height: clamp(30rem, 47vw, 56rem); }
+  .room-arrival__painting { position: absolute; inset: 0; aspect-ratio: auto; background-position: 74% top; }
   .room-arrival__light {
     background:
-      radial-gradient(ellipse at 5% 35%, #461e34e6, transparent 49%),
-      linear-gradient(90deg, #30192ef7, #381b2ce8 26%, #34192cc9 41%, #59273833 58%, transparent 73%),
-      linear-gradient(0deg, #2e162a80, transparent 23%);
+      radial-gradient(ellipse at 5% 35%, #352346db, transparent 49%),
+      linear-gradient(90deg, #22152ff7, #2f1a3ee8 26%, #291c39c9 41%, #341d5133 57%, transparent 68%),
+      linear-gradient(0deg, #23133170, transparent 16%);
   }
   .room-arrival__body { display: flex; min-height: inherit; align-items: center; padding-block: 3rem; }
   .room-arrival__copy { width: 44%; margin: 0; }
   .room-arrival__copy h1 { font-size: clamp(2.6rem, 3.9vw, 4.2rem); }
-  .room-arrival--home .room-arrival__copy .artwork-credit-link {
-    position: absolute;
-    padding-inline: 0.75rem;
-    inset: auto var(--page-gutter) 1rem auto;
-    background: #21121fd9;
-    color: var(--cream);
-    font-weight: 600;
-    margin: 0;
-  }
-  .room-arrival--home { min-height: clamp(36rem, 46vw, 49rem); }
+  .room-arrival--home { min-height: clamp(36rem, 47vw, 56rem); }
   .room-arrival--home .room-arrival__copy { width: 50%; max-width: none; }
   .room-arrival--home h1 { font-size: clamp(4.9rem, 7.95vw, 7.6rem); }
 }
+// Leave a pool of light around the tea-bearing Ghostie below the journal introduction.
+@media (min-width: 70rem) {
+  .room-arrival--meet .room-arrival__light {
+    mask-image: radial-gradient(ellipse 13% 31% at 40% 80%, #0003, black);
+  }
+}
 @media (max-width: 57.99rem) {
   .room-arrival__body { background: var(--bg); }
-  .room-arrival__painting::after { inset: -0.5rem auto auto -0.5rem; transform: none; }
-  .room-arrival--home .room-arrival__light { background: linear-gradient(0deg, var(--bg), transparent 25%); }
+  .room-arrival--home .room-arrival__light { background: linear-gradient(0deg, var(--bg), transparent 14%); }
   .room-arrival--home .room-arrival__body { padding-block: 0 2.5rem; text-align: center; }
   .room-arrival--home :is(h1, .room-arrival__copy > p, .artwork-credit-link, .social-dock) { margin-inline: auto; }
   .room-arrival--home :is(.arrival-actions, .arrival-greeting, .social-dock) { justify-content: center; }
   .room-arrival--home .arrival-greeting::after { display: none; }
 }
 @media (max-width: 36rem) {
-  .room-arrival__painting { aspect-ratio: 1.24; background-position: 86% top; }
+  .room-arrival__painting { aspect-ratio: 1.24; background-position: 97% top; }
+  .room-arrival--meet .room-arrival__painting { background-position: 79% top; }
   .room-arrival--home .room-arrival__painting { aspect-ratio: 1.1; background-position: 100% top; }
   .room-arrival--home .social-dock { gap: 0.65rem 0.55rem; }
   .arrival-actions { gap: 0.6rem; margin-block-start: 1.4rem; }

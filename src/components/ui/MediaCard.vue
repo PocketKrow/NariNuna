@@ -40,8 +40,6 @@ const fallbackSizes = computed(() => {
         <ResponsiveArtwork
           v-if="thumbnailState !== 'ready'"
           :artwork="storybookPostcards.streams" :sizes="fallbackSizes"
-          width="960"
-          height="540"
           alt="Painted view of Nari's stream room"
           loading="lazy"
         />

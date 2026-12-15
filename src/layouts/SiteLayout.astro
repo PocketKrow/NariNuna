@@ -18,7 +18,7 @@ if (!page) throw new Error(`Unregistered Haven page: ${Astro.props.pageId}`);
 const metadata = pageMetadata(page, siteConfiguration());
 const secret = page.id === "prinnyCult";
 const preloadSources = page.hero ? heroSources(environmentArtwork[page.hero as keyof typeof environmentArtwork]) : [];
-const ornament = await getImage({ src: bough, width: 384, format: "webp", quality: 80 });
+const ornament = secret ? await getImage({ src: bough, width: 384, format: "webp", quality: 80 }) : null;
 ---
 
 <!doctype html>
@@ -59,7 +59,7 @@ const ornament = await getImage({ src: bough, width: 384, format: "webp", qualit
       />
     ))}
   </head>
-  <body data-route={page.routeName} style={{ "--haven-bough": `url("${ornament.src}")` }}>
+  <body data-route={page.routeName} style={ornament && { "--haven-bough": `url("${ornament.src}")` }}>
     {secret ? (
       <slot />
     ) : (

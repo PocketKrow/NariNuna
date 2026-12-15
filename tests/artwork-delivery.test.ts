@@ -61,13 +61,12 @@ describe("responsive artwork delivery", () => {
     // Byte budgets belong to build evidence, never the browser's selection API.
     const maximum = (source: keyof typeof manifest, maxWidth = Infinity) => Math.max(...manifest[source].candidates.filter((candidate) => candidate.width <= maxWidth).map((candidate) => candidate.bytes));
     const home = readFileSync("dist/index.html", "utf8");
-    const bough = home.match(/\/assets\/autumn-bough\.[\w-]+\.webp/)?.[0];
-    expect(bough).toBeDefined();
-    const total = maximum(environmentArtwork.homeSunset) + maximum(communityGhostieArtwork.wave, 256) + readFileSync("dist" + bough).length;
+    expect(home).not.toContain("autumn-bough.");
+    const total = maximum(environmentArtwork.homeSunset) + maximum(communityGhostieArtwork.wave, 256);
     expect(total).toBeLessThanOrEqual(200_000);
-    const entrances = home.match(/<img src="\/assets\/(?:sunlit-desks|haven-porch)\.[^>]+>/g);
+    const entrances = home.match(/<img src="\/assets\/(?:twilight-desks|haven-porch)\.[^>]+>/g);
     expect(entrances).toHaveLength(3);
-    const desks = entrances?.filter((tag) => tag.includes("/sunlit-desks."));
+    const desks = entrances?.filter((tag) => tag.includes("/twilight-desks."));
     expect(desks).toHaveLength(2);
     expect(new Set(desks?.map((tag) => tag.split('"')[1])).size).toBe(2);
     for (const tag of entrances ?? []) {
@@ -83,6 +82,7 @@ describe("responsive artwork delivery", () => {
     expect(routeHeroArtwork["404.html"]).toBeUndefined();
     expect(routeHeroArtwork["the-prinny-cult/index.html"]).toBeUndefined();
     for (const source of Object.values(routeHeroArtwork)) {
+      expect(manifest[source as keyof typeof manifest].sourceFile).toMatch(/^src\/assets\/source\/botanical\/.*\.png$/);
       const sources = heroSources(source);
       expect(sources).toHaveLength(3);
       for (const band of sources) {

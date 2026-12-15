@@ -1,0 +1,70 @@
+{
+  "assets": [
+    {
+      "sourceFile": "src/assets/source/botanical/haven.png",
+      "sha256": "a82f6413aae73427bc26c77ba3533268d9eae807332fe2343cc75340ec14bf51",
+      "bytes": 3579948,
+      "keys": [
+        "/media/storybook/scenes/haven-community.webp",
+        "/media/storybook/postcards/haven-community.webp"
+      ]
+    },
+    {
+      "sourceFile": "src/assets/source/botanical/home.png",
+      "sha256": "f43f5b60c6a02a43c7f85119ade24d95fa1c6b67315492285f46599829cdd711",
+      "bytes": 3421873,
+      "keys": [
+        "/media/storybook/scenes/haven-sunset-v2.webp",
+        "/media/storybook/postcards/haven-sunset-v2.webp"
+      ]
+    },
+    {
+      "sourceFile": "src/assets/source/botanical/meet.png",
+      "sha256": "39041a1fbf8f09651cb7f7beb1c583c2fde901828bcf4d88f7156d073766fad1",
+      "bytes": 3080875,
+      "keys": [
+        "/media/storybook/scenes/meet-nari.webp",
+        "/media/storybook/postcards/meet-nari.webp"
+      ]
+    },
+    {
+      "sourceFile": "src/assets/source/botanical/nails.png",
+      "sha256": "0d6dba7d8f40a84f710fa209fe9828477681c431dd50a9fe24db315e2a0f7c64",
+      "bytes": 3064267,
+      "keys": [
+        "/media/storybook/scenes/nails-atelier-v2.webp",
+        "/media/storybook/postcards/nails-atelier-v2.webp"
+      ]
+    },
+    {
+      "sourceFile": "src/assets/source/botanical/streams.png",
+      "sha256": "4c685b26eb46c6f241fcd6356164f465943ebf977fce89fdfbf4ea4747ae88dc",
+      "bytes": 3284921,
+      "keys": [
+        "/media/storybook/scenes/streams-atelier-v2.webp",
+        "/media/storybook/postcards/streams-atelier-v2.webp"
+      ]
+    },
+    {
+      "sourceFile": "src/assets/source/botanical/twilight-desks.png",
+      "sha256": "7c68a79dcc58d31e251fa1fb2accc02934e25d6288a515edaaef14b7b537a566",
+      "bytes": 3431576,
+      "keys": []
+    },
+    {
+      "sourceFile": "src/assets/source/botanical/welcome.png",
+      "sha256": "203533c82f68ed41df64cbb48984a3f880e61f1a0e71725d13ced0e41cc1f4fd",
+      "bytes": 3377719,
+      "keys": []
+    },
+    {
+      "sourceFile": "src/assets/source/botanical/work.png",
+      "sha256": "0cf7c809d8d821eba5da4b3530776137568d3458fe1a2d75f46352dd1166343c",
+      "bytes": 3205887,
+      "keys": [
+        "/media/storybook/scenes/work-correspondence-v2.webp",
+        "/media/storybook/postcards/work-correspondence-v2.webp"
+      ]
+    }
+  ]
+}
