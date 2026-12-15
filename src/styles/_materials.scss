@@ -1,5 +1,5 @@
 // Shared physical language. Route styles own composition; this layer owns the quiet shell and readable material colors.
-:root { --paper-edge: #8a657b; }
+:root { --paper-edge: #70465b; }
 .site-header { background: var(--bg-inset); backdrop-filter: none; }
 .site-header__live-link {
   min-height: 2.875rem;
@@ -34,4 +34,32 @@
   .eyebrow, .room-kicker { letter-spacing: 0.08em; }
   .room-heading { margin-bottom: 1.5rem; }
   .tiny-easter-egg, .not-found { overflow-wrap: anywhere; }
+}
+
+
+// Dusk around the illustrated surfaces. Keep the two halves of the door in sync.
+.haven-corner__frame img { filter: brightness(0.9); }
+.welcome-room__image img,
+.correspondence__margin img,
+.archive-piece img,
+.media-card__image img { filter: brightness(0.92); }
+.porch__wall, .door-leaf img, .haven-threshold__gathering > img {
+  filter: brightness(0.96);
+}
+
+// Frame supplied art without filtering the portrait or the hidden-room character.
+.hidden-floorboard__reveal img, .studio-storefront__link img, .tiny-easter-egg__card > img {
+  background: radial-gradient(ellipse closest-side, #b9624859, transparent);
+}
+.tiny-easter-egg__card {
+  position: relative;
+}
+.tiny-easter-egg__card::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: min(30%, 11rem);
+  aspect-ratio: 3 / 2;
+  background: var(--haven-bough) top left / contain no-repeat;
+  pointer-events: none;
 }

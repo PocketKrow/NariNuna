@@ -92,8 +92,8 @@
     {
       "id": "storybook-environments",
       "label": "Storybook rooms and supporting website artwork",
-      "assetRecord": "docs/asset-records/ASSET-2026-022-main-refinement.md",
-      "trackedAssets": ["/media/storybook/scenes/haven-sunset.webp", "/media/storybook/scenes/resources-library.webp", "/media/storybook/scenes/haven-sunset-v2.webp", "/media/storybook/scenes/nails-atelier-v2.webp", "/media/storybook/scenes/work-correspondence-v2.webp", "/media/storybook/scenes/streams-atelier-v2.webp", "/media/storybook/welcome/welcome-room-720.webp", "/media/storybook/welcome/welcome-room-1200.webp"],
+      "assetRecord": "docs/asset-records/ASSET-2026-029-botanical-rooms.md",
+      "trackedAssets": ["/media/storybook/scenes/haven-sunset.webp", "/media/storybook/scenes/resources-library.webp", "/media/storybook/scenes/haven-sunset-v2.webp", "/media/storybook/scenes/nails-atelier-v2.webp", "/media/storybook/scenes/work-correspondence-v2.webp", "/media/storybook/scenes/streams-atelier-v2.webp", "/media/storybook/welcome/welcome-room-720.webp", "/media/storybook/welcome/welcome-room-1200.webp", "/media/storybook/scenes/meet-nari.webp", "/media/storybook/scenes/haven-community.webp", "/media/storybook/share/botanical-home.jpg", "/media/storybook/share/botanical-meet.jpg", "/media/storybook/share/botanical-nails.jpg", "/media/storybook/share/botanical-streams.jpg", "/media/storybook/share/botanical-work.jpg", "/media/storybook/share/botanical-haven.jpg"],
       "publicationStatus": "pending",
       "websiteUseStatus": "pending",
       "derivativeUseStatus": "pending",

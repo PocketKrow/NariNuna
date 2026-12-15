@@ -1,8 +1,10 @@
 # Asset Manifest and Art Pipeline
 
+> **The Haven in bloom · private review** — [Record 029](asset-records/ASSET-2026-029-botanical-rooms.md) covers the six new paintings and their postcards, desk pair, tea scene and link previews. The open room from record 026 guides the violet twilight, emerald accents, wisteria and amber lanterns. Deep plum stays behind the text. The supplied model, original three-knock paintings and publication gates remain unchanged.
+
 ## 14 December 2026 — Haven porch and common room
 
-The [autumn porch](asset-records/ASSET-2026-025-haven-porch.md) is a new character-free review illustration. Astro creates local 384, 640 and 768 pixel WebP versions. The stationary stonework and hinged door select the same image. The matching [common room](asset-records/ASSET-2026-026-haven-common-room.md) uses the same responsive widths. One square painting supplies both the glimpse through the arch and the complete interior. The separate sleeping and peeking Ghosties appear only outside. The former [vertical painting](25_HIGH_RESOLUTION_GHOSTIE_VISUAL_REBUILD.md) is retained for rollback. The Home entrance remains unchanged. Existing credits, approval requirements and publication restrictions still apply.
+The [autumn porch](asset-records/ASSET-2026-025-haven-porch.md) is a new character-free review illustration. Astro creates local 384, 640 and 768 pixel WebP versions. The stationary stonework and hinged door select the same image. The matching [common room](asset-records/ASSET-2026-026-haven-common-room.md) uses the same responsive widths. One square painting supplies both the glimpse through the arch and the complete interior. The separate sleeping and peeking Ghosties appear only outside. The former [vertical painting](25_HIGH_RESOLUTION_GHOSTIE_VISUAL_REBUILD.md) is retained for rollback. Home also uses the porch in its room links. Existing credits, approval requirements and publication restrictions still apply.
 
 ## 14 December 2026 — locally served type
 

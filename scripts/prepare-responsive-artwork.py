@@ -14,6 +14,12 @@ from PIL import Image, features
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
 SOURCES = ROOT / 'src/assets/source/delivery'
+# The stable scene and postcard keys share a single full-resolution master.
+BOTANICAL = {
+    key: ROOT / asset['sourceFile']
+    for asset in json.loads((SOURCES.parent / 'botanical/inventory.json').read_text())['assets']
+    for key in asset['keys']
+}
 OUTPUT = PUBLIC / 'media' / 'responsive'
 MANIFEST = ROOT / 'src' / 'data' / 'responsive-artwork.json'
 RUNTIME_MANIFEST = MANIFEST.with_name('responsive-artwork.runtime.json')
@@ -61,6 +67,8 @@ def prepare_source(job):
     # Alternate atmospheres remain available as originals, outside active delivery.
     if source.stem.startswith('ghostie-strip-') or source.stem in ('haven-midnight', 'haven-daybreak', 'haven-doorway-gathering'):
         return None
+    key = "/" + source.relative_to(SOURCES).as_posix()
+    source = BOTANICAL.get(key, source)
     image = Image.open(source)
     sizes = [320, 640, 768] if source.stem == 'haven-doorway-interior' else widths
     candidates = []
@@ -69,21 +77,30 @@ def prepare_source(job):
             continue
         height = round(image.height * width / image.width)
         resized = image.resize((width, height), Image.Resampling.LANCZOS)
-        # Try the highest allowed quality first. Content hashes name the exact final encoded bytes.
-        for quality in range(84, 49, -2):
+        # Search even quality values, retaining the best candidate within budget.
+        # Detailed widescreen paintings need a wider search under the same hard byte cap.
+        minimum = 14 if key in BOTANICAL else 50
+        low, high = minimum, 84
+        best = None
+        while low <= high:
+            quality = high if key not in BOTANICAL else ((low + high) // 4) * 2
             output = BytesIO()
             resized.save(output, format='WEBP', quality=quality, method=6, exact=True)
             data = output.getvalue()
             if len(data) <= budget:
-                break
-        else:
-            raise RuntimeError(f'{source.name} at {width}px exceeds {budget} bytes at quality 50')
+                best = quality, data
+                low = quality + 2
+            else:
+                high = quality - 2
+        if best is None:
+            raise RuntimeError(f'{source.name} at {width}px exceeds {budget} bytes at quality {minimum}')
+        quality, data = best
         digest = sha256(data).hexdigest()
         filename = f'{role}-{source.stem}-{width}.{digest[:16]}.webp'
         (OUTPUT / filename).write_bytes(data)
         candidates.append({'src': f'/media/responsive/{filename}', 'width': width,
                            'height': height, 'bytes': len(data), 'sha256': digest, 'quality': quality})
-    return "/" + source.relative_to(SOURCES).as_posix(), {
+    return key, {
         "sourceFile": source.relative_to(ROOT).as_posix(),
         "role": role, "sourceSha256": sha256(source.read_bytes()).hexdigest(),
         "width": image.width, "height": image.height, "alpha": "A" in image.getbands(),

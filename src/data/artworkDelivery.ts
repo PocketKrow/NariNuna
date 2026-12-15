@@ -35,7 +35,7 @@ export function artworkSrcset(source: string, maxWidth = Infinity): string {
 
 // CSS backgrounds and HTML preloads/pictures use the same media and density rules.
 // Mobile cover crops need more pixels than their narrow visible frame. Never upscale
-// beyond the preserved 1672px painting, even on wide or high-density screens.
+// beyond the largest 1672px delivery copy, even on wide or high-density screens.
 export const heroBands = [
   { media: "(width < 768px)", widths: [768, 1280] },
   { media: "(768px <= width < 1280px)", widths: [1280, 1672] },

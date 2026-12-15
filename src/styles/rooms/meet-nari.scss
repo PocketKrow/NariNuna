@@ -15,7 +15,7 @@
   align-self: end;
   margin: 1.5rem auto 0;
   width: min(100%, 12rem);
-  background: radial-gradient(ellipse at bottom, var(--lavender), transparent 72%);
+  background: radial-gradient(ellipse at bottom, #cb836e, #be76966b 48%, transparent 72%);
   border-bottom: 2px solid var(--paper-edge);
 }
 @media (min-width: 48rem) {

@@ -99,7 +99,7 @@ for (const width of [320, 390, 430, 768, 1440, 1920]) {
 }
 
 for (const path of ["/meet-nari/", "/nail-studio/", "/work-with-nari/"]) {
-  test(`mobile paper introduction retains a dark focus outline on ${path}`, async ({ page }) => {
+  test(`mobile dusk introduction retains a contrasting focus outline on ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);

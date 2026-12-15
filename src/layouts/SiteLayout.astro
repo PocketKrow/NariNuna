@@ -1,4 +1,6 @@
 ---
+import { getImage } from "astro:assets";
+import bough from "@/assets/source/room-entrances/autumn-bough.png";
 // One document shell owns metadata, early hero delivery, landmarks.
 import SiteHeader from "@/components/layout/SiteHeader.vue";
 import SiteFooter from "@/components/layout/SiteFooter.astro";
@@ -16,6 +18,7 @@ if (!page) throw new Error(`Unregistered Haven page: ${Astro.props.pageId}`);
 const metadata = pageMetadata(page, siteConfiguration());
 const secret = page.id === "prinnyCult";
 const preloadSources = page.hero ? heroSources(environmentArtwork[page.hero as keyof typeof environmentArtwork]) : [];
+const ornament = secret ? await getImage({ src: bough, width: 384, format: "webp", quality: 80 }) : null;
 ---
 
 <!doctype html>
@@ -56,7 +59,7 @@ const preloadSources = page.hero ? heroSources(environmentArtwork[page.hero as k
       />
     ))}
   </head>
-  <body data-route={page.routeName}>
+  <body data-route={page.routeName} style={ornament && { "--haven-bough": `url("${ornament.src}")` }}>
     {secret ? (
       <slot />
     ) : (
