@@ -3,9 +3,8 @@ import SiteLayout from "@/layouts/SiteLayout.astro";
 import RoomArrival from "@/components/astro/RoomArrival.astro";
 import StreamSchedule from "@/components/astro/StreamSchedule.astro";
 import { Image } from "astro:assets";
-import broadcastDesk from "@/assets/source/room-entrances/broadcast-desk.webp";
-import polishDesk from "@/assets/source/room-entrances/polish-desk.webp";
-import havenDoor from "@/assets/source/room-entrances/haven-door.webp";
+import desks from "@/assets/source/room-entrances/sunlit-desks.png";
+import havenDoor from "@/assets/source/room-entrances/haven-porch.png";
 import ArtworkCreditLink from "@/components/art/ArtworkCreditLink.vue";
 import { ArrowRight, ArrowUpRight, Radio, Sparkles, Paintbrush, Heart, Play, ChevronDown } from "@lucide/vue";
 import GhostieArt from "@/components/art/GhostieArt.vue";
@@ -15,10 +14,10 @@ import SocialDock from "@/components/ui/SocialDock.vue";
 import { environmentArtwork } from "@/data/artwork";
 const homeMoment = featuredMoments[0];
 const corners = [
-  { href: "/streams/", name: "Streams", label: "At the broadcast desk", note: "Catch a clip or plan your next watch.", artwork: broadcastDesk, icon: Radio },
-  { href: "/nail-studio/", name: "Nail Studio", label: "At the workbench", note: "Browse the supplies I use on my nails.", artwork: polishDesk, icon: Paintbrush },
-  { href: "/haven/", name: "The Haven", label: "In the common room", note: "Meet the Ghosties and find the door.", artwork: havenDoor, icon: Heart },
-];
+  { href: "/streams/", name: "Streams", label: "At the broadcast desk", note: "Catch a clip or plan your next watch.", artwork: desks, position: "left", icon: Radio },
+  { href: "/nail-studio/", name: "Nail Studio", label: "At the workbench", note: "Browse the supplies I use on my nails.", artwork: desks, position: "right", icon: Paintbrush },
+  { href: "/haven/", name: "The Haven", label: "In the common room", note: "Meet the Ghosties and find the door.", artwork: havenDoor, position: "center", icon: Heart },
+] as const;
 ---
 <SiteLayout pageId="home">
   <RoomArrival room="home" artwork={environmentArtwork.homeSunset} description="Nari, with emerald eyes, asymmetric cat-and-dog ears, lavender clothes, and her purple-tipped tail, offers a seat beside a Ghostie at the autumn window in her Haven.">
@@ -46,7 +45,7 @@ const corners = [
     <div class="haven-corners__shelf">
       {corners.map((corner) => (
         <a class="haven-corner" href={corner.href} data-material-reveal>
-          <div class="haven-corner__frame"><Image src={corner.artwork} widths={[192, 320, 500]} sizes="(min-width: 88rem) 26rem, (min-width: 40rem) 30vw, 36vw" alt="" loading="lazy" decoding="async" /></div>
+          <div class="haven-corner__frame"><Image src={corner.artwork} width={500} height={corner.artwork === desks ? 1010 : 500} fit="cover" position={corner.position} widths={[192, 320, 500]} sizes="(min-width: 88rem) 26rem, (min-width: 40rem) 30vw, 36vw" alt="" loading="lazy" decoding="async" /></div>
           <div class="haven-corner__caption">
             <p class="haven-corner__label"><corner.icon size={15} aria-hidden="true" />{corner.label}</p>
             <h3>{corner.name} <ArrowRight size={18} aria-hidden="true" /></h3>

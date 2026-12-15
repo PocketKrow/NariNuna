@@ -1,8 +1,10 @@
 # Asset Manifest and Art Pipeline
 
+> **Sunlit Haven · private review** — The porch’s amber light, rose glass and wisteria guide the [new desk paintings](asset-records/ASSET-2026-027-sunlit-desks.md) and Home’s static porch entrance. The six arrivals use cream light behind plum text with berry and violet accents. The paintings of Nari, the interactive doorway and all publication gates remain unchanged. This supersedes earlier descriptions of shaded introductions and Home’s old door for this proposal.
+
 ## 14 December 2026 — Haven porch and common room
 
-The [autumn porch](asset-records/ASSET-2026-025-haven-porch.md) is a new character-free review illustration. Astro creates local 384, 640 and 768 pixel WebP versions. The stationary stonework and hinged door select the same image. The matching [common room](asset-records/ASSET-2026-026-haven-common-room.md) uses the same responsive widths. One square painting supplies both the glimpse through the arch and the complete interior. The separate sleeping and peeking Ghosties appear only outside. The former [vertical painting](25_HIGH_RESOLUTION_GHOSTIE_VISUAL_REBUILD.md) is retained for rollback. The Home entrance remains unchanged. Existing credits, approval requirements and publication restrictions still apply.
+The [autumn porch](asset-records/ASSET-2026-025-haven-porch.md) is a new character-free review illustration. Astro creates local 384, 640 and 768 pixel WebP versions. The stationary stonework and hinged door select the same image. The matching [common room](asset-records/ASSET-2026-026-haven-common-room.md) uses the same responsive widths. One square painting supplies both the glimpse through the arch and the complete interior. The separate sleeping and peeking Ghosties appear only outside. The former [vertical painting](25_HIGH_RESOLUTION_GHOSTIE_VISUAL_REBUILD.md) is retained for rollback. Home also uses the porch in its room links. Existing credits, approval requirements and publication restrictions still apply.
 
 ## 14 December 2026 — locally served type
 

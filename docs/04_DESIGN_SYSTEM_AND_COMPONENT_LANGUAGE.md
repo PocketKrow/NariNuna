@@ -1,5 +1,7 @@
 # Design System and Component Language
 
+> **Sunlit Haven · private review** — The porch’s amber light, rose glass and wisteria guide the [new desk paintings](asset-records/ASSET-2026-027-sunlit-desks.md) and Home’s static porch entrance. The six arrivals use cream light behind plum text with berry and violet accents. The paintings of Nari, the interactive doorway and all publication gates remain unchanged. This supersedes earlier descriptions of shaded introductions and Home’s old door for this proposal.
+
 [Document 50](50_NEW_YEAR_HAVEN.md) owns the full-width scenes, phone compositions and local Nunito and Fraunces typography for the December review. The current Nari palette lives in the shared Sass tokens and storybook layer.
 
 > **20 October 2026 refinement:** [Document 45](45_COHESIVE_REFINEMENT.md) owns current paper interaction/focus tokens, Home → Haven introduction → charter → door, shared Streams/Story Time collection labels and truthful curating-shelf links. Routes, content approval boundaries and Main's visual foundation remain. Historical descriptions below are not fresh validation.
