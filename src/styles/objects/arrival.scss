@@ -3,16 +3,31 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  --arrival-accent: #a52c45;
-  --focus: var(--focus-on-paper);
-  color: var(--ink);
-  background: var(--storybook-paper);
+  background: var(--bg-inset);
   border-block-end: 1px solid var(--storybook-rule);
 }
 .room-arrival__painting {
   position: relative;
   aspect-ratio: 16 / 9;
   background: var(--responsive-hero-art) center top / cover no-repeat;
+}
+// Keep the light on the painting, separate from the text and focus layer.
+.room-arrival__painting::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #65223824, #4a233306 66%, #33182c45);
+  pointer-events: none;
+}
+.room-arrival__painting::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem -0.5rem auto auto;
+  width: clamp(7rem, 17vw, 18rem);
+  aspect-ratio: 3 / 2;
+  background: var(--haven-bough) top left / contain no-repeat;
+  transform: scaleX(-1);
+  pointer-events: none;
 }
 .room-arrival__light { position: absolute; inset: 0; pointer-events: none; }
 .room-arrival__body { position: relative; z-index: 1; padding-block: 2rem 2.5rem; }
@@ -23,16 +38,16 @@
   line-height: 1.06;
   letter-spacing: -0.045em;
 }
-.room-arrival__copy h1 em { color: var(--arrival-accent); }
+.room-arrival__copy h1 em { color: var(--lavender); }
 .room-arrival__copy > p:not(.eyebrow) {
   max-width: 29rem;
-  color: var(--ink);
+  color: var(--story-muted);
   font-size: clamp(1.05rem, 1.35vw, 1.2rem);
   line-height: 1.55;
   font-weight: 550;
 }
 .room-arrival__copy .eyebrow {
-  color: var(--arrival-accent);
+  color: var(--storybook-gold);
   font-size: 0.8rem;
   letter-spacing: 0.14em;
   gap: 0.65rem;
@@ -57,11 +72,11 @@
   align-items: center;
   gap: 0.35rem 0.65rem;
   margin-bottom: 1.35rem;
-  color: var(--ink-muted);
+  color: var(--text-muted);
   font-size: 0.875rem;
 }
 .arrival-location a { display: inline-flex; min-height: 2rem; align-items: center; text-underline-offset: 0.2em; }
-.arrival-location > span:last-child { color: var(--arrival-accent); }
+.arrival-location > span:last-child { color: var(--storybook-gold); }
 
 .room-arrival--home {
   .arrival-greeting::after {
@@ -79,13 +94,13 @@
     font-weight: 650;
     letter-spacing: -0.065em;
   }
-  h1 em { position: relative; display: inline-block; color: var(--arrival-accent); font-weight: 520; }
+  h1 em { position: relative; display: inline-block; color: var(--rose); font-weight: 520; }
   .name-flourish { position: absolute; width: 106%; max-width: none; top: 85%; left: -3%; }
-  .name-stars { position: absolute; width: 0.47em; left: 101%; top: 0; color: var(--arrival-accent); }
+  .name-stars { position: absolute; width: 0.47em; left: 101%; top: 0; color: var(--storybook-gold); }
   .room-arrival__copy .arrival-subtitle {
     margin-block-end: 0.65rem;
     font: 500 clamp(1.24rem, 2vw, 1.85rem)/1.25 var(--font-display);
-    color: var(--ink);
+    color: var(--cream);
     letter-spacing: -0.025em;
   }
 }
@@ -102,24 +117,15 @@
   font: 850 1rem/1.25 var(--font-body);
   justify-content: center;
 }
-.room-arrival--streams, .room-arrival--work { --arrival-accent: #713781; }
-.room-arrival--meet, .room-arrival--nails { --arrival-accent: #9c285c; }
-.room-arrival .text-link { color: var(--interaction-on-paper); }
-.room-arrival .button--ember {
-  background: var(--arrival-accent);
-  color: white;
-  border-color: transparent;
-}
-.room-arrival .button--ember:is(:hover, :focus-visible) { background: var(--ink); }
-.room-arrival .button--outline, .room-arrival .arrival-actions .text-link {
-  color: var(--ink);
+.arrival-actions .text-link {
+  color: var(--cream);
   border-radius: var(--radius-pill);
-  border: 1px solid var(--arrival-accent);
-  background: var(--storybook-paper);
+  border: 1px solid color-mix(in srgb, var(--cream) 60%, transparent);
+  background: rgb(39 20 34 / 60%);
   gap: 0.75rem;
   transition: background-color var(--duration-fast) ease;
 }
-.room-arrival :is(.button--outline, .arrival-actions .text-link):is(:hover, :focus-visible) { background: white; text-decoration: none; }
+.arrival-actions .text-link:is(:hover, :focus-visible) { background: var(--bg-soft); text-decoration: none; }
 .room-arrival--home .social-dock {
   display: flex;
   flex-wrap: wrap;
@@ -138,14 +144,14 @@
   min-height: 2.75rem;
   aspect-ratio: auto;
   gap: 0.2rem;
-  color: var(--ink);
+  color: var(--text);
   padding: 0;
   background: none;
   border: none;
   border-radius: var(--radius-sm);
   box-shadow: none;
 }
-.room-arrival--home .social-dock > a:is(:hover, :focus-visible) { color: var(--arrival-accent); }
+.room-arrival--home .social-dock > a:is(:hover, :focus-visible) { color: var(--rose); }
 .room-arrival--home .social-dock__label { display: inline; font-size: 0.75rem; font-weight: 700; }
 .room-arrival--home .social-dock__icon { width: 1.55rem; height: 1.55rem; }
 
@@ -154,8 +160,9 @@
   .room-arrival__painting { position: absolute; inset: 0; aspect-ratio: auto; background-position: 62% top; }
   .room-arrival__light {
     background:
-      radial-gradient(ellipse 53% 95% at 9% 43%, #fff9e9 5%, #ffefd9ed 59%, transparent 100%),
-      linear-gradient(90deg, #ffcfad 0%, #ffe1c9e6 30%, #ffc59188 44%, transparent 60%);
+      radial-gradient(ellipse at 5% 35%, #461e34e6, transparent 49%),
+      linear-gradient(90deg, #30192ef7, #381b2ce8 26%, #34192cc9 41%, #59273833 58%, transparent 73%),
+      linear-gradient(0deg, #2e162a80, transparent 23%);
   }
   .room-arrival__body { display: flex; min-height: inherit; align-items: center; padding-block: 3rem; }
   .room-arrival__copy { width: 44%; margin: 0; }
@@ -164,8 +171,7 @@
     position: absolute;
     padding-inline: 0.75rem;
     inset: auto var(--page-gutter) 1rem auto;
-    --focus: var(--focus-on-dark);
-    background: #42192ce6;
+    background: #21121fd9;
     color: var(--cream);
     font-weight: 600;
     margin: 0;
@@ -175,8 +181,9 @@
   .room-arrival--home h1 { font-size: clamp(4.9rem, 7.95vw, 7.6rem); }
 }
 @media (max-width: 57.99rem) {
-  .room-arrival__body { background: linear-gradient(var(--storybook-paper), #ffddcb); }
-  .room-arrival--home .room-arrival__light { background: linear-gradient(0deg, var(--storybook-paper), transparent 16%); }
+  .room-arrival__body { background: var(--bg); }
+  .room-arrival__painting::after { inset: -0.5rem auto auto -0.5rem; transform: none; }
+  .room-arrival--home .room-arrival__light { background: linear-gradient(0deg, var(--bg), transparent 25%); }
   .room-arrival--home .room-arrival__body { padding-block: 0 2.5rem; text-align: center; }
   .room-arrival--home :is(h1, .room-arrival__copy > p, .artwork-credit-link, .social-dock) { margin-inline: auto; }
   .room-arrival--home :is(.arrival-actions, .arrival-greeting, .social-dock) { justify-content: center; }

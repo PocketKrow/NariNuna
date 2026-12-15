@@ -1,6 +1,6 @@
 # Brand World and Art Direction
 
-> **Sunlit Haven · private review** — The porch’s amber light, rose glass and wisteria guide the [new desk paintings](asset-records/ASSET-2026-027-sunlit-desks.md) and Home’s static porch entrance. The six arrivals use cream light behind plum text with berry and violet accents. The paintings of Nari, the interactive doorway and all publication gates remain unchanged. This supersedes earlier descriptions of shaded introductions and Home’s old door for this proposal.
+> **Haven at dusk · private review** — The porch’s amber light, rose glass and wisteria guide the [new desk paintings](asset-records/ASSET-2026-027-sunlit-desks.md) and Home’s static porch entrance. The six arrivals use cream light behind plum text with berry and violet accents. The paintings of Nari, the interactive doorway and all publication gates remain unchanged. This supersedes earlier descriptions of shaded introductions and Home’s old door for this proposal.
 
 **Status:** `LOCKED` direction; canonical art `BLOCKED`  
 **Owns:** Emotional world, visual grammar, theme atmosphere, illustration constraints, art briefs  

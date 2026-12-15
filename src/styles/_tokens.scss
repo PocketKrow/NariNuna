@@ -29,23 +29,23 @@
 
 :root {
   color-scheme: dark;
-  --bg: #482138;
-  --bg-raised: #592744;
-  --bg-soft: #68304d;
-  --bg-inset: #37182b;
-  --surface: #fff0dc;
-  --surface-soft: #ffdccc;
-  --text: #fff3e6;
-  --text-muted: #ffe2d6;
+  --bg: #351d30;
+  --bg-raised: #45243a;
+  --bg-soft: #552b41;
+  --bg-inset: #291728;
+  --surface: #e5cabb;
+  --surface-soft: #d7b4ac;
+  --text: #fbe8d5;
+  --text-muted: #d9c4c1;
   --ink: #2c1821;
-  --ink-muted: #6f4c58;
+  --ink-muted: #593642;
   --line: rgb(247 222 205 / 20%);
   --line-dark: rgb(55 26 39 / 18%);
   --plum: #8f607d;
-  --lavender: #f0c1ff;
-  --rose: #ffb7b0;
-  --ember: #ffbf73;
-  --cream: #f9e8d6;
+  --lavender: #dfb4df;
+  --rose: #f5a9ac;
+  --ember: #efb17e;
+  --cream: #f4decb;
   --emerald: #4fc59e;
   --emerald-ink: #0b4c3d;
   --focus-on-dark: #72e2bc;
@@ -53,6 +53,6 @@
   --interaction-on-dark: var(--lavender);
   --interaction-on-paper: var(--emerald-ink);
   --focus: var(--focus-on-dark);
-  --page-glow: radial-gradient(circle at 80% 10%, rgb(255 136 57 / 16%), transparent 34%), radial-gradient(circle at 10% 30%, rgb(205 99 217 / 15%), transparent 32%);
+  --page-glow: radial-gradient(circle at 80% 10%, rgb(206 94 56 / 13%), transparent 34%), radial-gradient(circle at 10% 30%, rgb(137 83 126 / 14%), transparent 32%);
   --grain-opacity: 0.04;
 }
