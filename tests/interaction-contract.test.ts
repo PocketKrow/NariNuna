@@ -19,15 +19,17 @@ describe("client-feedback interaction contracts", () => {
     expect(doorway).toContain('name: "Third knock"');
     expect(doorway).toContain('aria-label="Your three knocks at the Haven door"');
     expect(doorway).toContain(':aria-current="!isOpen && step === index - 1 ? \'step\' : undefined"');
-    expect(doorway).toContain("environmentArtwork.havenDoorInterior");
+    expect(doorway).toContain('v-bind="interior"');
+    expect(sourceAt("src/pages/haven/index.astro")).toContain("haven-common-room.png");
     expect(doorway).toContain('v-if="loadInterior" class="haven-threshold__gathering"');
     expect(doorway).toContain(':aria-hidden="!isOpen ? \'true\' : undefined"');
     expect(doorway).toContain('v-if="step > 0" :key="step" class="haven-threshold__knock-response"');
-    expect(doorway).toContain('<Transition name="haven-story" mode="out-in">');
+    expect(doorway).toContain('<div :key="step" class="welcome__story">');
     expect(doorway).toContain('ref="storyAction"');
     expect(doorway).toContain('ref="discordAction"');
     expect(doorway).toContain('document.activeElement === storyAction.value');
-    expect(doorway).toContain("discordAction.value?.focus()");
+    expect(doorway).toContain("invite?.focus({ preventScroll: true })");
+    expect(doorway).toContain('scrollIntoView({ block: "nearest" })');
     expect(doorway).toContain("storyAction.value?.focus()");
     expect(doorway).toContain("@keyframes haven-knock-ring");
     expect(doorway).toContain("@media (prefers-reduced-motion: reduce)");
@@ -41,7 +43,7 @@ describe("client-feedback interaction contracts", () => {
     expect(openState).toContain(':href="discordUrl"');
     expect(openState).toContain('@click="closeFromStory"');
 
-    const transitionedCopy = doorway.slice(doorway.indexOf('<Transition name="haven-story"'), doorway.indexOf("</Transition>") + 13);
+    const transitionedCopy = doorway.slice(doorway.indexOf('class="welcome__story"'), doorway.indexOf('<ol v-if="enhanced'));
     expect(transitionedCopy).not.toContain("haven-threshold__action");
   });
 
@@ -49,18 +51,21 @@ describe("client-feedback interaction contracts", () => {
     const home = sourceAt("src/pages/index.astro");
     const haven = sourceAt("src/pages/haven/index.astro");
 
-    expect(home).toContain('class="button button--ember" href="/haven/"');
+    expect(home).toContain('class="button button--ember" href={homeMoment.url}');
+    expect(home).toContain('class="text-link" href="/haven/">Explore the Haven');
     expect(home).not.toContain('import { twitchUrl } from "@/data/socials"');
     expect(haven).toContain('id="haven-door" class="haven-entry page-width section-pad"');
   });
 
-  it("keeps the Home arrival clean and sends Nail Studio to its exact resource shelf", () => {
+  it("keeps the Home arrival clean and the learning shelf beside Nail Studio practice", () => {
     const home = sourceAt("src/pages/index.astro");
     const nails = sourceAt("src/pages/nail-studio/index.astro");
 
     expect(home).not.toContain("haven-landing__rooms");
     expect(home).not.toContain('number: "01"');
-    expect(nails).toContain('href="/resources/#nail-desk"');
+    expect(nails).toContain('id="learning-shelf"');
+    expect(nails).toContain('href="#learning-shelf"');
+    expect(nails).not.toContain('href="/resources/');
   });
 
   it("reduces the loose floorboard to one optional Easter-egg reveal", () => {
@@ -80,17 +85,15 @@ describe("client-feedback interaction contracts", () => {
     const floorboard = sourceAt("src/components/haven/LooseFloorboard.vue");
     const doorway = sourceAt("src/components/haven/HavenDoor.vue");
     const cult = sourceAt("src/pages/the-prinny-cult/index.astro");
-    const arrival = sourceAt("src/styles/objects/arrival.scss");
 
     expect(floorboard).toContain("font-size: 0.875rem");
     expect(floorboard).toContain("min-height: 2.75rem");
-    expect(doorway).toContain(".haven-threshold__count");
+    expect(doorway).toContain('role="status"');
+    expect(doorway).toContain(".knocks");
     expect(doorway).toContain("font-size: 0.8rem");
     expect(doorway).toContain("font-size: 0.8125rem");
     expect(cult).toContain("font-size: 0.875rem");
     expect(cult).toContain("min-height: 2.75rem");
-    expect(arrival).toContain("min-height: 2.75rem");
-    expect(arrival).toContain("font-size: 0.75rem");
   });
 
   it("keeps the hidden Prinny route tiny instead of restoring a cult system", () => {
@@ -122,12 +125,13 @@ describe("client-feedback interaction contracts", () => {
     expect(links).not.toContain("linktr.ee");
   });
 
-  it("keeps Story Time clip chrome free of repeated numbering and branding", () => {
+  it("keeps old Story Time bookmarks useful without repeating the clip collection", () => {
     const stories = sourceAt("src/pages/stories/index.astro");
 
-    expect(stories).not.toContain("memory-album__folio");
-    expect(stories).not.toContain("Lead memory");
-    expect(stories).not.toContain("Moment 0");
+    expect(stories).toContain('id="memory-album"');
+    expect(stories).toContain('href="/streams/#selected-moments"');
+    expect(stories).not.toContain("MediaCard");
+    expect(stories).not.toContain("featuredMoments");
   });
 
   it("uses the shared registry for recognizable, accessible homepage social icons", () => {
@@ -148,12 +152,15 @@ describe("client-feedback interaction contracts", () => {
     }
   });
 
-  it("keeps Resources recommendations free of client preview samples", () => {
+  it("keeps the consolidated learning shelf honest and free of client preview samples", () => {
     const page = sourceAt("src/pages/resources/index.astro");
-    expect(page).not.toContain("resourceDemoEntries");
-    expect(page).not.toContain("resource-samples");
-    expect(page).toContain("shelf-policy");
-    expect(page).not.toContain('aria-label="Resource categories"');
+    const nails = sourceAt("src/pages/nail-studio/index.astro");
+    for (const source of [page, nails]) {
+      expect(source).not.toContain("resourceDemoEntries");
+      expect(source).not.toContain("resource-samples");
+    }
+    expect(page).toContain('href="/nail-studio/#learning-shelf"');
+    expect(nails).toContain("These picks are unsponsored.");
   });
 
   it("keeps icon buttons uniform and disables new motion when reduced motion is requested", () => {
@@ -168,22 +175,22 @@ describe("client-feedback interaction contracts", () => {
     expect(sourceAt("src/components/ui/MediaCard.vue")).toContain("transform: none");
   });
 
-  it("closes both navigation layers and contains mobile keyboard focus", () => {
+  it("uses one navigation layer and contains mobile keyboard focus", () => {
     const header = sourceAt("src/components/layout/SiteHeader.vue");
 
-    expect(header).toContain('const moreMenu = ref<HTMLDetailsElement | null>(null)');
+    expect(header).not.toContain("moreMenu");
     expect(header).toContain('const menuPanel = ref<HTMLElement | null>(null)');
-    expect(header).toContain("if (moreMenu.value) moreMenu.value.open = false");
+    expect(header).toContain("menuOpen.value = false");
     expect(header).toContain('if (event.key === "Escape")');
     expect(header).toContain('event.key !== "Tab"');
     expect(header).toContain("event.preventDefault()");
     expect(header).toContain("focusable.includes(active as HTMLElement)");
     expect(header).toContain("returnTo?.focus()");
-    expect(header).toContain('<details ref="moreMenu" class="site-header__more">');
+    expect(header).not.toContain('class="site-header__more"');
     expect(header).toContain('class="site-header__mobile-nav"');
-    expect(header).toContain('v-for="item in mobileLinks"');
+    expect(header).toContain('v-for="item in principalLinks"');
     expect(header).not.toContain("index + 1");
-    expect(header.match(/@click="closeMenu"/g)).toHaveLength(3);
+    expect(header.match(/@click="closeMenu"/g)).toHaveLength(2);
   });
 
   it("keeps natural navigation without the retired tour", () => {

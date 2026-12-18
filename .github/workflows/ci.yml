@@ -9,15 +9,22 @@ on:
 permissions:
   contents: read
 
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Use Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -46,7 +53,7 @@ jobs:
         run: npx playwright test --project=firefox
       - name: Attach browser failure evidence
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: browser-failure-evidence
           path: test-results/
@@ -60,8 +67,8 @@ jobs:
       NARI_DEPLOY_CONTEXT: production
       NARI_SITE_ORIGIN: https://example.invalid
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -72,10 +79,10 @@ jobs:
     # Compare both artifacts on the same machine; these screenshots never update accepted baselines.
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -90,7 +97,7 @@ jobs:
           NARI_REVIEW_LABEL: candidate
         run: npx playwright test --project=chromium --grep "review evidence:" --output=review-candidate
       - name: Check out PR base for equivalent comparison
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: review-base-source
@@ -106,7 +113,7 @@ jobs:
         run: npx playwright test --project=firefox
       - name: Attach base and candidate review evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: haven-refinement-review
           path: review-evidence/

@@ -18,7 +18,7 @@ describe("production metadata", () => {
       expect(sitemap(pages, config)).toBeNull();
     }
   });
-  it("makes every public URL absolute and omits secret and 404 from discovery", () => {
+  it("makes public URLs absolute and omits retired, secret and 404 documents from discovery", () => {
     const config = siteConfiguration({ NARI_SITE_ORIGIN: "https://example.com/", NARI_DEPLOY_CONTEXT: "production" });
     for (const page of pages) {
       const metadata = pageMetadata(page, config);
@@ -29,7 +29,7 @@ describe("production metadata", () => {
       } else expect(metadata).toMatchObject({ canonical: undefined, noindex: true });
     }
     const xml = sitemap(pages, config);
-    expect(xml.match(/<loc>/g)).toHaveLength(10);
-    expect(xml).not.toMatch(/the-prinny-cult|404\.html/);
+    expect(xml.match(/<loc>/g)).toHaveLength(7);
+    expect(xml).not.toMatch(/the-prinny-cult|404\.html|\/stories\/|\/resources\/|\/support\//);
   });
 });

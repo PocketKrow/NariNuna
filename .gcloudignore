@@ -1,0 +1,18 @@
+# Source builds need source/config/public artifacts, never local caches or generated credentials.
+.gcloudignore
+.git
+.github
+node_modules
+.npm-cache
+.astro
+dist
+.env*
+gha-creds-*.json
+coverage
+playwright-report
+test-results
+review-evidence
+review-base
+review-candidate
+review-base-source
+work

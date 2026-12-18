@@ -1,5 +1,9 @@
 # Design System and Component Language
 
+> **The Haven in bloom · private review** — [Record 029](asset-records/ASSET-2026-029-botanical-rooms.md) covers the six new paintings and their postcards, desk pair, tea scene and link previews. The open room from record 026 guides the violet twilight, emerald accents, wisteria and amber lanterns. Deep plum stays behind the text. The supplied model, original three-knock paintings and publication gates remain unchanged.
+
+[Document 50](50_NEW_YEAR_HAVEN.md) owns the full-width scenes, phone compositions and local Nunito and Fraunces typography for the December review. The current Nari palette lives in the shared Sass tokens and storybook layer.
+
 > **20 October 2026 refinement:** [Document 45](45_COHESIVE_REFINEMENT.md) owns current paper interaction/focus tokens, Home → Haven introduction → charter → door, shared Streams/Story Time collection labels and truthful curating-shelf links. Routes, content approval boundaries and Main's visual foundation remain. Historical descriptions below are not fresh validation.
 
 **Status:** `IMPLEMENTED` foundation; final contrast/art review `PENDING`  

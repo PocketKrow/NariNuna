@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// One outbound link owns each clip. Thumbnail failure swaps to local art while title, destination and reading order remain usable.
+// One outbound link owns each clip. Show local artwork until a real thumbnail loads, even if the island never mounts.
 import ResponsiveArtwork from "@/components/art/ResponsiveArtwork.vue";
 
 import { ArrowUpRight, Play } from "@lucide/vue";
@@ -8,11 +8,9 @@ import { storybookPostcards } from "@/data/artwork";
 import type { MediaMoment } from "@/types/content";
 
 const props = withDefaults(defineProps<{ moment: MediaMoment; presentation?: "broadcast" | "album"; featured?: boolean }>(), { presentation: "broadcast", featured: false });
-const imageFailed = ref(false);
-const thumbnail = ref<HTMLImageElement | null>(null);
-// SSR thumbnails may finish failing before hydration attaches @error. Recover that already-completed failure on mount.
+const thumbnailState = ref<"local" | "loading" | "ready" | "failed">("local");
 onMounted(() => {
-  if (thumbnail.value?.complete && thumbnail.value.naturalWidth === 0) imageFailed.value = true;
+  if (props.moment.thumbnailUrl) thumbnailState.value = "loading";
 });
 const fallbackSizes = computed(() => {
   if (props.presentation === "album") return "(min-width: 64rem) 42vw, (min-width: 48rem) 40vw, calc(100vw - 48px)";
@@ -27,21 +25,21 @@ const fallbackSizes = computed(() => {
     <a :href="moment.url" target="_blank" rel="noreferrer noopener">
       <div class="media-card__image">
         <img
-          ref="thumbnail"
-          v-if="moment.thumbnailUrl && !imageFailed"
+          v-if="thumbnailState === 'loading' || thumbnailState === 'ready'"
+          class="media-card__thumbnail"
+          :class="{ 'is-ready': thumbnailState === 'ready' }"
           :src="moment.thumbnailUrl"
           width="480"
           height="360"
           :alt="moment.alt ?? ''"
           loading="lazy"
           referrerpolicy="no-referrer"
-          @error="imageFailed = true"
+          @load="thumbnailState = 'ready'"
+          @error="thumbnailState = 'failed'"
         />
         <ResponsiveArtwork
-          v-else
+          v-if="thumbnailState !== 'ready'"
           :artwork="storybookPostcards.streams" :sizes="fallbackSizes"
-          width="960"
-          height="540"
           alt="Painted view of Nari's stream room"
           loading="lazy"
         />
@@ -73,7 +71,9 @@ const fallbackSizes = computed(() => {
   box-shadow: none;
 }
 .media-card > a { display: block; text-decoration: none; }
-.media-card__image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--story-line); border-radius: 0.2rem; }
+.media-card__image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--story-line); border-radius: var(--radius-md); }
+.media-card__thumbnail { position: absolute; inset: 0; opacity: 0; }
+.media-card__thumbnail.is-ready { opacity: 1; }
 .media-card__play { position: absolute; right: 1rem; bottom: 1rem; display: grid; width: 2.8rem; height: 2.8rem; place-items: center; color: var(--ink); background: var(--cream); border-radius: 50%; }
 .media-card__image > img { width: 100%; height: 100%; object-fit: contain; background: var(--story-surface-deep); transition: transform 240ms ease; }
 .media-card__body { padding: 1.2rem 0 0; }

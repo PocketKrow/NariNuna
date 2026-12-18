@@ -27,8 +27,7 @@ const requiredAssets = [
   "/media/storybook/ghosties/ghostie-cozy.webp",
   "/media/storybook/ghosties/ghostie-nails.webp",
   "/media/storybook/ghosties/ghostie-heart.webp",
-  "/media/storybook/share/nari-home-social.jpg",
-  "/media/storybook/share/nari-meet-social.jpg",
+  ...new Set(projectPages.map((page) => page.socialImage).filter(Boolean)),
   "/favicon.png"
 ];
 

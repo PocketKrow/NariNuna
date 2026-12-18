@@ -31,9 +31,9 @@ Never claim a test, build, branch, commit, PR, deployment, link, right, or appro
 
 ## Locked architecture
 
-- Astro 7 static output + Vue 3 islands + strict TypeScript + SCSS + Lucide. Vite/Vitest own compilation/tests; there is no client router. CSS micro-motion plus deferred GSAP/ScrollTrigger; selective Three.js on Home/Haven.
-- npm with committed lockfile and Node.js 22.13+.
-- Twelve prerendered documents owned by `src/pages/*.astro` and nested `index.astro` routes.
+- Astro 7 static output + Vue 3 islands + strict TypeScript + SCSS + Lucide. Vite/Vitest own compilation/tests; there is no client router. CSS micro-motion plus deferred GSAP/ScrollTrigger; the decorative Home/Haven WebGL atmosphere was removed in the beta refresh.
+- npm with committed lockfile and Node.js 22.19+.
+- Twelve prerendered documents owned by `src/pages/`: seven public content destinations, three noindex compatibility bridges, the optional secret room and 404. ADR-013/document 49 own the consolidated V1 navigation.
 - Ordinary anchors for top-level document navigation.
 - Shared `SiteLayout.astro`; static page bodies/footer; explicit Vue client directives only for behavior.
 - Metadata and preload coverage derive from `projectPages.json`; never restore the removed root `pages/` scaffold.

@@ -10,7 +10,14 @@ describe("Astro document contracts", () => {
     const paths = projectPages.map(({ path }) => path);
     expect(new Set(paths).size).toBe(12);
     expect(new Set(projectPages.map(({ id }) => id)).size).toBe(12);
-    for (const { href } of [...primaryNavigation, ...footerNavigation]) expect(paths).toContain(href);
+    for (const { href } of [...primaryNavigation, ...footerNavigation]) {
+      const [path, fragment] = href.split("#");
+      expect(paths).toContain(path);
+      if (fragment) {
+        const target = projectPages.find((page) => page.path === path)!;
+        expect(readFileSync(`dist/${target.document}`, "utf8")).toContain(`id="${fragment}"`);
+      }
+    }
     for (const page of projectPages) {
       expect(existsSync(`src/pages/${page.source}`)).toBe(true);
       const html = readFileSync(`dist/${page.document}`, "utf8").replaceAll("&#39;", "'");
@@ -26,7 +33,7 @@ describe("Astro document contracts", () => {
   it("renders meaningful page content without a full-app mount or client router", () => {
     const home = readFileSync("dist/index.html", "utf8");
     const secret = readFileSync("dist/the-prinny-cult/index.html", "utf8");
-    expect(home).toContain("Your favorite chaotic big sister.");
+    expect(home).toContain("Your chaotic big-sister VTuber.");
     // The browser journey regression verifies the primary action without freezing editorial wording.
     expect(home).toContain('href="/haven/"');
     expect(home).not.toContain('id="app"');

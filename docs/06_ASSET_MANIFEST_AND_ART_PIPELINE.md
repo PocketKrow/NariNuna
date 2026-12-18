@@ -1,5 +1,22 @@
 # Asset Manifest and Art Pipeline
 
+> **The Haven in bloom · private review** — [Record 029](asset-records/ASSET-2026-029-botanical-rooms.md) covers the six new paintings and their postcards, desk pair, tea scene and link previews. The open room from record 026 guides the violet twilight, emerald accents, wisteria and amber lanterns. Deep plum stays behind the text. The supplied model, original three-knock paintings and publication gates remain unchanged.
+
+## 14 December 2026 — Haven porch and common room
+
+The [autumn porch](asset-records/ASSET-2026-025-haven-porch.md) is a new character-free review illustration. Astro creates local 384, 640 and 768 pixel WebP versions. The stationary stonework and hinged door select the same image. The matching [common room](asset-records/ASSET-2026-026-haven-common-room.md) uses the same responsive widths. One square painting supplies both the glimpse through the arch and the complete interior. The separate sleeping and peeking Ghosties appear only outside. The former [vertical painting](25_HIGH_RESOLUTION_GHOSTIE_VISUAL_REBUILD.md) is retained for rollback. Home also uses the porch in its room links. Existing credits, approval requirements and publication restrictions still apply.
+
+## 14 December 2026 — locally served type
+
+[Document 50](50_NEW_YEAR_HAVEN.md) uses unmodified Latin variable WOFF2 files from Fontsource. The original SIL Open Font License 1.1 notices and copyright statements ship under `public/fonts/`. No font service receives visitor requests.
+
+| Family and source | Weights | Files in src/assets/fonts | Bytes | Notice |
+|---|---|---|---:|---|
+| Fraunces Project Authors, @fontsource-variable/fraunces 5.3.2 | 100–900 | fraunces.woff2 and fraunces-italic.woff2 | 36,444 + 45,552 | [Fraunces](../public/fonts/fraunces-OFL.txt) |
+| Nunito Project Authors, @fontsource-variable/nunito 5.3.1 | 200–1000 | nunito.woff2 | 39,128 | [Nunito](../public/fonts/nunito-OFL.txt) |
+
+The Latin subsets cover the English site. System fallbacks cover missing glyphs and failed font loads. The three files total 121,124 bytes before caching. Vite hashes the URLs. The styles use swap and retain the existing system fallbacks. The Meet Nari portrait reuses ASSET-2026-015 unchanged under its existing review limits.
+
 ## 2026-10-07 Main refinement intake
 
 Four versioned, supplied-model-anchored Home/Streams/Nails/Work paintings enter review under [ASSET-2026-022](asset-records/ASSET-2026-022-main-refinement.md). PNG masters and their hashes are retained in `src/assets/source/refinement/`; WebP delivery inputs are siblings of the existing sources. The retained-source inventory and full/runtime responsive manifests include all eight new scene/postcard keys. Existing masters and candidate bytes are unchanged. The existing storybook credit family tracks the new scenes with unchanged unresolved rights/adoption states. No new image is cleared for the Credits archive or public production use.
@@ -300,3 +317,5 @@ The maintenance branch preserves 63 existing files (14,411,064 bytes) outside de
 Full provenance in `responsive-artwork.json` is unchanged. Its new sibling `responsive-artwork.runtime.json` is generated in the same operation with only intrinsic dimensions and ordered candidate URL/dimensions; CI checks exact agreement. No raster, crop, candidate, source master or retained collection changed. Eighteen editable vector snapshots gained XML maintenance notes only; the other 103 SVGs remain imported pack outputs documented at their copy boundary. All SVG geometry/content compares identically.
 
 The [asset disposition record](39_ASSET_DISPOSITION.md) retains every public URL and records all 129 baseline review candidates with full hashes and matching owners. Social compression and candidate pruning remain deferred pending visual/network evidence. [Document 37](37_SIZE_MAINTENANCE.md) distinguishes shared gzip reduction from total delivery and repository size.
+
+Beta welcome room derivatives are documented in [ASSET-2026-023](asset-records/ASSET-2026-023-beta-welcome-room.md); the existing storybook credit and pending review states apply.

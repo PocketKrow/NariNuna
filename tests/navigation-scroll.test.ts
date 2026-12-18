@@ -5,8 +5,12 @@ import { describe, expect, it } from "vitest";
 describe("native document navigation", () => {
   it("preserves fragment destinations in static output", () => {
     for (const [document, ids] of [
-      ["haven/index.html", ["haven-door"]],
+      ["haven/index.html", ["haven-door", "support"]],
+      ["streams/index.html", ["selected-moments"]],
+      ["nail-studio/index.html", ["learning-shelf"]],
       ["resources/index.html", ["nail-desk", "creator-shelf", "game-pile"]],
+      ["stories/index.html", ["memory-album"]],
+      ["support/index.html", ["kindness-notes"]],
       ["work-with-nari/index.html", ["nari-links", "collaboration-note"]]
     ] as const) {
       const html = readFileSync(`dist/${document}`, "utf8");

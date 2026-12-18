@@ -60,19 +60,29 @@ describe("responsive artwork delivery", () => {
   it("keeps the initial Home artwork below 200 KB with lazy room postcards", () => {
     // Byte budgets belong to build evidence, never the browser's selection API.
     const maximum = (source: keyof typeof manifest, maxWidth = Infinity) => Math.max(...manifest[source].candidates.filter((candidate) => candidate.width <= maxWidth).map((candidate) => candidate.bytes));
+    const home = readFileSync("dist/index.html", "utf8");
+    expect(home).not.toContain("autumn-bough.");
     const total = maximum(environmentArtwork.homeSunset) + maximum(communityGhostieArtwork.wave, 256);
     expect(total).toBeLessThanOrEqual(200_000);
-    const home = readFileSync("src/pages/index.astro", "utf8");
-    expect(home).toContain("storybookPostcards");
-    const component = readFileSync("src/components/art/ResponsiveArtwork.vue", "utf8");
-    expect(component).toContain('loading: "lazy"');
+    const entrances = home.match(/<img src="\/assets\/(?:twilight-desks|haven-porch)\.[^>]+>/g);
+    expect(entrances).toHaveLength(3);
+    const desks = entrances?.filter((tag) => tag.includes("/twilight-desks."));
+    expect(desks).toHaveLength(2);
+    expect(new Set(desks?.map((tag) => tag.split('"')[1])).size).toBe(2);
+    for (const tag of entrances ?? []) {
+      expect(tag).toContain('loading="lazy"');
+      expect(tag).toContain('192w,');
+      expect(tag).toContain('500w"');
+    }
   });
 
-  it("gives all nine ordinary documents matching CSS/picture/preload candidates", () => {
-    expect(Object.keys(routeHeroArtwork)).toHaveLength(9);
+  it("gives the six main destinations matching CSS/picture/preload candidates", () => {
+    expect(Object.keys(routeHeroArtwork)).toHaveLength(6);
+    for (const retired of ["stories/index.html", "resources/index.html", "support/index.html"]) expect(routeHeroArtwork[retired]).toBeUndefined();
     expect(routeHeroArtwork["404.html"]).toBeUndefined();
     expect(routeHeroArtwork["the-prinny-cult/index.html"]).toBeUndefined();
     for (const source of Object.values(routeHeroArtwork)) {
+      expect(manifest[source as keyof typeof manifest].sourceFile).toMatch(/^src\/assets\/source\/botanical\/.*\.png$/);
       const sources = heroSources(source);
       expect(sources).toHaveLength(3);
       for (const band of sources) {

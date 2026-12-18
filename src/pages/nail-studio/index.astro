@@ -1,13 +1,20 @@
 ---
+import NailSearch from "@/components/astro/NailSearch.astro";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import RoomArrival from "@/components/astro/RoomArrival.astro";
-
-// Present self-taught practice and the illustrated desk honestly. Keep the real-photo hold and exact resource-shelf destination.
 import ArtworkCreditLink from "@/components/art/ArtworkCreditLink.vue";
-import RoomDiscovery from "@/components/ui/RoomDiscovery.vue";
-import { ArrowRight, Paintbrush } from "@lucide/vue";
+import { ArrowRight, ArrowUpRight, ChevronDown, Droplet, Paintbrush, ShieldCheck, Sparkles, Toolbox } from "@lucide/vue";
 import GhostieArt from "@/components/art/GhostieArt.vue";
-import { environmentArtwork } from "@/data/artwork";
+import ResponsiveArtwork from "@/components/art/ResponsiveArtwork.vue";
+import { communityGhostieArtwork, environmentArtwork } from "@/data/artwork";
+import { nailCollections, nailSalonUrl, type NailCollectionId } from "@/data/nailProducts";
+
+const collectionIcons = {
+  beginner: Paintbrush,
+  art: Sparkles,
+  gel: Droplet,
+  supplies: Toolbox,
+} satisfies Record<NailCollectionId, typeof Paintbrush>;
 ---
 
 <SiteLayout pageId="nailStudio">
@@ -15,19 +22,69 @@ import { environmentArtwork } from "@/data/artwork";
   <RoomArrival room="nails" artwork={environmentArtwork.nails} description="Nari paints a practice tip at her illustrated autumn workbench while a Ghostie studies a polish bottle. This is atmosphere, not a nail portfolio.">
 
         <p class="eyebrow">
-          <Paintbrush size={16} aria-hidden="true" /> her favorite little desk
+          <Paintbrush size={16} aria-hidden="true" /> at the nail desk
         </p>
         <h1>
           Tiny canvases.
           <br />
           <em>Big Nari energy.</em>
         </h1>
-        <p>Nari is self-taught, still practicing, and learning one tiny detail at a time.</p>
+        <p>I’m self-taught. Come see what I use on my own nails, from the first file to the last bit of glitter.</p>
 
+        <a class="button button--ember" href="#learning-shelf">Browse Nari's nail picks <ArrowRight size={17} aria-hidden="true" /></a>
         <ArtworkCreditLink creditId="website-storybook-artwork" />
 
   </RoomArrival>
-  <section class="studio-workbench room-section page-width" aria-labelledby="workbench-title">
+
+  <div class="studio-storefront page-width">
+    <a class="studio-storefront__link" href={nailSalonUrl} rel="noreferrer">
+      <ResponsiveArtwork artwork={communityGhostieArtwork.nailTech} alt="" sizes="56px" loading="eager" />
+      <span class="studio-storefront__label">
+        <strong>Nari Nuna’s Nail Salon</strong>
+        <span>View the full collection on Amazon</span>
+      </span>
+      <span class="studio-storefront__arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
+    </a>
+  </div>
+
+  <section id="learning-shelf" class="nail-shelf room-section page-width" aria-labelledby="nail-shelf-title">
+    <header class="room-heading">
+      <h2 id="nail-shelf-title">Nari's nail <em>picks</em></h2>
+      <p>Open a collection to see the supplies. These unsponsored links go directly to Amazon.</p>
+    </header>
+    <NailSearch />
+    <div id="nail-collections" class="nail-shelf__collections" data-surface="paper">
+      {nailCollections.map(({ id, title, description, products }) => {
+        const Icon = collectionIcons[id];
+        return (
+          <details class="nail-collection">
+            <summary class="nail-collection__summary">
+              <span class="nail-collection__icon"><Icon size={22} aria-hidden="true" /></span>
+              <span class="nail-collection__label">
+                <span class="nail-collection__title">{title}</span>
+                <span class="nail-collection__description">{description}</span>
+              </span>
+              <span class="nail-collection__count">{products.length} items</span>
+              <ChevronDown class="nail-collection__chevron" size={19} aria-hidden="true" />
+            </summary>
+            <ul class="nail-collection__products" role="list">
+              {products.map(({ brand, title, asin }) => (
+                <li>
+                  <a class="nail-product" href={`https://www.amazon.com/dp/${asin}`} rel="noreferrer">
+                    <span class="nail-product__brand">{brand}</span>
+                    <span class="nail-product__title">{title}</span>
+                    <span class="nail-product__destination">Amazon<span class="sr-only">.com</span> <ArrowUpRight size={14} aria-hidden="true" /></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        );
+      })}
+    </div>
+  </section>
+
+  <section id="nari-workbench" class="studio-workbench room-section page-width" aria-labelledby="workbench-title">
     <header class="room-heading">
       <div>
         <p class="room-kicker">Polish · practice · a little patience</p>
@@ -37,42 +94,26 @@ import { environmentArtwork } from "@/data/artwork";
           <em>Then the next.</em>
         </h2>
       </div>
-      <p>Color, tiny details, glitter experiments, and honest practice on her own nails.</p>
+      <p>Nari's workbench is where she tries out colors, tiny details, and whatever she's curious about next.</p>
     </header>
-    <div class="studio-workbench__spread">
-      <!-- This hold remains until real, approved photographs replace the illustrative workspace. -->
-      <div class="studio-portfolio-hold">
-        <GhostieArt variant="study" sizes="128px" />
-        <div>
-          <p class="room-kicker">The real-work collection</p>
-          <h3>The gallery is waiting for the real thing.</h3>
-          <p>
-            Nari's own approved photographs will go here. The desk above is a workspace illustration.
-          </p>
-        </div>
-      </div>
-      <div class="studio-workbench__notes" data-surface="paper">
-        <article>
-          <p class="room-kicker">The practice</p>
-          <h3>A little better, one set at a time.</h3>
-          <p>Personal practice on her own nails, with room to experiment and learn.</p>
-        </article>
-        <article>
-          <p class="room-kicker">The learning</p>
-          <h3>Tools for the next set.</h3>
-          <p>Tools and recommendations are still being curated.</p>
-          <a class="text-link" href="/resources/#nail-desk">
-            Nail desk shelf · still curating <ArrowRight size={16} aria-hidden="true" />
-          </a>
-        </article>
+    <div class="studio-portfolio-hold">
+      <GhostieArt variant="study" sizes="64px" />
+      <div>
+        <h3>From Nari's workbench</h3>
+        <p>Nari's own nail photos will go here when they're ready to share. The studio above is illustrated.</p>
       </div>
     </div>
-    <RoomDiscovery discoveryId="workbench-bookmark" />
-    <p class="studio-scope">
-      Self-taught nail art and personal practice. No salon services or bookings; educational content is not medical
-      advice.
-    </p>
   </section>
+  <aside class="studio-disclosure page-width" aria-labelledby="studio-disclosure-title">
+    <div class="studio-disclosure__note">
+      <ShieldCheck size={22} aria-hidden="true" />
+      <div>
+        <h2 id="studio-disclosure-title">A note on links and safety</h2>
+        <p>These picks are unsponsored. The Nail Salon and product links go directly to Amazon.com, where Amazon's privacy policy applies. Check each listing for current details and availability.</p>
+        <p>Follow the manufacturer's instructions for use. Nari shares her own nail practice for learning and inspiration. It’s not medical advice or a salon service.</p>
+      </div>
+    </div>
+  </aside>
 </SiteLayout>
 <style lang="scss">
   @use "../../styles/rooms/nails.scss";
