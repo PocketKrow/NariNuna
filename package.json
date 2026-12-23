@@ -58,7 +58,8 @@
   "displayName": "Nari Nuna's Haven",
   "overrides": {
     "svgo": {
-      "css-what": "8.1.0"
+      "css-what": "8.1.0",
+      "css-select": "7.0.0"
     },
     "@eslint/config-array": {
       "minimatch": "11.0.13"
