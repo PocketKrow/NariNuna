@@ -1,11 +1,32 @@
 // Shared physical language. Route styles own composition; this layer owns the quiet shell and readable material colors.
 :root { --paper-edge: #8a657b; }
-.site-header { background: #2a1820fa; backdrop-filter: none; }
-.site-header__live-link { border-radius: 0.25rem; }
-.button { border-radius: 0.25rem; }
+.site-header { background: var(--bg-inset); backdrop-filter: none; }
+.site-header__live-link {
+  min-height: 2.875rem;
+  padding-inline: 1.15rem;
+  background: var(--lavender);
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 850;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.site-header__live-link:hover, .button--ember:hover { background: var(--cream); }
+@media (min-width: 56rem) {
+  .site-header__panel { flex: 1; justify-content: space-between; }
+  .site-header__main-nav { margin-inline: auto; }
+  .site-header nav { gap: clamp(0.1rem, 1.2vw, 1.3rem); }
+  .site-header nav a { color: var(--cream); }
+  .site-header nav a:is(:hover, [aria-current="page"]) { color: var(--rose); background: none; }
+}
+@media (min-width: 56rem) and (max-width: 65rem) {
+  .site-header__inner { --page-gutter: 1.25rem; }
+  .site-header nav { gap: 0; }
+  .site-header__live-link { padding-inline: 0.7rem; font-size: 0.85rem; }
+}
+.button { border-radius: var(--radius-pill); }
 .tag-row > span { border-radius: 0.25rem; }
 .site-footer { background: var(--bg-inset); }
-.room-section { padding-block: clamp(2.5rem,5vw,4.5rem); }
 .room-heading h2 { font-size: clamp(2rem,3vw,3rem); }
 .credits-opening h1 { font-size: clamp(2.5rem,4vw,4rem); }
 

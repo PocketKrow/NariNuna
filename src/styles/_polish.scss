@@ -16,10 +16,6 @@
 }
 
 /* Header: narrow layout is the baseline. */
-.brand-mark small {
-  display: none;
-}
-
 .site-header__more > nav {
   grid-template-columns: 1fr;
 }
@@ -297,10 +293,6 @@
 
 /* Tablet: add columns only when the content has room. */
 @media (min-width: 30rem) {
-  .brand-mark small {
-    display: block;
-  }
-
   .site-footer__socials {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

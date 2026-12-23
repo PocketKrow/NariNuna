@@ -1,7 +1,6 @@
-// Real npm -> Astro startup checks catch both lost flags and duplicate CLI defaults. Every child owns a process group.
+// Exercise the real npm production entrypoint, including Cloud Run's injected port and shutdown.
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { networkInterfaces } from "node:os";
 import net from "node:net";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -16,8 +15,8 @@ async function freePort(port = 0) {
   await new Promise((done) => server.close(done));
   return selected;
 }
-function start(args) {
-  const child = spawn("npm", ["start", "--", ...args], { detached: process.platform !== "win32", stdio: ["ignore", "pipe", "pipe"] });
+function start(args, env = {}) {
+  const child = spawn("npm", ["start", "--", ...args], { env: { ...process.env, PORT: "8080", ...env }, detached: process.platform !== "win32", stdio: ["ignore", "pipe", "pipe"] });
   let output = "";
   child.stdout.on("data", (chunk) => { output += chunk; });
   child.stderr.on("data", (chunk) => { output += chunk; });
@@ -41,16 +40,31 @@ async function waitForHttp(run, port, hostname = "127.0.0.1") {
   throw new Error(`Startup timed out: ${run.output()}`);
 }
 
-let canEnumerateInterfaces = true;
-try { networkInterfaces(); } catch { canEnumerateInterfaces = false; }
+let defaultPortAvailable = true;
+try { await freePort(8080); }
+catch (error) {
+  if (error.code !== "EADDRINUSE") throw error;
+  defaultPortAvailable = false;
+}
 
-describe("preview startup contract", () => {
-  it.skipIf(!canEnumerateInterfaces)("starts on all interfaces at 8080 by default (requires OS interface enumeration)", async () => {
+describe("production startup contract", () => {
+  // Managed desktop services can own this fixed port; injected-port checks still run.
+  it.skipIf(!defaultPortAvailable)("starts on all interfaces at 8080 by default", async () => {
     await freePort(8080);
     const run = start([]);
     try {
       expect(await waitForHttp(run, 8080)).toContain("Nari Nuna");
       if (process.platform === "linux") expect(await waitForHttp(run, 8080, "127.0.0.2")).toContain("Nari Nuna");
+    } finally { await run.close(); }
+  }, 20_000);
+  it("honors Cloud Run's injected PORT without build tooling", async () => {
+    const port = await freePort();
+    const run = start([], { PORT: String(port) });
+    try {
+      expect(await waitForHttp(run, port)).toContain("Nari Nuna");
+      const response = await fetch(`http://127.0.0.1:${port}/haven/`);
+      expect(response.headers.get("content-security-policy")).toContain("upgrade-insecure-requests");
+      expect(response.headers.get("content-security-policy")).toContain("sha256-");
     } finally { await run.close(); }
   }, 20_000);
   it("honors caller-supplied host and a nondefault port", async () => {
@@ -69,7 +83,14 @@ describe("preview startup contract", () => {
       const code = await Promise.race([once(run.child, "exit").then(([code]) => code), delay(8000).then(() => "timeout")]);
       expect(code).not.toBe("timeout");
       expect(code).not.toBe(0);
-      expect(run.output()).toMatch(/output directory .* does not exist\. Did you run `astro build`/i);
+      expect(run.output()).toMatch(/Cannot serve build output .* Run npm run build first/i);
     } finally { await run.close(); await rm(root, { recursive: true, force: true }); }
   }, 15_000);
+  it("rejects an invalid injected port clearly", async () => {
+    const run = start([], { PORT: "invalid" });
+    try {
+      expect(await once(run.child, "exit").then(([code]) => code)).not.toBe(0);
+      expect(run.output()).toContain("PORT must be an integer between 1 and 65535");
+    } finally { await run.close(); }
+  });
 });

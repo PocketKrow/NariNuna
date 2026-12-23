@@ -1,5 +1,7 @@
 # Content Inventory
 
+[December review inventory](50_NEW_YEAR_HAVEN.md) covers draft first-person Home, Meet Nari, Streams and Nail Studio introductions, the revised Haven values, the existing model portrait and local search over the unchanged product list. Copy approval remains pending.
+
 > **20 October 2026 refinement:** [Document 45](45_COHESIVE_REFINEMENT.md) owns current paper interaction/focus tokens, Home → Haven introduction → charter → door, shared Streams/Story Time collection labels and truthful curating-shelf links. Routes, content approval boundaries and Main's visual foundation remain. Historical descriptions below are not fresh validation.
 
 > 2026-09-07 implementation delta: [integrated visual refinement](34_DISTINCTIVE_UI_REFINEMENT.md) records current layouts, style ownership, content disclosures, and observed QA. Earlier implementation descriptions below are historical where superseded; product and release requirements remain in force.
@@ -88,10 +90,10 @@ Migration note: the former page-local gateway data and postcard rail were remove
 | Content | Current state | Blocker/action |
 |---|---|---|
 | Environment hero | Original placeholder | Final environment adoption/replacement |
-| Gallery/process/tool pillars | Page-local holds | Approved content model |
-| Gallery | Numbered empty-state frames | Real nail images, labels, rights, privacy |
+| Workbench | Short note on self-taught practice | Approved guides and process photos |
+| Gallery | Page-local photo hold | Real nail images, labels, rights, privacy |
 | Education | Scope statement only | Approved guides, sources, safety wording |
-| Resources/products | No published items | Nari use/review + relationship disclosure |
+| Resources/products | 64 unsponsored picks in `src/data/nailProducts.ts` for PR review | [Catalog provenance and remaining publication review](49_V1_CONSOLIDATION.md#nail-studio-catalog-review) |
 
 Never migrate generated nail examples into this inventory as production work.
 

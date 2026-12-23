@@ -1,0 +1,40 @@
+---
+// A small, accessible bridge keeps old bookmarks useful without duplicating a whole room.
+import { ArrowRight } from "@lucide/vue";
+import GhostieArt from "@/components/art/GhostieArt.vue";
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  label: string;
+}
+const { title, description, href, label } = Astro.props;
+---
+
+<section class="room-moved page-width" aria-labelledby="moved-title">
+  <div class="room-moved__companion"><GhostieArt variant="wave" sizes="80px" /></div>
+  <div class="room-moved__note">
+    <p class="room-kicker">A little closer together</p>
+    <h1 id="moved-title">{title}</h1>
+    <p>{description}</p>
+    <a class="button button--ember" href={href}>{label} <ArrowRight size={18} aria-hidden="true" /></a>
+    <slot />
+  </div>
+</section>
+<style>
+  .room-moved {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+  }
+  .room-moved__companion { width: 5rem; height: 5rem; }
+  .room-moved__note { max-width: 44rem; }
+  .room-moved h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); }
+  .room-moved p:not(.room-kicker) { max-width: 38rem; color: var(--text-muted); }
+  .room-moved .button { margin-block: 0.5rem; }
+  @media (min-width: 40rem) {
+    .room-moved { grid-template-columns: 5rem minmax(0, 1fr); gap: 2rem; }
+  }
+</style>

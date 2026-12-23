@@ -66,4 +66,4 @@ for (const document of heroDocuments) {
     for (const [, url] of tag.matchAll(/(\/media\/responsive\/[^\s",]+\.webp)/g)) readFileSync(`dist${url}`);
   }
 }
-console.log("Validated served artwork budgets and nine route-specific hero preloads.");
+console.log(`Validated served artwork budgets and ${projectPages.filter((page) => page.hero).length} route-specific hero preload sets.`);
