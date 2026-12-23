@@ -75,8 +75,8 @@ withDefaults(
   inset: 12% 9% 5%;
   background: radial-gradient(
     ellipse at 50% 58%,
-    color-mix(in srgb, var(--story-accent) 18%, transparent) 0%,
-    color-mix(in srgb, var(--story-accent) 7%, transparent) 48%,
+    color-mix(in srgb, var(--ember) 26%, transparent) 0%,
+    color-mix(in srgb, var(--rose) 10%, transparent) 48%,
     transparent 74%
   );
   filter: blur(0.42rem);
@@ -88,7 +88,7 @@ withDefaults(
   aspect-ratio: 1;
   top: 8%;
   right: 8%;
-  background: radial-gradient(circle, rgb(236 183 119 / 15%), transparent 70%);
+  background: radial-gradient(circle, rgb(208 134 202 / 22%), transparent 70%);
   filter: blur(0.55rem);
 }
 
@@ -102,7 +102,7 @@ withDefaults(
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
-  filter: drop-shadow(0 0.65rem 0.9rem rgb(32 17 28 / 16%));
+  filter: drop-shadow(0 0.35rem 0.6rem rgb(70 23 49 / 25%));
   transform: scaleX(var(--ghostie-mirror));
   transform-origin: center;
 }

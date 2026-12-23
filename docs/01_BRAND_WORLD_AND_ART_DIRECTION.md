@@ -1,5 +1,7 @@
 # Brand World and Art Direction
 
+> **The Haven in bloom · private review** — [Record 029](asset-records/ASSET-2026-029-botanical-rooms.md) covers the six new paintings and their postcards, desk pair, tea scene and link previews. The open room from record 026 guides the violet twilight, emerald accents, wisteria and amber lanterns. Deep plum stays behind the text. The supplied model, original three-knock paintings and publication gates remain unchanged.
+
 **Status:** `LOCKED` direction; canonical art `BLOCKED`  
 **Owns:** Emotional world, visual grammar, theme atmosphere, illustration constraints, art briefs  
 **Implementation files:** `src/styles/`, `src/pages/`, `src/assets/source/`, `public/media/generated/`  
