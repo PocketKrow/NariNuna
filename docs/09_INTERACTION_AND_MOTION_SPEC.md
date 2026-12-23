@@ -71,16 +71,25 @@ The fixed layer must stay below the header's critical stacking context and away 
 stateDiagram-v2
   [*] --> Threshold
   Threshold --> Belonging: Knock gently
-  Belonging --> Boundary: Leave armor
+  Belonging --> Boundary: Light both lanterns
   Boundary --> Invite: Promise kindness
   Invite --> Threshold: Close door
 ```
 
-The Discord anchor exists only at `Invite`. Progress bars are decorative reinforcement; headings, paragraph, and button labels carry the state. This is narrative sequencing, not security or consent storage.
+The Haven porch on `codex/haven-porch` branches from `codex/nari-first-visit` at `8141a44`. The charter still precedes `/haven/#haven-door`. The Astro page supplies the [autumn porch](asset-records/ASSET-2026-025-haven-porch.md). The door pivots at the left jamb while the surrounding arch stays fixed. The Vue island controls the invitation and `useHavenDoor` retains local state and deferred interior loading.
 
-Each deliberate knock may trigger one short brass impact ripple, strengthen the lantern/threshold light, advance the door angle, and replace the adjacent story with a brief fade/turn. The response is action-bound and capped: no idle loop, random decoration, sound, timer-driven state, or delayed destination. Reduced motion removes the ripple and content travel while preserving the complete immediate state change. The visible progress path names Arrive, Belong, and Promise; answered/current meaning is also exposed through check marks, accessible labels, and `aria-current` rather than color alone.
+| Knocks | Visible response |
+|---|---|
+| 0 | The painted door and its brass knocker invite the first knock. |
+| 1 | The left lantern lights and a Ghostie naps in a blanket. Quiet visitors are welcome. |
+| 2 | The right lantern lights, the door opens a crack and a Ghostie peeks out. Nari asks people to respect boundaries and privacy. |
+| 3 | The door swings inward, then the view widens from the arch to the [common room](asset-records/ASSET-2026-026-haven-common-room.md). The knock counter gives way to the invitation. Focus moves to the Discord link. The full room stays in view when it fits below the header. Short screens and enlarged text prioritize the link. Joining requires a separate action. |
 
-The adjacent story copy transitions independently from a stable action region. Keyboard activation through knocks one and two therefore keeps focus on the same native button. When the third keyboard activation replaces that button with the Discord destination, focus moves to the new destination; closing the door through the focused reset control returns focus to the restored knock button. Direct door-scene activation does not steal focus into the text panel.
+Both the door and the adjacent button accept pointer and keyboard activation. The first two knocks keep the focused control mounted. A status region announces progress and the story. The ordered list marks the current step and completed steps with text and check marks. Closing the invitation resets both lamps and returns keyboard focus to the story button. No state is saved across visits.
+
+The brass ripple, short fade and room reveal respond only to knocks. Reduced motion shows the new state immediately. Image failure cannot delay the invitation. If JavaScript is disabled or the component fails to load, a native disclosure provides the same destination after the charter. The sequence is a welcome, with no access control, tracking or recorded consent.
+
+Review at 320 and 1440 pixels using the painted door, then use the story button with a keyboard. Verify that reset hides the invitation, that no navigation occurs while knocking and that the separate floorboard still works. Revert the common-room commit to restore the narrow view through the hinged door at `3529a1f`. The Discord destination still needs its release check.
 
 ### Loose floorboard
 
